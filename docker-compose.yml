@@ -1,0 +1,18 @@
+services:
+  toolkit:
+    build: .
+    image: maroon-threat-ops:latest
+    container_name: maroon-toolkit
+    ports:
+      # left = port on your Mac (change if busy), right = inside the container
+      - "9500:9400"
+    environment:
+      MTO_HOST: "0.0.0.0"
+      MTO_PORT: "9400"
+      MTO_DB: "/data/toolkit.db"
+      # Set a long random string to enable tool removal (Admin mode in the UI).
+      # Leave as-is / blank and removals stay disabled.
+      MTO_ADMIN_TOKEN: "change-me-to-a-long-random-string"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

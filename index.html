@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maroon Threat Ops // Toolkit</title>
+<meta name="claude:search" content="Maroon Threat Ops Toolkit — an internal searchable reference of OSINT, reconnaissance and penetration-testing command-line tools for an authorized security team. Each tool card covers what it does, install and usage commands, what to check, how to classify a finding (TP/FP), manual validation, and a sample finding. Teammates with contributor access can add new tools through a built-in form that saves to a shared store, rendered in the same format. A pentester tool encyclopedia / cheat sheet with search, category filters and copy-to-clipboard commands.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#0a0d13; --panel:#121825; --panel2:#0f141f; --line:#1f2a3d; --line2:#27354d;
+  --tx:#dbe4f0; --mut:#8699b3; --dim:#5e708c;
+  --accent:#e0566e; --accent2:#9ab0d0; --code:#0c1119; --codetx:#c7f0e4;
+  --tp:#ff5c6c; --fp:#7d8aa0; --nv:#ffb347; --info:#5aa0ff; --arch:#ff8a5c;
+  --chip:#17202f;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0b1019,#0a0d13);border-bottom:1px solid var(--line);padding:14px 20px 12px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:18px;margin:0;letter-spacing:.3px}
+.brand .sub{color:var(--mut);font-size:12.5px}
+.brand .dot{color:var(--accent)}
+.controls{display:flex;gap:10px;margin-top:11px;flex-wrap:wrap;align-items:center}
+#q{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:9px 12px;font-size:14px;outline:none}
+#q:focus{border-color:var(--accent)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:var(--chip);border:1px solid var(--line2);color:var(--mut);border-radius:20px;padding:6px 13px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--tx)}
+.chip.on{background:var(--accent);color:#2a0710;border-color:var(--accent);font-weight:700}
+.chip[data-cat="osint"]{border-color:#1f5a4a;color:#5fe8c9}
+.chip[data-cat="osint"].on{background:#1d9e75;color:#04342c;border-color:#1d9e75}
+.chip[data-cat="easm"]{border-color:#1c3a5f;color:#78b4ff}
+.chip[data-cat="easm"].on{background:#378add;color:#042c53;border-color:#378add}
+.chip[data-cat="recon"]{border-color:#3a2d55;color:#c3a4ff}
+.chip[data-cat="recon"].on{background:#7f77dd;color:#26215c;border-color:#7f77dd}
+.chip[data-cat="community"]{border-color:#5a2030;color:#ff9db0}
+.chip[data-cat="community"].on{background:#d4537e;color:#4b1528;border-color:#d4537e}
+.count{color:var(--dim);font-size:12px;margin-left:auto}
+.addbtn{background:var(--accent);color:#2a0710;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.addbtn:hover{filter:brightness(1.08)}
+.dbstate{color:var(--dim);font-size:11.5px;flex-basis:100%;order:9}
+</style>
+<header class="top">
+  <div class="brand">
+    <h1>Maroon Threat Ops <span class="dot">//</span> Toolkit</h1>
+    <span class="sub">Offensive tooling reference — authorized assessments only</span>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search tools, techniques, commands…  (e.g. subdomain, s3, ffuf, cname)" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <button id="addBtn" class="addbtn" type="button" hidden>+ Add tool</button>
+    <span class="count" id="count"></span>
+    <span class="dbstate" id="dbstate"></span>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto}
+nav.side{border-right:1px solid var(--line);padding:16px 10px 60px;position:sticky;top:96px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
+nav.side .grp{color:var(--accent);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin:14px 10px 6px;font-weight:700}
+nav.side a{display:block;color:var(--mut);padding:5px 10px;border-radius:7px;font-size:13px;cursor:pointer}
+nav.side a:hover{background:var(--panel);color:var(--tx);text-decoration:none}
+nav.side a.hide{display:none}
+nav.side .sgrp{margin:2px 0}
+nav.side .ghead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;color:var(--accent);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:9px 10px;text-align:left}
+nav.side .ghead:hover{color:var(--tx)}
+nav.side .ghead .gcar{display:inline-block;font-size:10px;color:var(--dim);transition:transform .15s;transform:rotate(90deg)}
+nav.side .sgrp.collapsed .ghead .gcar{transform:rotate(0deg)}
+nav.side .ghead .gcount{margin-left:auto;color:var(--dim);font-weight:600;font-size:10px}
+nav.side .sgrp.collapsed .glist{display:none}
+main{padding:18px 22px 120px;min-width:0}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--nv);border-radius:9px;padding:12px 15px;color:var(--mut);font-size:13px;margin-bottom:18px}
+.note b{color:var(--tx)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.card.hide{display:none}
+.chead{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer}
+.chead:hover{background:var(--panel2)}
+.chead .nm{font-size:16px;font-weight:650}
+.badge{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:5px;font-weight:700}
+.b-osint{background:#14322c;color:#5fe8c9}.b-easm{background:#16253f;color:#78b4ff}.b-recon{background:#2c2342;color:#c3a4ff}
+.b-arch{background:#3a241a;color:var(--arch)}
+.sub-t{color:var(--dim);font-size:12px}
+.chead .tag{color:var(--mut);font-size:13px;flex:1;min-width:0}
+.ar{color:var(--dim);transition:transform .15s;font-size:13px}
+.card.open .ar{transform:rotate(90deg)}
+.body{display:none;padding:2px 18px 18px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.sec{margin-top:16px}
+.sec h4{margin:0 0 7px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent)}
+.sec p{margin:0 0 6px}
+.sec ul{margin:4px 0 0;padding-left:18px}
+.sec li{margin:3px 0}
+.lnk{display:inline-block;margin:0 10px 4px 0;font-size:13px}
+.lnk .k{color:var(--dim)}
+pre{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:9px;padding:12px 40px 12px 14px;overflow:auto;margin:0;color:var(--codetx);font-size:12.7px;line-height:1.5}
+.copy{position:absolute;top:8px;right:8px;background:var(--panel);border:1px solid var(--line2);color:var(--mut);border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
+.copy:hover{color:var(--tx);border-color:var(--accent)}
+.copy.ok{color:var(--accent);border-color:var(--accent)}
+table.f{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:4px}
+table.f th,table.f td{border:1px solid var(--line2);padding:7px 9px;text-align:left;vertical-align:top}
+table.f th{background:var(--panel2);color:var(--mut);font-weight:600}
+.cls{font-weight:700;white-space:nowrap}
+.cls.TP{color:var(--tp)}.cls.FP{color:var(--fp)}.cls.NV{color:var(--nv)}.cls.INFO{color:var(--info)}
+.ex{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:9px;padding:11px 14px;font-size:13px}
+.ex .lbl{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.ex b{color:var(--tx)}
+.hyp{color:var(--dim);font-style:italic;font-size:12px;margin-top:6px}
+.sec .rr{display:flex;flex-wrap:wrap;gap:0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.tlab{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
+.tag-cwe,.tag-cve{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:6px;text-decoration:none;font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag-cwe{background:#2c2342;color:#c3a4ff;border:1px solid #3a2d55}
+.tag-cve{background:#3a1a1a;color:#ff9b9b;border:1px solid #5a2a2a}
+.tag-cwe:hover,.tag-cve:hover{filter:brightness(1.15);text-decoration:none}
+.flowwrap{overflow-x:auto;padding:4px 0 2px}
+.flowsvg{min-width:440px;display:block}
+.flowsvg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-reduced-motion: no-preference){.flowsvg .fl{stroke-dasharray:4 6;animation:fldash 1.6s linear infinite}}
+@keyframes fldash{to{stroke-dashoffset:-20}}
+.sevC{color:var(--tp);font-weight:700}.sevH{color:#ff8a5c;font-weight:700}.sevM{color:var(--nv);font-weight:700}.sevL{color:#7fd9b0;font-weight:700}
+.empty{color:var(--dim);padding:40px;text-align:center}
+footer{border-top:1px solid var(--line);padding:22px;color:var(--dim);font-size:12.5px;text-align:center}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav.side{display:none}}
+.b-team{background:#3a1420;color:#ff9db0}
+nav.side a .st{color:var(--accent);font-weight:800}
+.del{background:#2a0a12;border:1px solid #5a2030;color:#ff8ba0;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;margin-left:6px}
+.del:hover{border-color:var(--accent);color:#ffb3c0}
+#modal{position:fixed;inset:0;background:rgba(4,6,10,.72);display:none;z-index:50;padding:24px;overflow:auto}
+#modal.show{display:flex;align-items:flex-start;justify-content:center}
+.modalbox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;max-width:720px;width:100%;margin:20px auto;padding:20px 22px}
+.modalbox h3{margin:0 0 4px;font-size:17px}
+.modalbox .mh{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.frow{margin-bottom:11px}
+.frow label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.frow input,.frow textarea,.frow select{width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}
+.frow textarea{resize:vertical;min-height:58px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.frow .hint{color:var(--dim);font-size:11px;margin-top:3px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mactions{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-save{background:var(--accent);color:#2a0710;border:none;border-radius:8px;padding:9px 18px;font-weight:700;font-size:13px;cursor:pointer}
+.btn-cancel{background:transparent;color:var(--mut);border:1px solid var(--line2);border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer}
+#formMsg{color:var(--accent);font-size:12.5px}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <main>
+    <div class="note">
+      <b>Authorized use only.</b> Every command here is for systems you own or are explicitly contracted to test. All sample findings are <b>hypothetical illustrations</b>, not real vulnerabilities. Discovery ≠ exploitation — validate before you report. Install commands verified Dec 2026; versions move, so confirm with each tool's <span class="mono">-h</span>.
+    </div>
+    <div id="list"></div>
+    <div class="empty hide" id="empty">No tools match that search.</div>
+  </main>
+</div>
+
+<div id="modal" aria-hidden="true">
+  <div class="modalbox">
+    <h3>Add a tool</h3>
+    <div class="mh">Shared with everyone who has access. Fields marked <b style="color:var(--accent)">*</b> are required; the rest render in the same 8-part format when filled.</div>
+    <div class="frow"><label><b>*</b> Tool name</label><input id="f_name" type="text" placeholder="e.g. nuclei"></div>
+    <div class="frow"><label>Your name (optional)</label><input id="f_author" type="text" placeholder="e.g. Alex"></div>
+    <div class="fgrid">
+      <div class="frow"><label><b>*</b> Category</label><select id="f_cat"><option value="osint">OSINT &amp; Intel</option><option value="easm">Attack Surface</option><option value="recon">Recon &amp; Enum</option></select></div>
+      <div class="frow"><label>Sub-label</label><input id="f_sub" type="text" placeholder="e.g. Vuln scanner"></div>
+    </div>
+    <div class="frow"><label><b>*</b> One-line tagline</label><input id="f_tag" type="text" placeholder="What it does in one line"></div>
+    <div class="frow"><label><b>*</b> What it does</label><textarea id="f_what" placeholder="2-3 sentences: what it is, when a pentester uses it, why it's useful"></textarea></div>
+    <div class="frow"><label>How it works (flow diagram)</label><input id="f_flow" type="text" placeholder="example.com &gt; sources &gt; process &gt; output"><div class="hint">Stages separated by &gt;, group items by comma. Optional — leave blank to skip.</div></div>
+    <div class="fgrid">
+      <div class="frow"><label>Repo URL</label><input id="f_repo" type="text" placeholder="https://github.com/..."></div>
+      <div class="frow"><label>Site / docs URL</label><input id="f_site" type="text" placeholder="https://..."></div>
+    </div>
+    <div class="frow"><label>Install</label><textarea id="f_install" placeholder="Install commands"></textarea></div>
+    <div class="frow"><label>Usage</label><textarea id="f_usage" placeholder="Common commands"></textarea></div>
+    <div class="frow"><label>What to check in results</label><textarea id="f_check" placeholder="One item per line"></textarea><div class="hint">One point per line.</div></div>
+    <div class="frow"><label>Findings</label><textarea id="f_find" placeholder="result | class | why | validation"></textarea><div class="hint">One row per line, pipe-separated: result | TP / FP / NV / INFO | why | validation</div></div>
+    <div class="frow"><label>Manual validation</label><textarea id="f_validate" placeholder="Commands to independently confirm"></textarea></div>
+    <div class="frow"><label>Example finding — title</label><input id="f_ex_t" type="text"></div>
+    <div class="fgrid">
+      <div class="frow"><label>Affected asset</label><input id="f_ex_a" type="text"></div>
+      <div class="frow"><label>Severity</label><select id="f_ex_s"><option value="C">Critical</option><option value="H">High</option><option value="M" selected>Medium</option><option value="L">Low</option></select></div>
+    </div>
+    <div class="frow"><label>Evidence</label><textarea id="f_ex_e"></textarea></div>
+    <div class="fgrid">
+      <div class="frow"><label>Impact</label><input id="f_ex_i" type="text"></div>
+      <div class="frow"><label>Remediation</label><input id="f_ex_r" type="text"></div>
+    </div>
+    <div class="frow"><label>References — further reading</label><textarea id="f_read" placeholder="Label | https://..."></textarea><div class="hint">One per line: Label | https://link</div></div>
+    <div class="fgrid">
+      <div class="frow"><label>CWE</label><input id="f_cwe" type="text" placeholder="e.g. 200, 538"></div>
+      <div class="frow"><label>CVE</label><input id="f_cve" type="text" placeholder="e.g. CVE-2021-41773"></div>
+    </div>
+    <div class="mactions">
+      <button id="saveTool" class="btn-save" type="button">Add tool</button>
+      <button class="btn-cancel" type="button" data-close>Cancel</button>
+      <span id="formMsg"></span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Maroon Threat Ops // Toolkit · 46 core tools + team additions · OSINT · Attack Surface · Recon · a living, shared reference.
+</footer>
+
+<script>
+const CATS={osint:["OSINT & Intel","b-osint"],easm:["Attack Surface","b-easm"],recon:["Recon & Enum","b-recon"]};
+
+const TOOLS=[
+/* ============ SECTION A — OSINT ============ */
+{id:"theharvester",name:"theHarvester",cat:"osint",sub:"Org footprint",status:null,
+ tag:"Aggregates emails, subdomains, hosts, IPs and names from dozens of public sources in one command.",
+ what:"Passive recon tool that collects a target organization's public footprint — email addresses, subdomains, hostnames, IPs, employee names — by querying many public data sources (search engines, CT logs, PassiveTotal, Shodan, DNS). First step on an external engagement to map assets and personnel without touching the target.",
+ links:[["GitHub","https://github.com/laramies/theHarvester"],["Kali","theharvester"]],
+ install:`# Kali (preinstalled)\nsudo apt install theharvester\n\n# Latest (uses the uv build tool)\ngit clone https://github.com/laramies/theHarvester.git\ncd theHarvester && uv sync && uv run theHarvester -h`,
+ usage:`# All free sources\ntheHarvester -d example.com -b all\n\n# Reliable source set, more results\ntheHarvester -d example.com -b bing,duckduckgo,crtsh,certspotter -l 500\n\n# Write recon.json + recon.xml\ntheHarvester -d example.com -b all -f recon`,
+ check:["Email naming convention (first.last@, flast@) → username list for later testing","Non-prod subdomains: dev. staging. uat. vpn. jenkins. git. jira.","IPs/ASNs clustered to find the real hosting footprint","Any host resolving to internal/RFC1918 space (info leak)"],
+ findings:[["dev.example.com resolves + exposes default creds","TP","Demonstrable exposure","Confirm live service + weakness"],["Subdomain listed but NXDOMAIN/parked","FP","Stale CT/cache entry","dig / host resolution check"],["Email naming convention found","NV","Useful intel, not a finding yet","Confirm accounts via portal behaviour"],["Public info@ address","INFO","Expected public data","Document only"]],
+ validate:`dig +short staging.example.com\ncurl -sI https://staging.example.com | head\ncurl -s "https://crt.sh/?q=%25.example.com&output=json" | jq -r '.[].name_value' | sort -u`,
+ ex:{t:"Exposed Pre-Production Environment via Public Subdomain",a:"uat.example.com → 203.0.113.40",e:"theHarvester (crtsh+certspotter); confirmed with dig + HTTP 200 'UAT Environment' login.",i:"Pre-prod often runs debug modes and weak creds, widening attack surface.",s:"M",r:"Restrict non-prod to VPN/IP allowlist; remove from public DNS."}},
+
+{id:"spiderfoot",name:"SpiderFoot",cat:"osint",sub:"OSINT automation",status:null,
+ tag:"Automated OSINT engine that pivots from a seed across hundreds of modules and correlates everything.",
+ what:"Give it a seed (domain, IP, email, name, username) and it runs hundreds of modules that pivot automatically and build a correlated graph of exposure. Broad, hands-off external intelligence with a correlation engine that flags breaches, exposed services and blocklisted infra.",
+ links:[["GitHub","https://github.com/smicallef/spiderfoot"],["Kali","spiderfoot"],["Fork","spiderfoot-ng (community)"]],
+ install:`sudo apt install spiderfoot\n\n# Source (v4.0)\ngit clone https://github.com/smicallef/spiderfoot.git\ncd spiderfoot && pip3 install -r requirements.txt\npython3 ./sf.py -l 127.0.0.1:5001   # browse http://127.0.0.1:5001`,
+ usage:`# CLI passive-only scan\npython3 ./sf.py -s example.com -t DOMAIN_NAME -u passive -o csv > sf.csv\n\n# Specific modules\npython3 ./sf.py -s example.com -m sfp_dnsresolve,sfp_crt,sfp_hackertarget -o json`,
+ check:["Correlations tab first — breaches, exposed sensitive services, blocklist hits","Leaked corporate credentials from breach modules","Exposed services: RDP, databases, admin panels","Malicious/blocklisted infra tied to the org (compromise/shadow IT)"],
+ findings:[["Corp email in a breach, reuse confirmed","TP","Real credential exposure","Controlled auth test / HIBP"],["'Blocklist' hit on a shared CDN IP","FP","IP not owned by target","WHOIS/ASN ownership check"],["Open 3389 from a passive source","NV","Source may be stale","Active nmap confirmation"],["WHOIS registrant details","INFO","Public registration data","Document"]],
+ validate:`nmap -Pn -p 3389 --reason 203.0.113.50\nwhois 203.0.113.50 | grep -iE 'orgname|netname|cidr'\ncurl -s https://example-backups.s3.amazonaws.com/ | head`,
+ ex:{t:"Corporate Credentials Exposed in Third-Party Breach",a:"jdoe@example.com",e:"SpiderFoot breach module correlation; HIBP independently confirmed.",i:"Reused passwords enable account takeover and VPN/SSO access.",s:"H",r:"Force reset, enforce MFA, monitor for credential stuffing."}},
+
+{id:"recon-ng",name:"Recon-ng",cat:"osint",sub:"Recon framework",status:null,
+ tag:"Modular, Metasploit-style web-recon framework with a marketplace and per-workspace database.",
+ what:"Interactive console where you install modules from a marketplace, seed a database, and chain modules that turn one record type into another. Structured, repeatable, database-backed OSINT with clean reporting and resource-file automation.",
+ links:[["GitHub","https://github.com/lanmaster53/recon-ng"],["Kali","recon-ng"]],
+ install:`sudo apt install recon-ng\n\n# Source\ngit clone https://github.com/lanmaster53/recon-ng.git\ncd recon-ng && pip install -r REQUIREMENTS && ./recon-ng`,
+ usage:`recon-ng -w acme\nmarketplace install all\ndb insert domains        # seed example.com\nmodules load recon/domains-hosts/hackertarget\nrun\nshow hosts\nmodules load reporting/html   # options set FILENAME ...; run`,
+ check:["hosts table — new subdomains, odd resolutions","contacts table — names/emails for username generation","credentials/breach module output","ports/netblocks — service + scope discovery"],
+ findings:[["Leaked credential valid on a live portal","TP","Confirmed exposure","Controlled login test"],["Host row that no longer resolves","FP","Stale source data","dig check"],["Guessable email scheme","NV","Enables later testing","Portal enumeration behaviour"],["Company WHOIS metadata","INFO","Public record","Document"]],
+ validate:`dig +short newapp.example.com\nnmap -Pn -p 8080 --reason newapp.example.com\ndig +short MX example.com`,
+ ex:{t:"Internal Hostname Disclosure via Public DNS Sources",a:"jenkins-internal.example.com",e:"recon-ng hosts table (HackerTarget) + dig confirming resolution.",i:"Leaks internal tooling naming and a CI/CD target.",s:"L",r:"Remove internal hosts from public DNS; split-horizon DNS."}},
+
+{id:"maltego",name:"Maltego",cat:"osint",sub:"Link analysis",status:null,
+ tag:"Visual link-analysis platform — drop an entity, run transforms, map relationships as a graph.",
+ what:"GUI link-analysis / OSINT tool. Entities (domain, person, email, company) are expanded by transforms into related entities, drawing the relationships. Best when relationships and pivots matter: infrastructure mapping, persona investigation, client-facing visual intel.",
+ links:[["Site","https://www.maltego.com"],["Kali","maltego"]],
+ install:`sudo apt install maltego\nmaltego   # GUI: register free Community Edition, install Transform Hub transforms`,
+ usage:`# GUI workflow (no meaningful CLI):\n# 1) New graph -> drag Domain entity -> set example.com\n# 2) Run transforms: To DNS (MX/NS), To Subdomains, To WHOIS, To IP\n# 3) Pivot email -> To Breaches / To Social profiles\n# 4) Machines: Footprint L1/L2/L3 auto-chains\n# 5) Export graph/entities for the report`,
+ check:["Dense clusters around one IP/netblock = hosting core","Shared infrastructure linking to third parties","Email → breach links","Unexpected personal↔corporate relationships"],
+ findings:[["Email links to a breach valid on target SSO","TP","Confirmed exposure","Controlled auth test"],["Transform links an unrelated homonym","FP","Weak heuristic","Manual corroboration"],["Shared-hosting link to a third party","NV","May/may not be in scope","Ownership/ASN check"],["Public NS/MX mapping","INFO","Expected data","Document"]],
+ validate:`whois example.com | grep -iE 'registrant|email|org'\ndig +short MX example.com\ndig +short app.example.com && whois <ip> | grep -i netname`,
+ ex:{t:"Executive Email Exposed Across Multiple Breaches",a:"ceo@example.com",e:"Maltego breach-transform cluster; corroborated via HIBP.",i:"High-value spear-phishing and credential-reuse target.",s:"M",r:"Credential reset, MFA, executive-protection monitoring."}},
+
+{id:"shodan",name:"Shodan (CLI)",cat:"osint",sub:"Internet intel",status:null,
+ tag:"Search engine for internet-connected devices — query the target's exposure passively from the terminal.",
+ what:"Query Shodan's internet-wide scan database for a target's IPs/domains to see open ports, banners, product/version strings, TLS details and matched CVEs — without sending packets to the target. Great for finding ICS, databases and dev panels the client doesn't know are exposed.",
+ links:[["Lib/CLI","https://github.com/achillean/shodan-python"],["Docs","https://cli.shodan.io"]],
+ install:`pipx install shodan\nshodan init <API_KEY>\nshodan info`,
+ usage:`shodan host 203.0.113.10          # everything about one host\nshodan domain example.com          # exposed hosts/ports for a domain\nshodan count 'org:\"Example Corp\" port:3389'\nshodan search --fields ip_str,port,org 'ssl.cert.subject.cn:example.com'\nshodan stats --facets port,product 'org:\"Example Corp\"'`,
+ check:["Unexpected ports: 3306/5432/27017/6379, 3389, 445, 23, 2375, 6443","vulns field — CVEs matched to banners (leads, not proof)","Outdated product/version banners","TLS: expired/self-signed certs, SANs revealing more hosts","ICS/SCADA, cameras, printers, admin panels"],
+ findings:[["Unauth MongoDB 27017 confirmed live","TP","Direct data exposure","Controlled mongosh (authorized)"],["vulns: CVE from banner match","NV","Version-based guess","Active version/PoC check"],["Stale port from an old scan","FP","Service since closed","nmap confirmation"],["Standard HTTPS on 443","INFO","Expected","Document"]],
+ validate:`nmap -Pn -sV -p 27017 203.0.113.10\nmongosh "mongodb://203.0.113.10:27017" --eval 'db.adminCommand({listDatabases:1})'\nopenssl s_client -connect 203.0.113.10:443 </dev/null 2>/dev/null | openssl x509 -noout -dates`,
+ ex:{t:"Unauthenticated MongoDB Exposed to the Internet",a:"203.0.113.10:27017",e:"Shodan host output (no auth) + authorized mongosh listing databases.",i:"Full read/write access to application data.",s:"C",r:"Enable auth, bind to VPC, firewall 27017, rotate data."}},
+
+{id:"sherlock",name:"Sherlock",cat:"osint",sub:"Username OSINT",status:null,
+ tag:"Hunts a username across 400+ social networks in seconds.",
+ what:"Checks where a username exists across 400+ platforms. People-focused OSINT for social-engineering scope, insider-threat investigations, or verifying an alias. Fast, broad username presence check.",
+ links:[["GitHub","https://github.com/sherlock-project/sherlock"],["PyPI","sherlock-project"],["Kali","sherlock"]],
+ install:`sudo apt install -y pipx && pipx ensurepath\npipx install sherlock-project    # command is 'sherlock'\n# Docker: docker run -it --rm sherlock/sherlock jdoe`,
+ usage:`sherlock jdoe                         # -> jdoe.txt\nsherlock jdoe jane.doe acme_admin\nsherlock jdoe --print-found --csv --timeout 10\nsherlock jdoe --site github --site twitter\nsherlock jdoe --tor`,
+ check:["Same handle on GitHub + Reddit + gaming = OPSEC link","GitHub/GitLab hits → pivot to commit emails / secrets","Breach-prone platforms to cross-check","Catch-all sites that 200 on any username (false hits)"],
+ findings:[["GitHub profile leaks internal email in commits","TP","Real info disclosure","Manual commit review"],["'Found' on a catch-all 200 site","FP","Weak detection","Open the URL"],["Handle present, identity unconfirmed","NV","Not established","Corroborate via content"],["Mainstream public account","INFO","Expected","Document"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" https://github.com/jdoe\ncurl -s "https://api.github.com/users/jdoe/events/public" | jq '.[].payload.commits[]?.author'`,
+ ex:{t:"Employee Credential Material Exposed via Linked Profiles",a:"Persona acme_jdoe (GitHub)",e:"Sherlock cross-platform match; commits contained an internal hostname and a .env test token.",i:"Internal naming + token disclosure aids targeted attacks.",s:"M",r:"Secret rotation, pre-commit scanning, OSINT-hygiene guidance."}},
+
+{id:"maigret",name:"Maigret",cat:"osint",sub:"Username OSINT",status:null,
+ tag:"Deep username OSINT across thousands of sites — parses profiles, recurses, builds dossiers.",
+ what:"Successor-style username tool that checks thousands of sites, parses profile pages to extract names/bios/linked accounts/emails, recurses on new identifiers, and generates HTML/PDF dossiers. Deeper than Sherlock with engagement-ready reports.",
+ links:[["GitHub","https://github.com/soxoj/maigret"],["Docs","https://maigret.readthedocs.io"]],
+ install:`pip3 install maigret           # Python 3.10+ (use venv/pipx)\npip3 install 'maigret[pdf]'    # for PDF reports`,
+ usage:`maigret jdoe\nmaigret jdoe --html --pdf\nmaigret jdoe --tags photo,dating --print-not-found\nmaigret jdoe -a --timeout 15\nmaigret jdoe --recursive`,
+ check:["Extracted PII (names, locations, bios)","Linked accounts / alternate usernames — new pivots","Discovered emails → holehe / HIBP / GHunt","High vs low confidence hits (weight accordingly)"],
+ findings:[["Parsing reveals email unlocking a valid corp account","TP","Real exposure chain","Controlled validation"],["Low-confidence hit on unrelated account","FP","Catch-all/weak signature","Manual review"],["Alt username suggesting another persona","NV","Link unproven","Corroborate content"],["Public mainstream profile","INFO","Expected","Document"]],
+ validate:`holehe discovered@example.com\nxdg-open reports/report_jdoe.html`,
+ ex:{t:"Persona Correlation Reveals Reused Corporate Email",a:"jdoe / jdoe@example.com",e:"Maigret dossier linking username to a forum profile exposing a work email and role.",i:"Targeted phishing and credential-reuse risk.",s:"L",r:"Separate work/personal identities; awareness training."}},
+
+{id:"holehe",name:"holehe",cat:"osint",sub:"Email OSINT",status:null,
+ tag:"Checks which of 120+ sites an email is registered on, via their reset/registration flows.",
+ what:"Given an email, checks registration across 120+ sites by abusing password-reset/forgotten flows (without alerting the owner). Maps a person's online services from a single email for social-engineering scope and account-takeover assessment.",
+ links:[["GitHub","https://github.com/megadose/holehe"],["PyPI","holehe"]],
+ install:`pipx install holehe   # or: pip3 install holehe`,
+ usage:`holehe target@example.com\nholehe target@example.com --only-used -C   # CSV of used sites\nholehe target@example.com --no-clear`,
+ check:["Confirmed registrations on cloud/finance/dev/corporate SaaS","Email-recovery hints (masked phone) = disclosure","Shadow-SaaS the org doesn't sanction","Rate-limited = UNKNOWN, not 'not found'"],
+ findings:[["Email on a corp SaaS lacking SSO/MFA","TP","Access-control gap (with context)","Confirm policy + login behaviour"],["'Used' from a module with known FPs","FP","Module inaccuracy","Manual reset-flow check"],["Account on a personal service","NV","Context-dependent","Assess scope"],["Mainstream account","INFO","Expected","Document"]],
+ validate:`# Compare reset response for known vs random email (authorized scope)\ncurl -s -X POST https://service.example/api/reset --form-string 'email=target@example.com' -i | grep -iE 'exists|sent|not found'`,
+ ex:{t:"User-Account Enumeration via Password-Reset Response",a:"portal.example.com reset endpoint",e:"holehe-identified account; reset request returns a distinguishable 'exists' response.",i:"Enables targeted credential attacks and privacy disclosure.",s:"L",r:"Identical responses regardless of account existence; rate-limit resets."}},
+
+{id:"phoneinfoga",name:"PhoneInfoga",cat:"osint",sub:"Phone OSINT",status:null,
+ tag:"OSINT on a phone number — carrier, line type, and where it appears online. Recon only.",
+ what:"Validates/formats a number, identifies country/carrier/line type, and footprints where it appears online (classifieds, social, leaks). For investigations and social-engineering prep. Does NOT track, locate in real time, or hack a phone.",
+ links:[["GitHub","https://github.com/sundowndev/phoneinfoga"],["Docs","https://sundowndev.github.io/phoneinfoga/"]],
+ install:`bash <( curl -sSL https://raw.githubusercontent.com/sundowndev/phoneinfoga/master/support/scripts/install )\nsudo install ./phoneinfoga /usr/local/bin/phoneinfoga\n# or: go install github.com/sundowndev/phoneinfoga/v2@latest\n# or: docker pull sundowndev/phoneinfoga:latest`,
+ usage:`phoneinfoga scan -n "+14155550123"\nphoneinfoga serve -p 5000\ncurl -X POST 'http://localhost:5000/api/numbers' -H 'Content-Type: application/json' --form-string 'number=+14155550123'`,
+ check:["Carrier/line type — VoIP often = burner/disposable","Search-engine footprint → identity pivot","Country/region mismatch vs claimed identity","Reputation/scam DB hits"],
+ findings:[["Corp number found in a public breach paste","TP","Real exposure","Open and verify source"],["Carrier guess from format only","NV","Heuristic","HLR/lookup confirmation"],["Number on an unrelated page","FP","Coincidental match","Manual review"],["Valid formatting/country data","INFO","Expected metadata","Document"]],
+ validate:`# Dork the number in quotes + variants manually; confirm 'found-on-page' hits:\ncurl -s -o /dev/null -w "%{http_code}\\n" "https://classifieds.example/ad/12345"`,
+ ex:{t:"Employee Direct Line Exposed, Enabling Vishing",a:"+1 415 555 0123 (helpdesk line)",e:"PhoneInfoga footprint locating the number on a public profile tied to a named role.",i:"Facilitates voice-phishing and pretexting.",s:"L",r:"Limit public posting of direct lines; vishing awareness."}},
+
+{id:"ghunt",name:"GHunt",cat:"osint",sub:"Google OSINT",status:null,
+ tag:"OSINT on a Google account — name, photo, public Maps/Calendar/Drive exposure from a Gmail.",
+ what:"From a Gmail or Gaia ID, retrieves public Google profile data: name, photo, services usage, public Maps reviews, and public Calendar/Drive/Photos exposure. Enriches a bare email into an identity and finds accidental public sharing.",
+ links:[["GitHub","https://github.com/mxrch/GHunt"],["PyPI","ghunt"]],
+ install:`pipx install ghunt\nghunt login   # one-time auth via cookies (use a dedicated research account)`,
+ usage:`ghunt email target@gmail.com\nghunt gaia 123456789012345678901\nghunt drive <file_or_folder_id>   # many subcommands support --json`,
+ check:["Real name + photo (identity enrichment)","Public Maps reviews (locations, habits, workplace)","Public Calendar (routines — SE gold)","Publicly shared Drive/Photos (sensitive docs)"],
+ findings:[["Public Drive file with internal/sensitive data","TP","Real data exposure","Open + confirm contents"],["Profile exists, no sensitive sharing","INFO","Expected metadata","Document"],["Map reviews revealing workplace/routine","NV","Privacy-relevant","Corroborate identity"],["Mismatched/stale cached data","FP","Cache lag","Re-query / manual"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" "https://drive.google.com/uc?id=<file_id>"\n# 200 unauthenticated => publicly accessible; open in an incognito browser to confirm`,
+ ex:{t:"Sensitive Internal Document Publicly Shared via Google Drive",a:"jdoe@example.com → public Drive file",e:"GHunt surfaced the sharing; unauthenticated fetch returned HTTP 200 with internal content.",i:"Confidential data disclosure to anyone with the link.",s:"H",r:"Restrict sharing to named users; DLP for Drive; audit public links."}},
+
+{id:"censys",name:"Censys (CLI)",cat:"osint",sub:"Internet intel",status:null,
+ tag:"Internet-wide host/cert database — strong for certificate-based asset discovery.",
+ what:"Query Censys's internet scan data for hosts, services and TLS certs — passively. Especially strong for certificate asset discovery (every host presenting a cert for *.example.com) and precise field filtering. Note: legacy 'censys' CLI (Search v1/v2, deprecating) vs new 'cencli' (Platform API).",
+ links:[["Legacy","https://github.com/censys/censys-python"],["New CLI","https://github.com/censys/cencli"],["Docs","https://docs.censys.com"]],
+ install:`# Legacy Python CLI\npipx install censys && censys config\n\n# New Platform CLI (uninstall legacy first: pip uninstall censys)\nbrew install censys/tap/cencli`,
+ usage:`# Legacy\ncensys view 203.0.113.10\ncensys search --index-type certs 'parsed.names: example.com'\n\n# New\ncencli search "web.endpoints.http.host: example.com"`,
+ check:["Cert SANs listing unknown subdomains (asset discovery)","Unexpected services/ports in the target netblocks","Expired/self-signed/weak certs (short keys, old sig algs)","Hosts presenting the target cert on unfamiliar IPs/ASNs"],
+ findings:[["Expired cert on a live prod service","TP","Real TLS misconfig","openssl date check"],["Cert SAN host no longer resolves","FP","Historical CT entry","dig check"],["Service/version suggesting a CVE","NV","Banner inference","Active version/PoC"],["Standard valid cert","INFO","Expected","Document"]],
+ validate:`openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -subject -dates -ext subjectAltName\ncurl -s "https://crt.sh/?q=%25.example.com&output=json" | jq -r '.[].name_value' | sort -u`,
+ ex:{t:"Subdomain Enumeration via CT Reveals Unmanaged Asset",a:"legacy-api.example.com (SAN on a Censys cert)",e:"Censys cert search + crt.sh + openssl confirmation; host serves an outdated API.",i:"Expands attack surface; unmanaged hosts are often unpatched.",s:"M",r:"Inventory all CT-issued certs; decommission or patch legacy hosts."}},
+
+{id:"dnsrecon",name:"dnsrecon",cat:"osint",sub:"DNS recon",status:null,
+ tag:"All-in-one DNS enumeration — records, zone transfers, brute force, reverse sweeps.",
+ what:"DNS recon: standard record lookups, AXFR attempts, reverse-lookup sweeps, subdomain brute force, cache/misconfig checks. Maps a target's DNS footprint and catches the classic high-impact finding: an exposed zone transfer.",
+ links:[["GitHub","https://github.com/darkoperator/dnsrecon"],["Kali","dnsrecon"]],
+ install:`sudo apt install dnsrecon   # or: pipx install dnsrecon`,
+ usage:`dnsrecon -d example.com                      # std records + AXFR attempt\ndnsrecon -d example.com -t axfr               # explicit zone transfer\ndnsrecon -d example.com -D wordlist.txt -t brt  # brute force\ndnsrecon -r 203.0.113.0/24                    # reverse sweep\ndnsrecon -d example.com -j out.json`,
+ check:["Successful AXFR = confirmed zone-transfer finding (often High)","Internal/RFC1918 A records in public DNS","TXT: SPF/DKIM/DMARC posture + leaked tokens","Wildcard DNS (causes brute-force FPs)","SRV records (LDAP/Kerberos/SIP/AD indicators)"],
+ findings:[["AXFR returns the full zone","TP","Confirmed exposure","Reproduce with dig axfr"],["Brute hit that's a wildcard match","FP","Wildcard inflation","Random-label test"],["Missing SPF/DMARC","NV","Enables spoofing","Confirm records + test"],["Public A record for a prod host","INFO","Expected","Document"]],
+ validate:`dig AXFR example.com @ns1.example.com\ndig +short random-xyz-9281.example.com   # resolves => wildcard\ndig +short TXT _dmarc.example.com`,
+ ex:{t:"DNS Zone Transfer (AXFR) Permitted from Public Nameserver",a:"ns2.example.com serving example.com",e:"dnsrecon -t axfr and dig AXFR both return the full zone.",i:"Complete hostname disclosure, accelerating targeting.",s:"H",r:"Restrict AXFR to authorized secondaries by IP/TSIG."}},
+
+{id:"dnsenum",name:"dnsenum",cat:"osint",sub:"DNS recon",status:null,
+ tag:"Chained DNS enumeration with WHOIS netrange expansion and Google scraping.",
+ what:"Perl DNS tool overlapping dnsrecon: records, zone transfers, brute force, reverse lookups, and automatic WHOIS netrange expansion. A good second opinion — different wordlists/heuristics surface different hosts.",
+ links:[["GitHub","https://github.com/fwaeytens/dnsenum"],["Kali","dnsenum"]],
+ install:`sudo apt install dnsenum`,
+ usage:`dnsenum --enum example.com -f wordlist.txt\ndnsenum --threads 10 -o out.xml example.com\ndnsenum --noreverse example.com`,
+ check:["Zone transfer results (same high value)","WHOIS netranges — expands scope to owned blocks","Brute-forced subdomains unique to dnsenum","Reverse PTR names exposing internal naming"],
+ findings:[["AXFR dump","TP","Zone transfer exposure","dig AXFR"],["WHOIS netrange not actually the target's","FP","Shared/upstream range","ASN/WHOIS ownership"],["New subdomain discovered","NV","Must resolve + be in scope","dig + scope confirmation"],["Public PTR records","INFO","Expected","Document"]],
+ validate:`dig AXFR example.com @ns1.example.com\nwhois 203.0.113.0 | grep -iE 'netname|orgname|cidr'`,
+ ex:{t:"Scope Expansion — Owned Netblock Disclosure",a:"203.0.113.0/24 (WHOIS netrange)",e:"dnsenum reverse sweep + WHOIS confirming org ownership.",i:"Reveals additional live hosts for assessment.",s:"L",r:"Confirm engagement scope covers the range."}},
+
+{id:"fierce",name:"fierce",cat:"osint",sub:"DNS recon",status:null,
+ tag:"Finds scattered IP space and subdomains, and scans around discovered IPs.",
+ what:"Lightweight DNS recon: zone-transfer attempt, subdomain brute force, and the distinctive trick of scanning nearby IPs to find co-located hosts. Fast first pass to locate a target's scattered footprint.",
+ links:[["GitHub","https://github.com/mschwager/fierce"],["Kali","fierce"]],
+ install:`sudo apt install fierce   # or: pipx install fierce`,
+ usage:`fierce --domain example.com\nfierce --domain example.com --subdomain-file subs.txt --wide\nfierce --domain example.com --delay 2\nfierce --domain example.com --dns-servers 8.8.8.8`,
+ check:["Zone transfer success","Hosts on adjacent IPs (--wide) — co-located staging/admin","Discrete netblocks the domain spans","Subdomains unique to fierce's wordlist"],
+ findings:[["Adjacent-IP host serving an exposed admin panel","TP","Real exposure","Confirm service + weakness"],["'Nearby' host of a different tenant","FP","Shared cloud range","Ownership check"],["New subdomain","NV","Resolve + scope","dig"],["AXFR refused","INFO","Secure default","Document"]],
+ validate:`dig +short adminbox.example.com\ncurl -sI https://adminbox.example.com | head\nwhois <adjacent_ip> | grep -i netname`,
+ ex:{t:"Co-located Staging Host Discovered on Adjacent IP",a:"203.0.113.22 (adjacent to a prod IP)",e:"fierce --wide sweep; HTTP 200 'Staging' banner; WHOIS confirms org ownership.",i:"Pre-prod exposure on the public internet.",s:"M",r:"Firewall/VPN-gate staging hosts."}},
+
+{id:"metagoofil",name:"Metagoofil",cat:"osint",sub:"Doc metadata",status:"arch",
+ tag:"ARCHIVED (Nov 2026). Downloaded public docs for metadata; use ExifTool + MetaDetective instead.",
+ what:"Historically: discovered public documents via Google and extracted metadata (usernames, software, internal paths). Now archived — its googlesearch dependency was archived Feb 2026, the Kali build no longer extracts metadata, and Google blocking breaks downloads. Treat as historical; use ExifTool for extraction and MetaDetective for the discovery role.",
+ links:[["Original","https://github.com/laramies/metagoofil"],["Fork (archived)","https://github.com/opsdisk/metagoofil"],["Kali","metagoofil (download-only)"]],
+ install:`sudo apt install metagoofil   # Kali download-only build`,
+ usage:`metagoofil -d example.com -t pdf -l 100 -n 25 -o docs/ -f results.html\n# then run ExifTool on whatever downloads (extraction is broken in current builds)`,
+ check:["Author/Creator/LastModifiedBy → usernames","Producer/Application → software + versions","Internal paths (C:\\Users\\jdoe, UNC shares)","Embedded emails / printer / machine names"],
+ findings:[["Docs leak valid internal usernames reused for login","TP","Real exposure","Confirm scheme vs portal"],["'Author' is a template/default","FP","Not a real employee","Cross-reference"],["Internal path/software version","NV","Useful intel","Corroborate"],["Public doc, no sensitive metadata","INFO","Expected","Document"]],
+ validate:`exiftool downloaded.pdf | grep -iE 'author|creator|producer|company|modify'`,
+ ex:{t:"Internal Usernames & Software Disclosed via Document Metadata",a:"Public documents on www.example.com",e:"ExifTool output: Author jdoe, Producer MS Word 2016, path C:\\Users\\jdoe\\...",i:"Username list for spraying + outdated-software intel.",s:"M",r:"Strip metadata before publishing; sanitization policy."}},
+
+{id:"metadetective",name:"MetaDetective",cat:"osint",sub:"Doc metadata",status:null,
+ tag:"Maintained metadata OSINT — the purpose-built replacement for Metagoofil's analysis role.",
+ what:"Parses metadata from local documents/images and can scrape a target site for documents, then groups and reports findings (authors, software, emails). Current, maintained tool for the 'documents → internal usernames/software/paths' intel Metagoofil used to provide.",
+ links:[["GitHub","https://github.com/franckferman/MetaDetective"],["PyPI","MetaDetective"]],
+ install:`pipx install MetaDetective\n# or: git clone https://github.com/franckferman/MetaDetective.git && cd MetaDetective && pip install -r requirements.txt`,
+ usage:`MetaDetective -d ./harvested_docs/\nMetaDetective --scrape --url https://example.com --depth 2 -o report.txt\nMetaDetective -d ./docs/ --display all   # confirm flags with -h`,
+ check:["Authors / Last-Modified-By → spray list","Software + versions → patch intel","Internal paths / UNC shares / hostnames","Emails embedded in documents"],
+ findings:[["Docs leak internal usernames reused for login","TP","Real exposure","Confirm scheme vs portal"],["Template/default author values","FP","Not real staff","Cross-reference"],["Internal path/software version","NV","Context-dependent","Corroborate"],["Public doc, no sensitive metadata","INFO","Expected","Document"]],
+ validate:`exiftool -Author -Producer -Company suspicious.docx`,
+ ex:{t:"Username & Software Disclosure via Document Metadata",a:"Documents on www.example.com",e:"MetaDetective grouped report + ExifTool confirmation (real usernames, outdated Office).",i:"Spray-list generation + outdated-software intel.",s:"M",r:"Metadata sanitization before publishing."}},
+
+{id:"exiftool",name:"ExifTool",cat:"osint",sub:"Metadata",status:null,
+ tag:"Reads/writes metadata in nearly every file format — the reliable metadata workhorse.",
+ what:"Extract author/username/GPS/software intel from any harvested file, verify whether a doc leaks internals, or geolocate an image. Universal format coverage and rock-solid reliability — the maintained replacement for Metagoofil's extraction role.",
+ links:[["Site","https://exiftool.org"],["GitHub","https://github.com/exiftool/exiftool"],["Kali","libimage-exiftool-perl"]],
+ install:`sudo apt install libimage-exiftool-perl\nexiftool -ver`,
+ usage:`exiftool document.pdf\nexiftool -Author -Creator -Producer -Company -ModifyDate -XMP:all file.docx\nexiftool -GPSLatitude -GPSLongitude -GPSPosition photo.jpg\nexiftool -r -csv -Author -Producer ./docs/ > metadata.csv\nexiftool -all= -overwrite_original cleaned.pdf   # strip (remediation demo)`,
+ check:["GPS coordinates in images (location disclosure)","Author/Creator/Last-Modified-By → usernames","Producer/Creator Tool → software + version","Internal paths, template paths, printer/host names"],
+ findings:[["Public image reveals GPS of a sensitive facility","TP","Real location leak","Plot coordinates; confirm relevance"],["Default/empty author field","INFO","No real data","Document"],["Username in metadata","NV","Useful intel","Confirm it's a real account"],["Camera settings only","INFO","Not sensitive","Document"]],
+ validate:`exiftool -n -GPSLatitude -GPSLongitude photo.jpg\n# -> map the coordinates to confirm a real/sensitive location`,
+ ex:{t:"Geolocation Disclosure via Unstripped Image Metadata",a:"Image on www.example.com/team",e:"ExifTool GPS tags resolving to a non-public office address.",i:"Physical-security and privacy exposure for staff.",s:"M",r:"Strip EXIF on upload (server-side); publishing policy."}},
+
+{id:"h8mail",name:"h8mail",cat:"osint",sub:"Breach OSINT",status:null,
+ tag:"Email breach hunting — finds where an address leaked, including local breach dumps.",
+ what:"Given an email (or list), queries breach/recon services (HIBP, others with keys) and local breach dumps to find where an address appeared in leaks, and — via premium services — exposed passwords/hashes. Assesses credential exposure ahead of spray/stuffing risk analysis.",
+ links:[["GitHub","https://github.com/khast3x/h8mail"],["PyPI","h8mail (~2.5.x)"]],
+ install:`pipx install h8mail   # or: pip3 install h8mail\nh8mail --gen-config   # then add API keys`,
+ usage:`h8mail -t target@example.com\nh8mail -t targets.txt -o results.csv\nh8mail -t target@example.com -c config.ini\nh8mail -t target@example.com -lb /path/to/breach_dump/\nh8mail -t target@example.com --loose`,
+ check:["Cleartext passwords/hashes (premium) — check reuse patterns","Which breaches + whether passwords included","Related emails (chasing) → more accounts","Corporate + reused password = top priority"],
+ findings:[["Leaked password valid on SSO/VPN","TP","Confirmed exposure","Authorized auth test"],["Breach hit count, no password","NV","Exposure signal, not access","Assess reuse risk"],["Stale leak, long-rotated password","INFO","Low current impact","Document"],["Mismatched email from loose matching","FP","Over-broad pattern","Verify address"]],
+ validate:`# Validate ONLY within authorized scope, ideally on a test account, observing lockout policy.\n# Confirm a credential is accepted or provably reused.`,
+ ex:{t:"Reused Breached Credential Grants VPN Access",a:"jdoe@example.com → corporate VPN",e:"h8mail breach hit with cleartext password; authorized test confirmed VPN login (no MFA).",i:"Full remote network access via one leaked credential.",s:"C",r:"Enforce MFA, reset accounts, deploy breached-password screening."}},
+
+{id:"photon",name:"Photon",cat:"osint",sub:"Web intel",status:null,
+ tag:"Fast OSINT web crawler — extracts URLs, emails, secrets, files and Wayback data.",
+ what:"Crawls a site and extracts URLs, emails, social accounts, files by extension, secret-looking strings, and Wayback data into tidy files. Quickly understand a web app's structure and mine it for leaked emails, endpoints and sensitive files before deeper testing.",
+ links:[["GitHub","https://github.com/s0md3v/Photon"],["Kali","photon"]],
+ install:`git clone https://github.com/s0md3v/Photon.git\ncd Photon && pip3 install -r requirements.txt && python3 photon.py -h`,
+ usage:`python3 photon.py -u https://example.com -l 2\npython3 photon.py -u https://example.com -l 3 -t 10 -d 1 --wayback\npython3 photon.py -u https://example.com -o example_crawl --export=json`,
+ check:["secret.txt — API keys/tokens in pages or JS","emails.txt — harvested emails","files.txt — exposed .sql/.bak/.zip/.env","urls.txt — hidden paths, admin routes, API endpoints","Wayback URLs — old endpoints that may still work"],
+ findings:[["Live API key in JS that authenticates","TP","Real secret exposure","Validate scope safely (non-destructive)"],["String matches a key regex but inert/public","FP","Pattern false hit","Identify key type"],["Exposed .env or backup URL","NV","Confirm accessibility","curl the URL"],["Normal public endpoint","INFO","Expected","Document"]],
+ validate:`curl -sI https://example.com/backup.zip | head\ncurl -s -o /dev/null -w "%{http_code}\\n" https://example.com/admin/api`,
+ ex:{t:"Hardcoded API Key Exposed in Client-Side JavaScript",a:"https://example.com/static/app.js",e:"Photon secret.txt; key confirmed as a live third-party token with read scope (validated non-destructively).",i:"Unauthorized use of the target's third-party service / data.",s:"H",r:"Revoke/rotate key; move secrets server-side; restrict scope."}},
+
+{id:"blackbird",name:"blackbird",cat:"osint",sub:"Username OSINT",status:null,
+ tag:"Fast username + email account discovery across 600+ platforms, with web UI and reports.",
+ what:"Searches accounts by username and email across 600+ platforms (integrates WhatsMyName for usernames), with web UI, CLI and PDF/CSV export. A modern Sherlock/Maigret alternative — notably supports email search and report output.",
+ links:[["GitHub","https://github.com/p1ngul1n0/blackbird"],["Docs","https://p1ngul1n0.gitbook.io/blackbird/"]],
+ install:`git clone https://github.com/p1ngul1n0/blackbird\ncd blackbird && pip install -r requirements.txt && python blackbird.py --help`,
+ usage:`python blackbird.py --username johndoe\npython blackbird.py --email johndoe@example.com\npython blackbird.py --web          # http://127.0.0.1:9797\npython blackbird.py -f johndoe.json`,
+ check:["High-signal hits (GitHub, dev forums, breach-prone sites)","Email-based hits → combine with holehe/GHunt","Cross-platform correlation (work↔personal)","Catch-all false positives — verify surprising hits"],
+ findings:[["Discovered account leaks internal info/creds","TP","Real exposure","Manual review"],["'Found' on a catch-all 200 site","FP","Weak detection","Open the URL"],["Alt account suggesting another identity","NV","Unproven link","Corroborate content"],["Mainstream public account","INFO","Expected","Document"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" https://platform.example/u/johndoe\n# then open genuinely-found profiles and confirm the content matches the target`,
+ ex:{t:"Employee Persona Mapped Across 600+ Platforms",a:"johndoe / johndoe@example.com",e:"blackbird cross-platform + email matches; a forum profile discloses role and work email.",i:"Rich pretext material for spear-phishing/vishing.",s:"L",r:"OSINT-hygiene training; separate work/personal identities."}},
+
+{id:"socialscan",name:"socialscan",cat:"osint",sub:"Account check",status:null,
+ tag:"Accurately checks if an email/username is taken, available or invalid via real registration logic.",
+ what:"Checks whether an email or username is registered on platforms using each platform's actual registration/login logic (not just HTTP status), distinguishing taken / available / invalid with low false positives. A cleaner signal than broad username scanners for the platforms it covers.",
+ links:[["GitHub","https://github.com/iojw/socialscan"],["PyPI","socialscan"]],
+ install:`pipx install socialscan   # or: pip install socialscan`,
+ usage:`socialscan target@example.com johndoe acme_admin\nsocialscan --input identifiers.txt --json results.json\nsocialscan johndoe --available-only`,
+ check:["'Taken' on sensitive platforms for a corp email","'Available' official brand handle → impersonation risk","taken/available/invalid distinction avoids status-code FPs"],
+ findings:[["Unregistered official brand handle on a major platform","TP","Squatting/impersonation exposure","Confirm unclaimed + brand-relevant"],["'Taken' confirming a target account exists","NV","Enables targeting","Corroborate ownership"],["'Available' generic username","INFO","Not sensitive","Document"],["Platform logic change causing a wrong verdict","FP","Tool out of date","Manual check"]],
+ validate:`# Open the registration page for that handle/email and check the error vs success message.`,
+ ex:{t:"Unclaimed Official Social Handles Enable Brand Impersonation",a:"Brand username on a major platform",e:"socialscan reports 'available'; manual check confirms unregistered.",i:"An attacker could register it to impersonate the brand.",s:"M",r:"Defensively register official handles; monitor for look-alikes."}},
+
+{id:"ctfr",name:"CTFR",cat:"osint",sub:"CT subdomains",status:null,
+ tag:"Instant subdomain enumeration by abusing Certificate Transparency logs (crt.sh).",
+ what:"Returns subdomains from CT logs in seconds — no brute force, zero target contact. CT logs capture virtually every TLS cert, including internal-looking and recently issued hosts. Fast, passive, high-accuracy subdomain discovery.",
+ links:[["GitHub","https://github.com/UnaPibaGeek/ctfr"],["pip remake","ctsf"]],
+ install:`git clone https://github.com/UnaPibaGeek/ctfr.git\ncd ctfr && pip3 install -r requirements.txt && python3 ctfr.py --help\n# or: pipx install ctsf`,
+ usage:`python3 ctfr.py -d example.com\npython3 ctfr.py -d example.com -o subs.txt\n\n# Pure crt.sh (fallback/validation)\ncurl -s "https://crt.sh/?q=%25.example.com&output=json" | jq -r '.[].name_value' | sed 's/\\*\\.//g' | sort -u`,
+ check:["Internal/non-prod names CT leaked (vpn/dev/internal/git)","Recently issued certs for brand-new hosts","Wildcard SANs (scope + naming scheme)","Hosts that no longer resolve (CT is historical)"],
+ findings:[["CT host serving an exposed/weak service","TP","Real exposure","Confirm resolution + weakness"],["CT entry for a decommissioned host","FP","Historical cert","dig check"],["New internal-looking subdomain","NV","Must resolve + be in scope","dig + HTTP probe"],["Standard public cert SAN","INFO","Expected","Document"]],
+ validate:`for h in $(cat subs.txt); do echo -n "$h "; dig +short "$h" | head -1; done\ncurl -sI https://dev.example.com | head`,
+ ex:{t:"Internal Service Discovered via Certificate Transparency",a:"jenkins.example.com (from CT logs)",e:"CTFR + crt.sh JSON; host resolves and serves a Jenkins login.",i:"Exposed CI/CD surface; often a path to code/secrets/RCE.",s:"H",r:"VPN/IP-restrict internal tooling; avoid public certs for internal hosts."}},
+
+{id:"gitdorker",name:"GitDorker",cat:"osint",sub:"Code secrets",status:null,
+ tag:"Automates GitHub dorking to surface secrets committed to public repos.",
+ what:"Runs a large curated list of dorks against the GitHub Search API to surface accidentally committed secrets — API keys, passwords, .env files, private keys, internal hostnames — tied to a target org/domain. Mechanizes a tedious manual process at scale.",
+ links:[["GitHub","https://github.com/obheda12/GitDorker"],["Dorks","dorks/alldorks.txt (bundled)"]],
+ install:`git clone https://github.com/obheda12/GitDorker\ncd GitDorker && pip3 install -r requirements.txt && python3 GitDorker.py -h\n# Needs a GitHub PAT (2+ tokens recommended to avoid 30 req/min rate limits)`,
+ usage:`python3 GitDorker.py -tf tokens.txt -q example.com -d dorks/alldorks.txt -o example_gitdork\npython3 GitDorker.py -tf tokens.txt -q example.com -d dorks/medium_dorks.txt   # confirm flags with -h`,
+ check:["Live credentials/keys (AKIA…, Google, Slack, DB strings)",".env / config files committed by employees","Internal hostnames, URLs, infra references","Private keys (BEGIN ... PRIVATE KEY)","Old commits — secrets removed from HEAD still in history"],
+ findings:[["Valid live AWS key, confirmed active (read-only)","TP","Real secret exposure","aws sts get-caller-identity (authorized)"],["String matches a dork but is a placeholder","FP","Dummy/sample value","Identify key type"],["Internal hostname in a public repo","NV","Assess sensitivity","Corroborate ownership"],["Public, non-sensitive config","INFO","Expected","Document"]],
+ validate:`AWS_ACCESS_KEY_ID=AKIA... AWS_SECRET_ACCESS_KEY=... aws sts get-caller-identity\ngit clone <repo> && git log -p | grep -iE 'api_key|secret|password|token'`,
+ ex:{t:"Active Cloud Credentials Leaked in Public GitHub Repository",a:"github.com/<employee>/<repo> (.env)",e:"GitDorker hit; aws sts get-caller-identity (authorized) confirmed the key is live for the target account.",i:"Unauthorized cloud access; potential data breach / resource abuse.",s:"C",r:"Revoke/rotate keys, purge history (filter-repo/BFG), enable push-protection, educate devs."}},
+
+{id:"googledork",name:"Google Dorking / GHDB",cat:"osint",sub:"Search dorking",status:null,
+ tag:"Advanced search operators to find exposed content a target never meant to publish.",
+ what:"Use advanced operators (and the Google Hacking Database of proven queries) to surface login portals, open directories, config/backup files, error messages and devices already indexed by search engines — zero target contact. pagodo automates GHDB dorks.",
+ links:[["GHDB","https://www.exploit-db.com/google-hacking-database"],["pagodo","https://github.com/opsdisk/pagodo"]],
+ install:`# Manual dorking needs no install. Automation:\ngit clone https://github.com/opsdisk/pagodo.git\ncd pagodo && pip install -r requirements.txt && python3 pagodo.py -h`,
+ usage:`site:example.com -www\nsite:example.com ext:pdf OR ext:xlsx\nsite:example.com inurl:admin\nsite:example.com intitle:"index of"\nsite:example.com ext:sql OR ext:bak OR ext:log\n"example.com" filetype:env`,
+ check:["'Index of /' open directories","Exposed config/backup/db files (.env/.sql/.bak/wp-config)","Login/admin portals not meant to be public","Error pages/stack traces (paths, versions, SQL)","Cached pages of removed content"],
+ findings:[["Exposed .sql dump downloadable with real data","TP","Confirmed data exposure","curl download + confirm sensitivity"],["Google cache of a now-protected page","INFO","No longer live","Check live URL"],["Admin portal indexed","NV","Depends on auth strength","Probe auth behaviour"],["Public marketing PDF","INFO","Expected","Document"]],
+ validate:`curl -sI "https://example.com/backup.sql" | head\ncurl -s "https://example.com/backup.sql" | head -c 500   # sample to confirm sensitivity`,
+ ex:{t:"Database Backup Publicly Exposed and Indexed",a:"https://example.com/backups/db.sql",e:"GHDB-style dork (ext:sql); unauthenticated curl returns a real SQL dump with user records.",i:"Full data breach — credentials/PII exposed.",s:"C",r:"Remove file, restrict directory, deindex, rotate credentials, review prior access."}},
+
+/* ============ SECTION B — ATTACK SURFACE ============ */
+{id:"amass",name:"Amass (OWASP)",cat:"easm",sub:"Subdomain/asset",status:null,
+ tag:"OWASP flagship attack-surface mapper — deepest subdomain/asset enumeration + graph DB.",
+ what:"Discovers external assets (subdomains, IPs, ASNs, netblocks) by combining dozens of passive sources with active techniques (resolution, brute force, permutations, zone transfers), stored in a graph DB you can track over time. v5 subcommands: enum, subs, track, viz, assoc, engine.",
+ links:[["GitHub","https://github.com/owasp-amass/amass"],["Kali","amass"]],
+ install:`go install -v github.com/owasp-amass/amass/v5/cmd/amass@main\n# or: brew tap owasp-amass/homebrew-amass && brew install amass\n# or: sudo apt install amass`,
+ usage:`amass enum -passive -d example.com -o passive.txt\namass enum -active -brute -d example.com -o active.txt\namass enum -df domains.txt -o all.txt\namass viz -d3 -o graph.html\namass track -d example.com -since '04/06 00:00:00 2026 UTC'`,
+ check:["Internal/non-prod subdomains (dev/staging/vpn/jenkins/git)","Distinct netblocks & ASNs (scope + shadow IT)","Subdomains on cloud IPs → dangling-CNAME takeover","Permutation hits simpler tools miss"],
+ findings:[["Dangling CNAME to a deprovisioned cloud resource","TP","Subdomain-takeover risk","Confirm target is claimable"],["Brute hit that's a wildcard match","FP","Wildcard DNS","Random-label test"],["New subdomain with an exposed service","NV","Must resolve + be weak","dig + probe"],["Public prod subdomain","INFO","Expected","Document"]],
+ validate:`dig +short CNAME app.example.com\ncurl -sI https://app.example.com | head   # 404 'NoSuchBucket' => likely takeover\ndig +short random-9281.example.com         # wildcard check`,
+ ex:{t:"Subdomain Takeover via Dangling CNAME",a:"promo.example.com → example-promo.s3-website...amazonaws.com",e:"Amass enum; dig shows CNAME to an unclaimed S3 endpoint returning 'NoSuchBucket'.",i:"Attacker can claim the resource and serve content under a trusted subdomain.",s:"H",r:"Remove the dangling record or reclaim the resource; DNS hygiene monitoring."}},
+
+{id:"subfinder",name:"Subfinder",cat:"easm",sub:"Subdomain enum",status:null,
+ tag:"Fast passive-only subdomain enumeration — the quick first pass that feeds pipelines.",
+ what:"Queries many passive sources and returns valid subdomains quickly, no direct target traffic. Lighter and faster than Amass, with clean stdin/stdout for pipelines (feed to dnsx/httpx).",
+ links:[["GitHub","https://github.com/projectdiscovery/subfinder"],["Kali","subfinder"]],
+ install:`go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest   # needs go1.24\n# or: brew install subfinder | sudo apt install subfinder\n# keys: ~/.config/subfinder/provider-config.yaml`,
+ usage:`subfinder -d example.com -o subs.txt\nsubfinder -silent -d example.com | tee subs.txt\nsubfinder -dL domains.txt -all -recursive -o all_subs.txt\nsubfinder -silent -d example.com | dnsx -silent | httpx -silent -title -status-code`,
+ check:["Dev/staging/vpn hosts and odd subdomains","Treat output as candidates — resolve + probe before concluding"],
+ findings:[["Passive subdomain resolving to a vulnerable service","TP","Real exposure","Resolve + probe + test"],["Subdomain that no longer resolves","FP","Historical source","dnsx/dig"],["New host, resolution unknown","NV","Candidate only","Resolve + HTTP probe"],["Known prod host","INFO","Expected","Document"]],
+ validate:`cat subs.txt | dnsx -silent -a -resp\ncat subs.txt | httpx -silent -status-code -title -tech-detect`,
+ ex:{t:"Forgotten Legacy Application Exposed on Subdomain",a:"old-portal.example.com",e:"Subfinder → dnsx resolved → httpx shows a live login with an outdated framework banner.",i:"Unmaintained app expands attack surface; likely unpatched.",s:"M",r:"Decommission or patch; restrict access."}},
+
+{id:"assetfinder",name:"assetfinder",cat:"easm",sub:"Subdomain enum",status:null,
+ tag:"Tiny, fast tool that finds domains/subdomains related to a target — pipeline glue.",
+ what:"Minimal, fast passive subdomain finder (CT, archives, a few APIs). Ideal lightweight component to merge with subfinder/amass for extra coverage with near-zero overhead.",
+ links:[["GitHub","https://github.com/tomnomnom/assetfinder"]],
+ install:`go install github.com/tomnomnom/assetfinder@latest`,
+ usage:`assetfinder --subs-only example.com | sort -u > af_subs.txt\nassetfinder example.com                 # includes some out-of-scope related domains\nassetfinder --subs-only example.com | dnsx -silent | httpx -silent`,
+ check:["Subdomains unique to assetfinder (merge with others)","Related domains → sister brands/acquisitions (confirm scope)"],
+ findings:[["Unique live host serving a weakness","TP","Real exposure (after test)","Resolve + probe + test"],["Stale / out-of-scope entry","FP","Scope","Ownership + dig"],["Candidate subdomain","NV","Unverified","dnsx"],["Known host","INFO","Expected","Document"]],
+ validate:`cat af_subs.txt | dnsx -silent -a -resp`,
+ ex:{t:"Related Acquisition Domain Broadens Attack Surface",a:"legacybrand.example.net",e:"assetfinder related-domain output; WHOIS confirms same org ownership; live app.",i:"Additional in-scope exposure missed by single-domain enumeration.",s:"L",r:"Ensure asset inventory covers acquisitions; confirm scope."}},
+
+{id:"findomain",name:"Findomain",cat:"easm",sub:"Subdomain enum",status:null,
+ tag:"Fast Rust subdomain enumerator with a continuous monitoring mode.",
+ what:"Queries many CT/passive sources, optionally resolves, and can monitor for newly discovered subdomains over time. Another high-speed enumerator (different source mix catches extra hosts) plus attack-surface monitoring.",
+ links:[["GitHub","https://github.com/Findomain/Findomain"],["Kali","findomain"]],
+ install:`curl -LO https://github.com/findomain/findomain/releases/latest/download/findomain-linux.zip\nunzip findomain-linux.zip && chmod +x findomain && sudo mv findomain /usr/bin/\n# or: brew install findomain | cargo install findomain | sudo apt install findomain`,
+ usage:`findomain -t example.com\nfindomain -t example.com -r -u resolved.txt\nfindomain -f domains.txt -u all_subs.txt`,
+ check:["Resolved vs unresolved (-r) — resolved are actionable","Subdomains unique to Findomain's sources","Monitoring: newly appearing subdomains (fresh, unhardened)"],
+ findings:[["Resolved + weak service","TP","Real exposure (after test)","httpx + manual"],["Stale entry","FP","Source lag","dig"],["Unresolved/unknown","NV","Candidate","Resolve + probe"],["Known prod host","INFO","Expected","Document"]],
+ validate:`findomain -t example.com -r -u resolved.txt\ncat resolved.txt | httpx -silent -status-code -title`,
+ ex:{t:"Newly Provisioned Subdomain Exposes Unhardened Service",a:"new-api.example.com (Findomain monitoring)",e:"Findomain alert; httpx shows a live service with default config.",i:"Freshly deployed, often default-configured assets are high-risk.",s:"M",r:"Apply hardening baseline before public exposure; continuous monitoring."}},
+
+{id:"dnsx",name:"dnsx",cat:"easm",sub:"DNS toolkit",status:null,
+ tag:"Fast DNS resolution toolkit with wildcard filtering and CNAME/record probing.",
+ what:"Resolves large host lists, queries record types (A/CNAME/NS/PTR/TXT/MX…), filters wildcards, and does mass reverse lookups at speed. In the EASM pipeline it turns candidate subdomains into resolved real hosts and extracts CNAMEs for takeover detection.",
+ links:[["GitHub","https://github.com/projectdiscovery/dnsx"],["Kali","dnsx"]],
+ install:`go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest   # go1.21+\n# or: brew install dnsx | sudo apt install dnsx`,
+ usage:`cat subs.txt | dnsx -silent -o resolved.txt\ncat subs.txt | dnsx -silent -a -cname -resp\necho 203.0.113.0/24 | dnsx -silent -ptr -resp-only\ncat subs.txt | dnsx -silent -rl 100 -r resolvers.txt`,
+ check:["CNAMEs pointing to third-party/cloud services (takeover)","Hosts resolving to internal/RFC1918 IPs (info leak)","Wildcard-filtered results (trust these)","PTR names from reverse sweeps"],
+ findings:[["CNAME to an unclaimed service endpoint","TP","Takeover risk","Confirm endpoint is claimable"],["Resolved host with weak service","TP","Real exposure (after test)","Probe + test"],["Public A record","INFO","Expected","Document"],["Resolver glitch / transient NXDOMAIN","FP","Network noise","Re-resolve another resolver"]],
+ validate:`dig +short CNAME promo.example.com\ndig +short A internal.example.com   # 10.x/192.168.x => internal leak`,
+ ex:{t:"Internal IP Disclosure in Public DNS",a:"intranet.example.com → 10.20.30.40",e:"dnsx -a -resp shows an RFC1918 A record in public DNS; confirmed with dig.",i:"Leaks internal addressing, aiding lateral-movement planning.",s:"L",r:"Split-horizon DNS; remove internal records from public zones."}},
+
+{id:"httpx",name:"httpx",cat:"easm",sub:"HTTP probe",status:null,
+ tag:"Fast HTTP toolkit — probes live web servers with titles, status, tech, TLS and path checks.",
+ what:"Probes hosts/URLs for live web servers and extracts status codes, titles, technologies, headers, TLS, redirects, CDN. Turns resolved hosts into a prioritized list of live web apps. (Kali package is httpx-toolkit to avoid the Python httpx collision.)",
+ links:[["GitHub","https://github.com/projectdiscovery/httpx"],["Kali","httpx-toolkit"]],
+ install:`go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest   # go >=1.25\n# or: brew install httpx | sudo apt install httpx-toolkit`,
+ usage:`cat resolved.txt | httpx -silent -o live.txt\ncat resolved.txt | httpx -silent -title -status-code -tech-detect -web-server -ip\nsubfinder -silent -d example.com | dnsx -silent | httpx -silent -title -status-code -tech-detect\ncat hosts.txt | httpx -silent -ports 80,443,8080,8443 -path "/admin,/.git/config,/actuator" -status-code`,
+ check:["Admin/login panels, dashboards (Jenkins/Grafana/etc.)","401/403 (gated), 500 (error leaks), 200 on sensitive paths","Tech-detect / server versions → CVE leads","/.git/config, /actuator, /.env returning 200","Default/placeholder titles (forgotten apps)"],
+ findings:[["/.git/config returns 200 with real repo config","TP","Source-code exposure","Download + confirm repo"],["403 on /admin","NV","Gated — not a finding","Test auth/bypass"],["Tech-detect flags an old version","NV","Banner inference","Confirm version/CVE"],["Standard 200 marketing page","INFO","Expected","Document"]],
+ validate:`curl -s https://example.com/.git/config\ncurl -s https://example.com/.git/HEAD        # 'ref: refs/heads/main' => exposed repo\ncurl -s https://example.com/actuator/env | head`,
+ ex:{t:"Exposed .git Directory Enables Source Code Disclosure",a:"https://app.example.com/.git/",e:"httpx path probe returned 200; curl of /.git/config and /.git/HEAD confirms a live repository.",i:"Full source-code and commit-history disclosure; may contain secrets.",s:"H",r:"Block access to .git; remove VCS metadata from web roots; rotate secrets."}},
+
+{id:"gowitness",name:"gowitness",cat:"easm",sub:"Screenshots",status:null,
+ tag:"Headless-Chrome bulk screenshots + searchable gallery for fast visual triage.",
+ what:"Drives headless Chrome to screenshot a list of web targets and records metadata, then serves a searchable gallery. Turns hundreds of live hosts into a scannable wall of screenshots to spot login portals, default pages and appliances. v3.x CLI.",
+ links:[["GitHub","https://github.com/sensepost/gowitness"],["Docker","ghcr.io/sensepost/gowitness:latest"]],
+ install:`go install github.com/sensepost/gowitness@latest   # needs Chrome/Chromium\n# or: docker pull ghcr.io/sensepost/gowitness:latest`,
+ usage:`gowitness scan single --url "https://example.com" --write-db\ngowitness scan file -f live.txt --write-db --screenshot-path ./screens\ngowitness scan nmap -f scan.xml --write-db\ngowitness report server            # http://localhost:7171`,
+ check:["Login/admin portals → prioritize auth testing","Default/install pages (forgotten hosts)","Vendor appliance UIs (printers, cameras, Jenkins/Grafana/Kibana)","Error pages/stack traces","Visually identical clusters (test once, apply broadly)"],
+ findings:[["Admin panel accepts default credentials","TP","Access-control failure","Confirm login (authorized)"],["A login portal (no weakness yet)","NV","Not a finding alone","Test auth"],["Default web-server welcome page","NV","Possible forgotten host","Investigate"],["Normal branded app","INFO","Expected","Document"]],
+ validate:`curl -s -u admin:admin https://device.example.com/api/status -o /dev/null -w "%{http_code}\\n"\n# 200 => default creds accepted`,
+ ex:{t:"Management Interface Accessible with Default Credentials",a:"https://jenkins.example.com",e:"gowitness screenshot flagged Jenkins; authorized test confirmed default/weak admin creds.",i:"CI/CD compromise → code execution, secret theft, supply-chain risk.",s:"C",r:"Change defaults, enforce SSO/MFA, restrict to VPN, patch."}},
+
+{id:"cloud_enum",name:"cloud_enum",cat:"easm",sub:"Cloud assets",status:null,
+ tag:"Enumerates public AWS/Azure/GCP resources (buckets, blobs, functions) from keywords.",
+ what:"Multi-cloud OSINT: brute-forces resource names from keywords to find public S3 buckets, Azure blobs/containers/websites, and GCP buckets/app engine/functions — no credentials. Finds exposed/misconfigured cloud storage, a common high-impact finding.",
+ links:[["GitHub","https://github.com/initstring/cloud_enum"],["Kali","cloud-enum"]],
+ install:`sudo apt install cloud-enum\n# or: git clone https://github.com/initstring/cloud_enum.git && cd cloud_enum && pip3 install -r requirements.txt`,
+ usage:`python3 cloud_enum.py -k example -k example.com -k examplecorp\npython3 cloud_enum.py -k examplecorp -t 10\npython3 cloud_enum.py -k examplecorp --quickscan`,
+ check:["OPEN / publicly listable buckets (browse for sensitive files)","Azure blob containers / websites returning listings","GCP buckets with public read/write","Resource names confirming internal naming (even if protected)"],
+ findings:[["Public-read S3 bucket exposing sensitive files","TP","Real data exposure","List + sample + confirm sensitivity"],["Bucket exists but access denied","NV","Name confirmed, no access","Note; don't claim exposure"],["Writable public bucket","TP","Integrity/supply-chain risk (High)","Confirm write (non-destructive marker)"],["Name guess with no resource","FP","No actual resource","Confirm 404/NoSuchBucket"]],
+ validate:`curl -s "https://examplecorp-backups.s3.amazonaws.com/" | head\naws s3 ls s3://examplecorp-backups --no-sign-request\ncurl -s "https://examplecorp.blob.core.windows.net/backups?restype=container&comp=list" | head`,
+ ex:{t:"Publicly Readable S3 Bucket Exposes Sensitive Backups",a:"examplecorp-backups (AWS S3)",e:"cloud_enum flagged OPEN; aws s3 ls --no-sign-request lists DB backups; a sampled object confirms real data.",i:"Unauthenticated access to confidential data — full breach.",s:"C",r:"Block public access (account+bucket), least-privilege policies, logging, rotate data."}},
+
+{id:"puredns",name:"puredns (+ massdns)",cat:"easm",sub:"Mass resolve",status:null,
+ tag:"High-volume subdomain brute force/resolution with accurate wildcard filtering.",
+ what:"Wraps massdns and adds wildcard filtering + trusted-resolver validation, stripping catch-all noise and DNS-poisoned answers. For high-volume active subdomain discovery and cleanly resolving big lists without false positives.",
+ links:[["GitHub","https://github.com/d3mondev/puredns"],["massdns","https://github.com/blechschmidt/massdns"]],
+ install:`git clone https://github.com/blechschmidt/massdns.git\ncd massdns && make && sudo make install\ngo install github.com/d3mondev/puredns/v2@latest`,
+ usage:`puredns resolve subs.txt -r resolvers.txt -w resolved.txt\npuredns bruteforce wordlist.txt example.com -r resolvers.txt -w brute.txt\ncat subs.txt | puredns resolve -r resolvers.txt`,
+ check:["Newly brute-forced hosts not found passively","CNAMEs among results → takeover candidates","High-trust output (wildcards filtered) — still probe liveness"],
+ findings:[["Brute host serving an exposed admin/service","TP","Real exposure (after test)","httpx + manual"],["Name resolving only via wildcard","FP","Wildcard leakage","Random-label check"],["Resolved internal host","NV","Confirm scope + service","dig + probe"],["Known prod host","INFO","Expected","Document"]],
+ validate:`dig +short random-nonexistent-9281.example.com   # confirm no wildcard\ncat resolved.txt | httpx -silent -status-code -title`,
+ ex:{t:"Brute-Force Subdomain Discovery Reveals Exposed Internal Tool",a:"ci.example.com (active brute force only)",e:"puredns bruteforce (wildcard-filtered) → httpx confirms a live CI dashboard.",i:"Internal tooling exposed to the internet; path to code/secrets.",s:"H",r:"VPN-gate internal services; monitor DNS."}},
+
+{id:"shuffledns",name:"shuffledns",cat:"easm",sub:"Mass resolve",status:null,
+ tag:"massdns wrapper for active brute force + resolution with wildcard handling (PD pipeline).",
+ what:"ProjectDiscovery's massdns wrapper for active subdomain brute-forcing and resolution with wildcard handling — the same niche as puredns, native to the PD toolchain (subfinder → shuffledns → httpx → nuclei).",
+ links:[["GitHub","https://github.com/projectdiscovery/shuffledns"]],
+ install:`# massdns first (see puredns), then:\ngo install -v github.com/projectdiscovery/shuffledns/cmd/shuffledns@latest\n# or: brew install shuffledns`,
+ usage:`shuffledns -d example.com -list subs.txt -r resolvers.txt -o resolved.txt\nshuffledns -d example.com -w wordlist.txt -r resolvers.txt -o brute.txt\nsubfinder -silent -d example.com | shuffledns -d example.com -r resolvers.txt -silent`,
+ check:["Unique brute-forced hosts","CNAME takeover candidates","Internal hosts in resolved output"],
+ findings:[["Resolved host serving a weakness","TP","Real exposure (after test)","httpx + manual"],["Wildcard leakage","FP","Catch-all","Random-label test"],["Unknown-service host","NV","Candidate","dig + probe"],["Known prod host","INFO","Expected","Document"]],
+ validate:`dig +short random-9281.example.com\ncat resolved.txt | httpx -silent`,
+ ex:{t:"Active Brute Force Surfaces a Forgotten VPN Portal",a:"vpn-test.example.com",e:"shuffledns brute force → httpx confirms a live VPN portal with an outdated appliance banner.",i:"Internet-facing legacy appliance; brute-force/CVE target.",s:"M",r:"Patch or decommission; VPN-gate; monitor."}},
+
+{id:"gau",name:"gau (getallurls)",cat:"easm",sub:"Historical URLs",status:null,
+ tag:"Pulls known historical URLs from Wayback, Common Crawl, OTX and URLScan — passively.",
+ what:"Mines public archives for a domain's known URLs — old endpoints, parameters, API paths, files that may still be live but aren't linked anywhere current. Prime spots for forgotten vulnerabilities and exposed parameters. Pairs with katana (live crawl).",
+ links:[["GitHub","https://github.com/lc/gau"],["waybackurls","https://github.com/tomnomnom/waybackurls"]],
+ install:`go install github.com/lc/gau/v2/cmd/gau@latest\ngo install github.com/tomnomnom/waybackurls@latest`,
+ usage:`printf example.com | gau --o gau_urls.txt\ngau --subs --providers wayback,commoncrawl,otx,urlscan example.com\ngau example.com | grep '=' | sort -u > params.txt\ncat domains.txt | waybackurls > wb_urls.txt`,
+ check:["Parameterized URLs (?id= ?file= ?url= ?redirect=) → IDOR/LFI/SSRF/SQLi","Old API endpoints/versions still responding","Sensitive file paths still live (.json/.bak/.sql/admin)","JS files → pull and scan for endpoints/secrets"],
+ findings:[["Legacy endpoint live and vulnerable (unauth API)","TP","Real exposure","Reproduce the issue"],["Historical URL now 404","INFO","No longer live","httpx check"],["Injectable-looking parameter","NV","Candidate","Manual/automated testing"],["Archived public page","INFO","Expected","Document"]],
+ validate:`cat gau_urls.txt | httpx -silent -status-code -mc 200,401,403,500\ncurl -s -I "https://example.com/go?url=https://evil.example" | grep -i location`,
+ ex:{t:"Legacy Unauthenticated API Endpoint Exposes User Data",a:"https://example.com/api/v1/users?all=true",e:"gau from Wayback/CommonCrawl; httpx 200; manual request returns user records without auth.",i:"Unauthenticated PII disclosure via a forgotten endpoint.",s:"H",r:"Decommission legacy endpoints, enforce auth, add API gateway/inventory."}},
+
+{id:"eyewitness",name:"EyeWitness",cat:"easm",sub:"Screenshots",status:null,
+ tag:"Bulk screenshots + fingerprinting + default-credential suggestions. (Now RedSiege org.)",
+ what:"Screenshots web/RDP/VNC targets, fingerprints tech, groups similar pages, builds an HTML report, and suggests default credentials for recognized products. The alternative to gowitness with stronger fingerprinting and default-cred hints.",
+ links:[["GitHub","https://github.com/RedSiege/EyeWitness"],["Kali","eyewitness"]],
+ install:`sudo apt install eyewitness\n# Source:\ngit clone https://github.com/RedSiege/EyeWitness.git\ncd EyeWitness/Python/setup && sudo ./setup.sh && cd ..`,
+ usage:`python3 EyeWitness.py --web -f live.txt -d report\npython3 EyeWitness.py -x nmap.xml --web -d report_dir\npython3 EyeWitness.py --web -f live.txt --user-agent "Mozilla/5.0 ..." --timeout 30 --resume ew.db`,
+ check:["'Default credentials' annotations → immediate leads","Login/admin portals and appliance UIs","Grouped identical apps (test one, apply fleet-wide)","Headers/tech per host → version/CVE leads"],
+ findings:[["Appliance accepts the flagged default creds","TP","Access-control failure","Confirm login (authorized)"],["'Default creds' suggestion that doesn't work","FP","Heuristic guess","Test manually"],["Exposed login portal","NV","Not a finding alone","Auth testing"],["Branded production app","INFO","Expected","Document"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" -u admin:password https://appliance.example.com/`,
+ ex:{t:"Network Appliance Exposed with Vendor Default Credentials",a:"https://fw-mgmt.example.com",e:"EyeWitness screenshot + default-cred suggestion; authorized login with vendor defaults succeeded.",i:"Full administrative control of a perimeter device.",s:"C",r:"Change defaults, restrict management plane to VPN, enforce MFA, patch."}},
+
+{id:"pdtm",name:"pdtm",cat:"easm",sub:"Tool manager",status:null,
+ tag:"ProjectDiscovery Tool Manager — installs/updates the whole PD suite in one command.",
+ what:"Installs, updates and manages the ProjectDiscovery toolchain (subfinder, dnsx, httpx, naabu, nuclei, katana + ~20 more), handling versions and PATH. Not a scanner — infrastructure that keeps recon tooling current (PD tools warn of breaking changes between releases).",
+ links:[["GitHub","https://github.com/projectdiscovery/pdtm"]],
+ install:`go install -v github.com/projectdiscovery/pdtm/cmd/pdtm@latest\n# adds ~/.pdtm/go/bin to PATH`,
+ usage:`pdtm -install-all     # (-ia) install the whole suite\npdtm -i subfinder,dnsx,httpx,naabu,nuclei,katana\npdtm -update-all      # (-ua) update everything\npdtm                  # show status`,
+ check:["Versions installed (confirm current)","PATH correctness (~/.pdtm/go/bin)","Which tools present vs needed"],
+ findings:[["N/A — tool manager","INFO","Produces no security findings","Verify tools installed"]],
+ validate:`subfinder -version && httpx -version && nuclei -version && naabu -version\necho $PATH | tr ':' '\\n' | grep pdtm`,
+ ex:{t:"(Not a finding-producing tool)",a:"—",e:"Environment-setup utility; document in methodology appendix.",i:"—",s:"L",r:"—"}},
+
+/* ============ SECTION C — RECON & ENUM ============ */
+{id:"nmap",name:"Nmap",cat:"recon",sub:"Port/service scan",status:null,
+ tag:"The foundational scanner — ports, service/version, OS, and thousands of NSE scripts.",
+ what:"Discovers live hosts, enumerates TCP/UDP ports, fingerprints services and versions, identifies the OS, and runs NSE scripts for vuln detection and enumeration. On essentially every engagement to turn IPs into a detailed service inventory.",
+ links:[["Site","https://nmap.org"],["GitHub","https://github.com/nmap/nmap"],["Kali","nmap"]],
+ install:`sudo apt install nmap\nls /usr/share/nmap/scripts/   # NSE scripts`,
+ usage:`nmap -sS -T4 --top-ports 1000 203.0.113.10\nsudo nmap -sS -sV -sC -O -p- -T4 203.0.113.10 -oA nmap_full\nsudo nmap -sU --top-ports 100 203.0.113.10 -oA nmap_udp\nnmap --script ssl-enum-ciphers -p 443 example.com\nnmap --script "smb-enum-shares,smb-vuln-*" -p445 10.10.10.5`,
+ check:["Unexpected ports: 22, 3389, 5985/5986, databases, 445, 23, 21","Service versions → CVEs; flag EOL software","NSE output (anonymous FTP, open shares, default creds)","OS detection — unsupported/EOL OSes","TLS: weak ciphers, SSLv3/TLS1.0, expired/self-signed","Filtered vs closed (firewall posture)"],
+ findings:[["NSE confirms anonymous FTP with sensitive files","TP","Demonstrated exposure","Manual login, confirm contents"],["-sV version implies a CVE (untested)","NV","Banner inference","Confirm version + PoC"],["Port open but service since closed","FP","Timing/stale","Re-scan, nc connect"],["Standard HTTPS/SSH open","INFO","Expected","Document"]],
+ validate:`nc -nv 203.0.113.10 21\nftp 203.0.113.10          # anonymous / <any>\nnmap --script ssl-enum-ciphers -p443 example.com`,
+ ex:{t:"Anonymous FTP Access Exposes Internal Files",a:"203.0.113.10:21",e:"nmap -sC flagged ftp-anon; manual ftp login as anonymous listed and downloaded internal documents.",i:"Unauthenticated file disclosure; foothold if writable.",s:"H",r:"Disable anonymous FTP; migrate to SFTP with auth; restrict by IP."}},
+
+{id:"naabu",name:"naabu",cat:"recon",sub:"Port scan",status:null,
+ tag:"Fast Go port scanner — the first pass that feeds Nmap for service detection.",
+ what:"Fast SYN/CONNECT/UDP port scanner that quickly reduces a large host list to open ports, then hands them to Nmap -sV/-sC. Speed and depth without scanning all 65k ports with Nmap directly.",
+ links:[["GitHub","https://github.com/projectdiscovery/naabu"],["Kali","naabu"]],
+ install:`sudo apt install -y libpcap-dev\ngo install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest`,
+ usage:`naabu -host example.com -top-ports 1000\nnaabu -list hosts.txt -p - -o ports.txt\nnaabu -host 203.0.113.10 -nmap-cli 'nmap -sV -sC'\nsubfinder -silent -d example.com | naabu -silent`,
+ check:["Management services, databases, SMB, legacy protocols","Always pass hits to Nmap -sV before concluding"],
+ findings:[["Open port → confirmed vulnerable/exposed service","TP","Real exposure (after Nmap)","Nmap -sV + manual test"],["Port reported open but closed on recheck","FP","Rate/timing artifact","Re-scan / nc"],["Open management port","NV","Depends on exposure/creds","Service testing"],["Expected web port","INFO","Expected","Document"]],
+ validate:`nc -nv 203.0.113.10 6379\nsudo nmap -sV -p6379 203.0.113.10`,
+ ex:{t:"Unauthenticated Redis Instance Exposed",a:"203.0.113.10:6379",e:"naabu found 6379 → Nmap -sV confirmed Redis → manual redis-cli INFO/CONFIG GET succeeded without auth.",i:"Data access and potential RCE.",s:"C",r:"Enable auth/requirepass, bind to localhost/VPC, firewall 6379."}},
+
+{id:"masscan",name:"masscan",cat:"recon",sub:"Mass port scan",status:null,
+ tag:"Asynchronous internet-scale port scanner — sweep huge ranges in minutes.",
+ what:"Scans huge IP ranges extremely fast by transmitting packets asynchronously (Nmap-like syntax). For sweeping very large address spaces, then feeding results to Nmap for detail. Aggressive — tune --rate and get authorization.",
+ links:[["GitHub","https://github.com/robertdavidgraham/masscan"],["Kali","masscan"]],
+ install:`sudo apt install masscan\n# or: git clone https://github.com/robertdavidgraham/masscan.git && cd masscan && make && sudo make install`,
+ usage:`sudo masscan 203.0.113.0/24 -p80,443,22,3389,8080 --rate 1000 -oL out.txt\nsudo masscan 10.0.0.0/16 -p0-65535 --rate 10000 -oG masscan.gnmap\nsudo masscan 203.0.113.0/24 -p1-65535 --excludefile out_of_scope.txt --rate 2000`,
+ check:["Open ports across the whole range (what exists)","Unexpected hosts/ports in large blocks (shadow IT)","Clusters of a sensitive port (systemic exposure)","Feed every open host:port to Nmap -sV"],
+ findings:[["Open sensitive port confirmed vulnerable via Nmap","TP","Real exposure","Nmap -sV + test"],["Port 'open' due to rate artifact","FP","Too-high rate/packet loss","Re-scan slower / Nmap"],["Open port, service unknown","NV","Needs detail","Nmap -sV"],["Expected service","INFO","Expected","Document"]],
+ validate:`sudo nmap -sV -sC -p3389 203.0.113.44\nnc -nv 203.0.113.44 3389`,
+ ex:{t:"Widespread RDP Exposure Across External Range",a:"Multiple hosts in 203.0.113.0/24 on 3389",e:"masscan swept the range → Nmap -sV confirmed internet-facing RDP on several hosts.",i:"Large brute-force/credential-stuffing and ransomware entry surface.",s:"H",r:"Remove RDP from the internet; require VPN + MFA; enable NLA; monitor."}},
+
+{id:"rustscan",name:"RustScan",cat:"recon",sub:"Port scan",status:null,
+ tag:"Very fast port scanner that auto-pipes open ports into Nmap. All 65k ports in seconds.",
+ what:"Modern Rust port scanner that scans all 65k ports in seconds then automatically pipes open ports into Nmap for service/version detection — naabu-like speed with a seamless Nmap hand-off built in, plus a scripting engine.",
+ links:[["GitHub","https://github.com/RustScan/RustScan"],["Kali","rustscan"]],
+ install:`sudo apt install rustscan\n# or: cargo install rustscan | brew install rustscan\n# or: docker pull rustscan/rustscan:latest`,
+ usage:`rustscan -a 203.0.113.10\nrustscan -a 203.0.113.10 --range 1-65535 -- -sV -sC -oA rustscan_nmap\nrustscan -a 203.0.113.0/24 -b 2000\nrustscan -a 203.0.113.10 --greppable`,
+ check:["Management/database/legacy/SMB ports + versions in piped Nmap output","Lower -b (batch size) if ports disappear on recheck"],
+ findings:[["Confirmed exposed/vulnerable service","TP","Real exposure (after Nmap/manual)","Nmap -sV + manual"],["Port that vanishes on recheck","FP","Batch size too high → drops","Lower -b, re-scan"],["Open management port","NV","Depends on exposure","Service testing"],["Expected service","INFO","Expected","Document"]],
+ validate:`nc -nv 203.0.113.10 5432\nsudo nmap -sV -p5432 203.0.113.10`,
+ ex:{t:"Exposed Database Service via Fast Scan + Nmap Detection",a:"203.0.113.10:5432",e:"RustScan found the open port and auto-ran Nmap -sV confirming PostgreSQL; manual psql confirmed reachability.",i:"Direct database exposure; brute-force/known-CVE risk.",s:"H",r:"Firewall the port, bind to private interfaces, enforce auth + TLS."}},
+
+{id:"ffuf",name:"ffuf",cat:"recon",sub:"Web fuzzer",status:null,
+ tag:"Fast, flexible web fuzzer — FUZZ anywhere (paths, params, headers, vhosts) with powerful filters.",
+ what:"Put the FUZZ keyword anywhere in a request and iterate a wordlist at speed, with match/filter rules on status/size/words/regex. Directory/file discovery, parameter discovery, vhost fuzzing, auth/IDOR fuzzing — the Swiss-army fuzzer.",
+ links:[["GitHub","https://github.com/ffuf/ffuf"],["Kali","ffuf"]],
+ install:`go install github.com/ffuf/ffuf/v2@latest   # or: sudo apt install ffuf`,
+ usage:`ffuf -u https://example.com/FUZZ -w raft-medium-directories.txt -mc 200,204,301,302,401,403\nffuf -u https://example.com/FUZZ -w wordlist.txt -e .php,.bak,.old,.zip -ac\nffuf -u 'https://example.com/page?FUZZ=test' -w params.txt -fs 4242\nffuf -u https://example.com/ -H "Host: FUZZ.example.com" -w subdomains.txt -fs 0\nffuf -u https://example.com/login -X POST -d 'user=admin&pass=FUZZ' -H 'Content-Type: application/x-www-form-urlencoded' -w passwords.txt -fc 401`,
+ check:["Hidden dirs/files (/admin /backup /.git /api /config, .bak/.zip/.sql)","Status patterns: 200 found, 401/403 gated, 302 redirect","Anomalous response sizes (distinct resource)","Discovered parameters (new injection surfaces)","Valid vhosts (more apps on one IP)"],
+ findings:[["/backup.zip downloads source/secrets","TP","Real exposure","Download + confirm sensitivity"],["403 on /admin","NV","Exists but gated","Test 403-bypass"],["All hits same size (wildcard/soft-404)","FP","Needs calibration","Re-run -ac/-fs"],["Public asset (/images)","INFO","Expected","Document"]],
+ validate:`curl -sI https://example.com/backup.zip\ncurl -s https://example.com/backup.zip -o backup.zip && unzip -l backup.zip\ncurl -sI -H "X-Original-URL: /admin" https://example.com/   # 403 bypass probe`,
+ ex:{t:"Source-Code Backup Exposed via Predictable Filename",a:"https://example.com/backup.zip",e:"ffuf extension fuzzing returned 200; download + unzip -l revealed source and a config with DB credentials.",i:"Full source disclosure + embedded secrets.",s:"C",r:"Remove backups from web root, block archive extensions, rotate secrets."}},
+
+{id:"feroxbuster",name:"feroxbuster",cat:"recon",sub:"Content discovery",status:null,
+ tag:"Fast recursive content discovery (Rust) with automatic soft-404 filtering.",
+ what:"Brute-forces paths/files and automatically recurses into directories it finds, with smart soft-404 filtering. For thorough directory/file enumeration where you want recursion handled automatically.",
+ links:[["GitHub","https://github.com/epi052/feroxbuster"],["Kali","feroxbuster"]],
+ install:`sudo apt update && sudo apt install -y feroxbuster\n# or: curl -sL https://raw.githubusercontent.com/epi052/feroxbuster/main/install-nix.sh | bash -s $HOME/.local/bin\n# or: cargo install feroxbuster | brew install feroxbuster`,
+ usage:`feroxbuster -u https://example.com -w raft-medium-directories.txt -x php,bak,old,zip,txt -o ferox.txt\nferoxbuster -u https://example.com -d 3 -C 404,403 -t 50\nferoxbuster -u https://example.com -H "Authorization: Bearer <token>" --extract-links`,
+ check:["Hidden dirs/files, /.git, backups, 403 gated paths","Nested sensitive paths (recursion maps deep trees)","Soft-404 auto-detection reduces FPs — still verify"],
+ findings:[["/.git/ found via recursion, live repo","TP","Source exposure","curl /.git/config"],["403 gated path","NV","Exists, gated","Test bypass"],["Soft-404 noise","FP","Catch-all","Verify with curl"],["Public asset","INFO","Expected","Document"]],
+ validate:`curl -s https://example.com/legacy/.git/config\ncurl -sI https://example.com/old/admin/config.bak`,
+ ex:{t:"Exposed .git Repository Found via Recursive Content Discovery",a:"https://example.com/legacy/.git/",e:"feroxbuster recursed into /legacy/ and flagged .git/; curl of /legacy/.git/config confirmed a live repo.",i:"Source/commit-history disclosure; likely secrets.",s:"H",r:"Block .git, remove VCS data from web roots, rotate secrets."}},
+
+{id:"gobuster",name:"gobuster",cat:"recon",sub:"Content discovery",status:null,
+ tag:"Fast multi-mode brute-forcer — dir, dns, vhost, s3, gcs, tftp, fuzz.",
+ what:"Mode-based brute-forcer (Go) for directories/files, DNS subdomains, vhosts, S3/GCS buckets, TFTP and generic fuzzing. Simple, reliable tool per task at high speed.",
+ links:[["GitHub","https://github.com/OJ/gobuster"],["Kali","gobuster"]],
+ install:`go install github.com/OJ/gobuster/v3@latest   # Go 1.24+\n# or: sudo apt install gobuster`,
+ usage:`gobuster dir -u https://example.com -w raft-medium-directories.txt -x php,html,txt -o dir.txt\ngobuster dns -do example.com -w subdomains-top1million-5000.txt\ngobuster vhost -u https://example.com -w subdomains.txt --append-domain\ngobuster s3 -w bucket-names.txt`,
+ check:["dir: hidden paths/files","dns: valid subdomains → resolve + probe","vhost: hidden apps on shared IPs","s3: open buckets"],
+ findings:[["Confirmed sensitive file","TP","Real exposure","curl download"],["403 gated path","NV","Exists, gated","Test bypass"],["Soft-404 noise (less auto-calibration)","FP","Verify sizes","curl"],["Expected public path","INFO","Expected","Document"]],
+ validate:`curl -sI https://example.com/admin-console/\ndig +short newsub.example.com\naws s3 ls s3://found-bucket --no-sign-request`,
+ ex:{t:"Hidden Admin Interface Discovered via Directory Brute Force",a:"https://example.com/admin-console/",e:"gobuster dir returned 200; manual review shows an admin login not linked publicly.",i:"Expands attack surface; target for auth bypass / default creds.",s:"M",r:"Restrict admin interfaces by IP/VPN; enforce strong auth + MFA."}},
+
+{id:"dirsearch",name:"dirsearch",cat:"recon",sub:"Content discovery",status:null,
+ tag:"Mature Python content scanner with per-extension fuzzing, recursion and clean reports.",
+ what:"Specialized content discovery with smart features: per-extension fuzzing via the %EXT% keyword, recursion, good built-in wordlists, filtering and reporting. Many testers like its defaults and reports.",
+ links:[["GitHub","https://github.com/maurosoria/dirsearch"],["Kali","dirsearch (apt deprecated — prefer git)"]],
+ install:`git clone https://github.com/maurosoria/dirsearch.git --depth 1\ncd dirsearch && pip3 install -r requirements.txt && python3 dirsearch.py --help\n# or: pip3 install dirsearch`,
+ usage:`python3 dirsearch.py -u https://example.com -e php,html,js,bak,zip\npython3 dirsearch.py -u https://example.com -e php,bak -r --include-status 200,301,403 -o out.txt\npython3 dirsearch.py -u https://example.com -w wordlist.txt -t 30 --exclude-sizes 0B`,
+ check:["Backups, .git, admin paths, config files","Response-status filtering to cut noise"],
+ findings:[["Confirmed sensitive file","TP","Real exposure","curl download"],["403 gated path","NV","Exists, gated","Test bypass"],["Soft-404 noise","FP","Catch-all","Verify sizes"],["Public asset","INFO","Expected","Document"]],
+ validate:`curl -sI https://example.com/config.php.bak\ncurl -s https://example.com/config.php.bak | head`,
+ ex:{t:"Exposed Configuration File Reveals Credentials",a:"https://example.com/config.php.bak",e:"dirsearch (-e bak) returned 200; curl download shows a backup PHP config with DB credentials in cleartext.",i:"Credential disclosure enabling database/app compromise.",s:"C",r:"Remove backup files, block .bak, rotate credentials, add secret management."}},
+
+{id:"katana",name:"katana",cat:"recon",sub:"Web crawler",status:null,
+ tag:"Fast JS-aware crawler — maps a live app's endpoints, params and JS-referenced paths.",
+ what:"Crawls a site in standard or headless (JS-rendering) mode, extracting URLs, endpoints, parameters and JS-referenced paths. Unlike gau (historical), katana actively crawls the current app including JS-heavy SPAs. Builds a current endpoint map for fuzzing/testing.",
+ links:[["GitHub","https://github.com/projectdiscovery/katana"],["Kali","katana"]],
+ install:`CGO_ENABLED=1 go install github.com/projectdiscovery/katana/cmd/katana@latest\nsudo apt install google-chrome-stable   # for headless\n# or: docker pull projectdiscovery/katana:latest`,
+ usage:`katana -u https://example.com -o urls.txt\nkatana -u https://example.com -hl -d 5 -jc -o js.txt\ncat live.txt | katana -silent | grep '=' | sort -u > params.txt\ngau example.com | katana -silent`,
+ check:["Parameterized endpoints → injection/IDOR/SSRF/redirect","API endpoints (/api, GraphQL, REST)","JS-referenced paths/secrets","Admin/debug/upload endpoints","Forms and fields (input surfaces)"],
+ findings:[["Crawled endpoint proves injectable/unauth","TP","Real vuln","Reproduce the issue"],["Endpoint discovered (no weakness yet)","NV","Candidate","Manual/automated testing"],["Secret hardcoded in crawled JS","TP","Real exposure (after confirm)","Validate non-destructively"],["Normal public page","INFO","Expected","Document"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" "https://example.com/api/v2/orders?id=1"\ncat urls.txt | httpx -silent | nuclei -silent`,
+ ex:{t:"IDOR in Order API Discovered via Crawled Endpoint",a:"https://example.com/api/v2/orders?id=<n>",e:"katana surfaced the endpoint; authorized testing shows changing id returns other users' orders without authorization checks.",i:"Unauthorized access to other users' data (broken object-level authorization).",s:"H",r:"Enforce per-object authorization server-side; unpredictable IDs; access-control tests."}}
+];
+
+const _rO=["OSINT Framework","https://osintframework.com"];
+const _rH=["HackTricks","https://book.hacktricks.xyz"];
+const _rW=["OWASP Testing Guide","https://owasp.org/www-project-web-security-testing-guide/"];
+const _rC=["HackTricks Cloud","https://cloud.hacktricks.xyz"];
+const _rG=["Google Hacking DB","https://www.exploit-db.com/google-hacking-database"];
+const _rP=["ProjectDiscovery docs","https://docs.projectdiscovery.io"];
+const _INFO=[[200,"Exposure of sensitive information"]];
+const _SUB=[[200,"Exposure of sensitive information"]];
+const _TAKE=[[200,"Exposure of sensitive information"],[284,"Improper access control"]];
+const _DNSZT=[[200,"Exposure of sensitive information"]];
+const _WEB=[[538,"File or directory information exposure"],[527,"Exposed VCS repository"],[548,"Directory listing"]];
+const _SECR=[[798,"Use of hard-coded credentials"],[312,"Cleartext storage of sensitive information"]];
+const _DEF=[[1392,"Use of default credentials"],[798,"Use of hard-coded credentials"]];
+const _OPEN=[[306,"Missing authentication for critical function"],[200,"Exposure of sensitive information"]];
+const _CLOUD=[[732,"Incorrect permission assignment for critical resource"],[200,"Exposure of sensitive information"]];
+const _USER=[[204,"Observable response discrepancy"]];
+const _BREACH=[[521,"Weak password requirements"],[640,"Weak password recovery mechanism"]];
+const _META=[[212,"Improper removal of sensitive information"],[200,"Exposure of sensitive information"]];
+const _TLS=[[326,"Inadequate encryption strength"],[327,"Use of a broken or risky cryptographic algorithm"]];
+const _IDOR=[[639,"Authorization bypass through user-controlled key"],[284,"Improper access control"]];
+const REFS={
+ theharvester:{read:[_rO],cwe:_INFO},
+ spiderfoot:{read:[_rO],cwe:_INFO.concat(_BREACH)},
+ "recon-ng":{read:[_rO],cwe:_INFO},
+ maltego:{read:[_rO],cwe:_INFO},
+ shodan:{read:[_rH],cwe:_OPEN},
+ sherlock:{read:[_rO],cwe:_INFO},
+ maigret:{read:[_rO],cwe:_INFO},
+ holehe:{read:[_rH],cwe:_USER},
+ phoneinfoga:{read:[_rO],cwe:_INFO},
+ ghunt:{read:[_rO],cwe:_INFO},
+ censys:{read:[_rH],cwe:_TLS.concat(_INFO)},
+ dnsrecon:{read:[_rH],cwe:_DNSZT},
+ dnsenum:{read:[_rH],cwe:_DNSZT},
+ fierce:{read:[_rH],cwe:_SUB},
+ metagoofil:{read:[_rH],cwe:_META},
+ metadetective:{read:[_rH],cwe:_META},
+ exiftool:{read:[_rH],cwe:_META},
+ h8mail:{read:[_rH],cwe:_BREACH},
+ photon:{read:[_rW],cwe:_SECR.concat(_INFO)},
+ blackbird:{read:[_rO],cwe:_INFO},
+ socialscan:{read:[_rO],cwe:_USER},
+ ctfr:{read:[_rH],cwe:_SUB},
+ gitdorker:{read:[_rH],cwe:_SECR},
+ googledork:{read:[_rG],cwe:_WEB.concat(_INFO)},
+ amass:{read:[_rH],cwe:_TAKE},
+ subfinder:{read:[_rH],cwe:_SUB},
+ assetfinder:{read:[_rH],cwe:_SUB},
+ findomain:{read:[_rH],cwe:_SUB},
+ dnsx:{read:[_rH],cwe:_TAKE},
+ httpx:{read:[_rW],cwe:_WEB},
+ gowitness:{read:[_rW],cwe:_DEF},
+ cloud_enum:{read:[_rC],cwe:_CLOUD},
+ puredns:{read:[_rH],cwe:_SUB},
+ shuffledns:{read:[_rH],cwe:_SUB},
+ gau:{read:[_rW],cwe:_WEB.concat(_IDOR)},
+ eyewitness:{read:[_rW],cwe:_DEF},
+ pdtm:{read:[_rP],cwe:[]},
+ nmap:{read:[_rH],cwe:_OPEN.concat(_TLS)},
+ naabu:{read:[_rH],cwe:_OPEN},
+ masscan:{read:[_rH],cwe:_OPEN},
+ rustscan:{read:[_rH],cwe:_OPEN},
+ ffuf:{read:[_rW],cwe:_WEB},
+ feroxbuster:{read:[_rW],cwe:_WEB},
+ gobuster:{read:[_rW],cwe:_WEB},
+ dirsearch:{read:[_rW],cwe:_WEB},
+ katana:{read:[_rW],cwe:_IDOR.concat(_WEB)}
+};
+const FLOWCOL={seed:["#1b2230","#2a3650","#aab6c8"],src:["#221a33","#3a2d55","#c3a4ff"],proc:["#10241f","#1f5a4a","#5fe8c9"],filter:["#10233a","#1c3a5f","#78b4ff"],out:["#2a1812","#5a3020","#f0a07b"]};
+const FLOWS={
+ theharvester:[{k:"seed",n:"example.com"},{k:"src",g:["Search engines","CT logs","DNS","Shodan / APIs"]},{k:"proc",n:"theHarvester",s:"aggregate"},{k:"out",n:"Emails · hosts · IPs"}],
+ spiderfoot:[{k:"seed",n:"domain / email"},{k:"src",g:["200+ modules","CT · DNS · WHOIS","breach feeds"]},{k:"proc",n:"correlate"},{k:"out",n:"Graph · breaches"}],
+ "recon-ng":[{k:"seed",n:"domain"},{k:"src",g:["marketplace","modules"]},{k:"proc",n:"workspace DB"},{k:"out",n:"Hosts · contacts"}],
+ maltego:[{k:"seed",n:"entity"},{k:"src",g:["transforms"]},{k:"proc",n:"link graph"},{k:"out",n:"Linked entities"}],
+ shodan:[{k:"seed",n:"IP / domain"},{k:"proc",n:"Shodan index"},{k:"filter",n:"filter / facets"},{k:"out",n:"Ports · CVEs"}],
+ censys:[{k:"seed",n:"domain"},{k:"proc",n:"Censys index"},{k:"filter",n:"certs / services"},{k:"out",n:"Assets · TLS"}],
+ sherlock:[{k:"seed",n:"username"},{k:"src",g:["400+ sites"]},{k:"proc",n:"presence check"},{k:"out",n:"Found profiles"}],
+ maigret:[{k:"seed",n:"username"},{k:"src",g:["1000s sites"]},{k:"proc",n:"parse + recurse"},{k:"out",n:"Dossier"}],
+ blackbird:[{k:"seed",n:"username / email"},{k:"src",g:["600+ sites"]},{k:"proc",n:"check"},{k:"out",n:"Found accounts"}],
+ socialscan:[{k:"seed",n:"email / username"},{k:"src",g:["platforms"]},{k:"proc",n:"registration check"},{k:"out",n:"Taken / available"}],
+ holehe:[{k:"seed",n:"email"},{k:"src",g:["120+ sites"]},{k:"proc",n:"reset-flow probe"},{k:"out",n:"Used sites"}],
+ phoneinfoga:[{k:"seed",n:"+phone"},{k:"src",g:["carrier","web footprint"]},{k:"proc",n:"analyze"},{k:"out",n:"Carrier · footprint"}],
+ ghunt:[{k:"seed",n:"Gmail"},{k:"proc",n:"Google APIs"},{k:"filter",n:"profile"},{k:"out",n:"Name · Maps · Drive"}],
+ h8mail:[{k:"seed",n:"email"},{k:"src",g:["breach sources","local dumps"]},{k:"proc",n:"lookup"},{k:"out",n:"Breaches · creds"}],
+ metagoofil:[{k:"seed",n:"domain"},{k:"src",g:["public docs"]},{k:"proc",n:"extract metadata"},{k:"out",n:"Authors · paths"}],
+ metadetective:[{k:"seed",n:"docs / site"},{k:"proc",n:"extract metadata"},{k:"filter",n:"group"},{k:"out",n:"Authors · software"}],
+ exiftool:[{k:"seed",n:"file"},{k:"proc",n:"parse metadata"},{k:"out",n:"Metadata fields"}],
+ gitdorker:[{k:"seed",n:"org / domain"},{k:"src",g:["dork list","GitHub API"]},{k:"proc",n:"search"},{k:"out",n:"Secrets · keys"}],
+ googledork:[{k:"seed",n:"site:target"},{k:"src",g:["search operators"]},{k:"proc",n:"search index"},{k:"out",n:"Exposed files"}],
+ ctfr:[{k:"seed",n:"domain"},{k:"proc",n:"CT logs (crt.sh)"},{k:"out",n:"Subdomains"}],
+ photon:[{k:"seed",n:"URL"},{k:"proc",n:"crawl"},{k:"filter",n:"extract"},{k:"out",n:"URLs · secrets"}],
+ amass:[{k:"seed",n:"domain"},{k:"src",g:["passive","active brute"]},{k:"proc",n:"graph DB"},{k:"out",n:"Subdomains · ASNs"}],
+ subfinder:[{k:"seed",n:"domain"},{k:"src",g:["passive sources"]},{k:"proc",n:"collect"},{k:"out",n:"Subdomains"}],
+ assetfinder:[{k:"seed",n:"domain"},{k:"src",g:["CT · archives"]},{k:"proc",n:"collect"},{k:"out",n:"Subdomains"}],
+ findomain:[{k:"seed",n:"domain"},{k:"src",g:["CT sources"]},{k:"proc",n:"resolve"},{k:"out",n:"Subdomains"}],
+ dnsx:[{k:"seed",n:"subs list"},{k:"proc",n:"resolve"},{k:"filter",n:"CNAME / records"},{k:"out",n:"Live · takeovers"}],
+ httpx:[{k:"seed",n:"hosts"},{k:"proc",n:"HTTP probe"},{k:"filter",n:"status / tech"},{k:"out",n:"Live web apps"}],
+ gowitness:[{k:"seed",n:"live URLs"},{k:"proc",n:"headless Chrome"},{k:"filter",n:"screenshot + meta"},{k:"out",n:"Gallery · creds"}],
+ cloud_enum:[{k:"seed",n:"keywords"},{k:"src",g:["AWS","Azure","GCP"]},{k:"proc",n:"brute + check"},{k:"out",n:"Open buckets"}],
+ puredns:[{k:"seed",g:["domain","wordlist"]},{k:"proc",n:"massdns"},{k:"filter",n:"wildcard filter"},{k:"out",n:"Resolved subs"}],
+ shuffledns:[{k:"seed",g:["domain","wordlist"]},{k:"proc",n:"massdns"},{k:"filter",n:"wildcard filter"},{k:"out",n:"Resolved subs"}],
+ gau:[{k:"seed",n:"domain"},{k:"src",g:["Wayback","CommonCrawl","OTX"]},{k:"proc",n:"collect"},{k:"out",n:"Historical URLs"}],
+ eyewitness:[{k:"seed",n:"live URLs"},{k:"proc",n:"headless browser"},{k:"filter",n:"fingerprint"},{k:"out",n:"Report · creds"}],
+ pdtm:[{k:"seed",n:"pdtm -ia"},{k:"proc",n:"install"},{k:"src",g:["subfinder","dnsx","httpx","nuclei"]},{k:"out",n:"Ready toolchain"}],
+ dnsrecon:[{k:"seed",n:"domain"},{k:"src",g:["records","AXFR","brute"]},{k:"proc",n:"query"},{k:"out",n:"Records · zone"}],
+ dnsenum:[{k:"seed",n:"domain"},{k:"src",g:["records","AXFR","brute"]},{k:"proc",n:"query"},{k:"out",n:"Records · ranges"}],
+ fierce:[{k:"seed",n:"domain"},{k:"src",g:["AXFR","brute","nearby IPs"]},{k:"proc",n:"scan"},{k:"out",n:"Hosts"}],
+ nmap:[{k:"seed",n:"targets"},{k:"proc",n:"scan ports"},{k:"filter",n:"service / NSE"},{k:"out",n:"Open svc · CVEs"}],
+ naabu:[{k:"seed",n:"hosts"},{k:"proc",n:"fast SYN scan"},{k:"filter",n:"→ Nmap -sV"},{k:"out",n:"Open ports"}],
+ masscan:[{k:"seed",n:"ranges"},{k:"proc",n:"async scan"},{k:"filter",n:"→ Nmap -sV"},{k:"out",n:"Open ports"}],
+ rustscan:[{k:"seed",n:"host"},{k:"proc",n:"fast scan"},{k:"filter",n:"→ Nmap"},{k:"out",n:"Ports + versions"}],
+ ffuf:[{k:"seed",g:["URL","wordlist"]},{k:"proc",n:"fuzz"},{k:"filter",n:"match / filter"},{k:"out",n:"Hidden paths"}],
+ feroxbuster:[{k:"seed",g:["URL","wordlist"]},{k:"proc",n:"recursive fuzz"},{k:"filter",n:"filter 404s"},{k:"out",n:"Content tree"}],
+ gobuster:[{k:"seed",g:["URL","wordlist"]},{k:"proc",n:"brute (dir/dns)"},{k:"filter",n:"filter"},{k:"out",n:"Hits"}],
+ dirsearch:[{k:"seed",g:["URL","wordlist"]},{k:"proc",n:"brute + ext"},{k:"filter",n:"filter"},{k:"out",n:"Files / dirs"}],
+ katana:[{k:"seed",n:"URL"},{k:"proc",n:"crawl (JS)"},{k:"filter",n:"extract"},{k:"out",n:"Endpoints · params"}]
+};
+function flowSection(t){const fl=(t._community?t.flow:(FLOWS[t.id]||t.flow));if(!Array.isArray(fl)||!fl.length)return "";return `<div class="sec"><h4>How it works</h4>${flowSvg(fl)}</div>`;}
+function flowSvg(stages){
+  const boxW=150,colGap=46,pad=16,S=stages.length;
+  function stageH(st){if(st.g){const n=st.g.length;return n*30+(n-1)*9;}return 46;}
+  let maxH=0;for(const st of stages)maxH=Math.max(maxH,stageH(st));
+  const svgH=maxH+pad*2,svgW=10+S*boxW+(S-1)*colGap+10;
+  const sx=i=>10+i*(boxW+colGap);
+  function tops(st){if(st.g){const n=st.g.length,tot=n*30+(n-1)*9,top=(svgH-tot)/2,a=[];for(let j=0;j<n;j++)a.push(top+j*39);return a;}return [(svgH-46)/2];}
+  function cys(st){return tops(st).map(y=>st.g?y+15:y+23);}
+  let p=[];
+  for(let i=0;i<S-1;i++){const aX=sx(i)+boxW,bX=sx(i+1);for(const ay of cys(stages[i]))for(const by of cys(stages[i+1]))p.push(`<line class="fl" x1="${aX}" y1="${ay}" x2="${bX-7}" y2="${by}" stroke="#6b7a90" stroke-width="1.3" fill="none" marker-end="url(#flarr)"/>`);}
+  for(let i=0;i<S;i++){const st=stages[i],x=sx(i),c=FLOWCOL[st.k]||FLOWCOL.proc;
+    if(st.g){const ys=tops(st);st.g.forEach((lab,j)=>{const y=ys[j];p.push(`<rect x="${x}" y="${y}" width="${boxW}" height="30" rx="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="1"/>`);p.push(`<text x="${x+boxW/2}" y="${y+15}" text-anchor="middle" dominant-baseline="central" fill="${c[2]}" style="font-size:11px">${esc(lab)}</text>`);});}
+    else{const y=tops(st)[0];p.push(`<rect x="${x}" y="${y}" width="${boxW}" height="46" rx="8" fill="${c[0]}" stroke="${c[1]}" stroke-width="1"/>`);
+      if(st.s){p.push(`<text x="${x+boxW/2}" y="${y+18}" text-anchor="middle" dominant-baseline="central" fill="${c[2]}" style="font-size:12.5px;font-weight:600">${esc(st.n)}</text>`);p.push(`<text x="${x+boxW/2}" y="${y+33}" text-anchor="middle" dominant-baseline="central" fill="${c[2]}" opacity="0.75" style="font-size:10px">${esc(st.s)}</text>`);}
+      else p.push(`<text x="${x+boxW/2}" y="${y+23}" text-anchor="middle" dominant-baseline="central" fill="${c[2]}" style="font-size:12.5px;font-weight:600">${esc(st.n)}</text>`);
+    }
+  }
+  return `<div class="flowwrap"><svg class="flowsvg" viewBox="0 0 ${svgW} ${svgH}" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="How this tool works, shown as a left-to-right data flow"><defs><marker id="flarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6b7a90" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>${p.join("")}</svg></div>`;
+}
+const SEV={C:["sevC","Critical"],H:["sevH","High"],M:["sevM","Medium"],L:["sevL","Low"]};
+const CLSN={TP:"TP",FP:"FP",NV:"Needs Validation",INFO:"Informational"};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function links(a){return a.map(l=>{const u=String(l[1]||"");const ok=u.startsWith("https://");return `<a class="lnk" ${ok?`href="${esc(u)}" target="_blank" rel="noopener"`:''}><span class="k">${esc(l[0])}:</span> ${esc(u)}</a>`;}).join("");}
+function ul(a){return "<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";}
+function ftable(rows){
+  return `<table class="f"><thead><tr><th>Result</th><th>Class</th><th>Why</th><th>Validation</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="cls ${r[1]}">${CLSN[r[1]]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")+
+    `</tbody></table>`;
+}
+function pre(code){return `<pre><button class="copy" type="button">copy</button>${esc(code)}</pre>`;}
+function sev(k){const s=SEV[k]||SEV.M;return `<span class="${s[0]}">${s[1]}</span>`;}
+function refsBlock(t){
+  const r=(t._community?t.refs:(REFS[t.id]||t.refs))||{};
+  const read=Array.isArray(r.read)?r.read:[];
+  const cwe=Array.isArray(r.cwe)?r.cwe:[];
+  const cve=Array.isArray(r.cve)?r.cve:[];
+  let h="";
+  if(read.length)h+=`<div class="rr">${read.map(l=>{const u=String((Array.isArray(l)?l[1]:l)||"");const lab=String((Array.isArray(l)?l[0]:l)||u);const ok=u.startsWith("https://");return ok?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a>`:`<span class="lnk">${esc(lab)}</span>`;}).join("")}</div>`;
+  if(cwe.length)h+=`<div class="tags"><span class="tlab">CWE</span>${cwe.map(c=>{const id=Array.isArray(c)?c[0]:c;const name=Array.isArray(c)?(c[1]||""):"";const num=String(id).replace(/[^0-9]/g,"");const lab="CWE-"+num+(name?" · "+name:"");const u=num?("https://cwe.mitre.org/data/definitions/"+num+".html"):"";return u?`<a class="tag-cwe" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a>`:`<span class="tag-cwe">${esc(lab)}</span>`;}).join("")}</div>`;
+  if(cve.length)h+=`<div class="tags"><span class="tlab">CVE</span>${cve.map(c=>{const id=String(c).toUpperCase();const m=id.match(/CVE-\d{4}-\d+/);const u=m?("https://nvd.nist.gov/vuln/detail/"+m[0]):"";const lab=m?m[0]:id;return u?`<a class="tag-cve" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a>`:`<span class="tag-cve">${esc(lab)}</span>`;}).join("")}</div>`;
+  return h||`<p style="color:var(--dim)">No references added yet.</p>`;
+}
+
+function card(t){
+  const cm=CATS[t.cat];
+  const arch=t.status==="arch";
+  const body=`
+    <div class="body">
+      <div class="sec"><h4>1 · What it does</h4><p>${esc(t.what)}</p></div>
+      ${flowSection(t)}
+      <div class="sec"><h4>2 · Where to get it</h4>${links(t.links)}</div>
+      <div class="sec"><h4>3 · Install</h4>${pre(t.install)}</div>
+      <div class="sec"><h4>4 · Usage</h4>${pre(t.usage)}</div>
+      <div class="sec"><h4>5 · What to check in results</h4>${ul(t.check)}</div>
+      <div class="sec"><h4>6 · Is it a finding?</h4>${ftable(t.findings)}</div>
+      <div class="sec"><h4>7 · Manual validation</h4>${pre(t.validate)}</div>
+      <div class="sec"><h4>8 · Example finding</h4>
+        <div class="ex">
+          <div class="lbl">Title</div><b>${esc(t.ex.t)}</b>
+          <div class="lbl" style="margin-top:7px">Affected asset</div><span class="mono">${esc(t.ex.a)}</span>
+          <div class="lbl" style="margin-top:7px">Evidence</div>${esc(t.ex.e)}
+          <div class="lbl" style="margin-top:7px">Impact</div>${esc(t.ex.i)}
+          <div class="lbl" style="margin-top:7px">Severity</div>${sev(t.ex.s)}
+          <div class="lbl" style="margin-top:7px">Remediation</div>${esc(t.ex.r)}
+          <div class="hyp">Hypothetical illustration — not a confirmed vulnerability.</div>
+        </div>
+      </div>
+      <div class="sec"><h4>9 · References</h4>${refsBlock(t)}</div>
+    </div>`;
+  const comm=t._community?`<span class="badge b-team">Team-added</span>`:'';
+  const auth=(t._community&&t._author)?` · ${esc(t._author)}`:'';
+  const del=(t._community&&window.__isOwner)?`<button class="del" type="button" data-doc="${esc(t._docId)}" data-tid="${esc(t._toolId)}">remove</button>`:'';
+  return `<article class="card" id="${esc(t.id)}" data-cat="${t.cat}" data-comm="${t._community?1:0}" data-blob="${esc((t.name+' '+t.tag+' '+t.what+' '+t.sub).toLowerCase())}">
+    <div class="chead">
+      <span class="nm">${esc(t.name)}</span>
+      <span class="badge ${cm[1]}">${cm[0]}</span>
+      ${comm}
+      <span class="badge ${arch?'b-arch':''}" style="${arch?'':'display:none'}">Archived</span>
+      <span class="sub-t">${esc(t.sub)}${auth}</span>
+      <span class="tag">${esc(t.tag)}</span>
+      ${del}
+      <span class="ar">&#9656;</span>
+    </div>${body}
+  </article>`;
+}
+
+const listEl=document.getElementById("list");
+const chipsEl=document.getElementById("chips");
+const q=document.getElementById("q");
+const countEl=document.getElementById("count");
+const emptyEl=document.getElementById("empty");
+const addBtn=document.getElementById("addBtn");
+const dbState=document.getElementById("dbstate");
+const modal=document.getElementById("modal");
+
+let activeCat="all";
+let community=[];
+window.__isOwner=false;
+let canWrite=null;
+
+const ALLCATS=["all",...Object.keys(CATS),"community"];
+function catLabel(k){return k==="all"?"All":k==="community"?"Team-added":CATS[k][0];}
+chipsEl.innerHTML=ALLCATS.map(k=>`<button class="chip${k==='all'?' on':''}" data-cat="${k}">${catLabel(k)}</button>`).join("");
+
+function allTools(){return TOOLS.concat(community);}
+
+function renderAll(){
+  const openIds=new Set([...document.querySelectorAll('.card.open')].map(c=>c.id));
+  listEl.innerHTML=allTools().map(card).join("");
+  openIds.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('open');});
+  apply();
+}
+
+function apply(){
+  const term=q.value.trim().toLowerCase();
+  let n=0;
+  document.querySelectorAll(".card").forEach(c=>{
+    const catOk=activeCat==="all"||(activeCat==="community"?c.dataset.comm==="1":c.dataset.cat===activeCat);
+    const termOk=!term||c.dataset.blob.includes(term);
+    const show=catOk&&termOk;
+    c.classList.toggle("hide",!show);
+    if(show)n++;
+  });
+  countEl.textContent=n+" / "+allTools().length+" tools";
+  emptyEl.classList.toggle("hide",n>0);
+}
+
+q.addEventListener("input",apply);
+chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");activeCat=b.dataset.cat;apply();});
+
+listEl.addEventListener("click",e=>{
+  const cp=e.target.closest(".copy");
+  if(cp){const code=cp.parentElement.innerText.replace(/^copy\n?/,"");navigator.clipboard.writeText(code).then(()=>{cp.textContent="copied";cp.classList.add("ok");setTimeout(()=>{cp.textContent="copy";cp.classList.remove("ok");},1200);}).catch(()=>{});e.stopPropagation();return;}
+  const del=e.target.closest(".del");
+  if(del){e.stopPropagation();onDelete(del);return;}
+  const head=e.target.closest(".chead");
+  if(head){head.parentElement.classList.toggle("open");}
+});
+
+renderAll();
+
+/* ---------- team-added tools via local API (self-hosted) ---------- */
+const CAT_KEYS=Object.keys(CATS);
+const CLS_OK=["TP","FP","NV","INFO"];
+const SEV_OK=["C","H","M","L"];
+function sanitizeTool(raw,id,author){
+  raw=(raw&&typeof raw==="object")?raw:{};
+  const cat=CAT_KEYS.includes(raw.cat)?raw.cat:"osint";
+  const links=Array.isArray(raw.links)?raw.links.filter(l=>Array.isArray(l)&&l.length>=2).map(l=>[String(l[0]),String(l[1])]):[];
+  const findings=Array.isArray(raw.findings)?raw.findings.map(r=>Array.isArray(r)?[String(r[0]||""),CLS_OK.includes(r[1])?r[1]:"NV",String(r[2]||""),String(r[3]||"")]:["","NV","",""]):[];
+  const ex=(raw.ex&&typeof raw.ex==="object")?raw.ex:{};
+  const sid=String(id);
+  return {
+    id:"c_"+sid,cat,_community:true,_docId:sid,_toolId:sid,_author:author||raw.author||"",status:null,
+    name:String(raw.name||"Untitled"),sub:String(raw.sub||"Team addition"),
+    tag:String(raw.tag||""),what:String(raw.what||""),
+    links:links.length?links:[["info","—"]],
+    install:String(raw.install||""),usage:String(raw.usage||""),
+    check:Array.isArray(raw.check)?raw.check.map(String):[],
+    findings:findings.length?findings:[["(not classified)","NV","Contributor did not classify","Validate before reporting"]],
+    validate:String(raw.validate||""),
+    refs:normRefs(raw.refs),
+    flow:normFlow(raw.flow),
+    ex:{t:String(ex.t||raw.name||""),a:String(ex.a||"—"),e:String(ex.e||"—"),i:String(ex.i||"—"),s:SEV_OK.includes(ex.s)?ex.s:"M",r:String(ex.r||"—")}
+  };
+}
+function normRefs(rf){
+  rf=(rf&&typeof rf==="object")?rf:{};
+  return {
+    read:Array.isArray(rf.read)?rf.read.filter(function(x){return Array.isArray(x)&&x.length>=1;}).map(function(x){return [String(x[0]||""),String(x[1]||"")];}):[],
+    cwe:Array.isArray(rf.cwe)?rf.cwe.map(String):[],
+    cve:Array.isArray(rf.cve)?rf.cve.map(String):[]
+  };
+}
+function normFlow(fl){
+  if(!Array.isArray(fl))return [];
+  const K={seed:1,src:1,proc:1,filter:1,out:1};
+  return fl.slice(0,6).map(function(st){
+    st=(st&&typeof st==="object")?st:{};
+    const k=K[st.k]?st.k:"proc";
+    if(Array.isArray(st.g))return {k:k,g:st.g.slice(0,5).map(String)};
+    return {k:k,n:String(st.n||"")};
+  }).filter(function(st){return st.g?st.g.length:st.n;});
+}
+function parseFlow(str){
+  const stages=String(str||"").split(">").map(function(s){return s.trim();}).filter(Boolean);
+  return stages.map(function(st,i){
+    const parts=st.split(",").map(function(x){return x.trim();}).filter(Boolean);
+    const last=i===stages.length-1;
+    if(parts.length>1)return {k:i===0?"seed":"src",g:parts.slice(0,4)};
+    return {k:i===0?"seed":(last?"out":"proc"),n:parts[0]};
+  });
+}
+
+/* Admin (moderation) toggle — paste the server's MTO_ADMIN_TOKEN to enable removals */
+let adminToken=sessionStorage.getItem("mto_admin")||"";
+window.__isOwner=!!adminToken;
+const adminBtn=document.createElement("button");
+adminBtn.type="button";adminBtn.className="addbtn";
+adminBtn.style.background="transparent";adminBtn.style.border="1px solid var(--line2)";adminBtn.style.color="var(--mut)";adminBtn.style.fontWeight="600";
+function updAdmin(){adminBtn.textContent=adminToken?"Admin ✓":"Admin";}
+updAdmin();
+adminBtn.addEventListener("click",function(){
+  const t=prompt(adminToken?"Admin mode is on. Enter a new token, or leave blank to exit:":"Enter the server admin token to enable removals:",adminToken||"");
+  if(t===null)return;
+  adminToken=t.trim();
+  if(adminToken)sessionStorage.setItem("mto_admin",adminToken);else sessionStorage.removeItem("mto_admin");
+  window.__isOwner=!!adminToken;updAdmin();renderAll();
+});
+addBtn.parentElement.insertBefore(adminBtn,addBtn);
+addBtn.hidden=false;
+
+async function loadCommunity(){
+  try{
+    const r=await fetch("api/tools",{cache:"no-store"});
+    if(!r.ok)throw 0;
+    const rows=await r.json();
+    const list=(Array.isArray(rows)?rows:[]).map(function(row){try{return sanitizeTool(row,row.id,row.author);}catch(_){return null;}}).filter(Boolean);
+    list.sort(function(a,b){return a.name.localeCompare(b.name);});
+    community=list;dbState.textContent="";renderAll();
+  }catch(_){dbState.textContent="Can't reach the toolkit server (is app.py running?).";}
+}
+loadCommunity();
+setInterval(loadCommunity,20000);
+
+async function onDelete(btn){
+  if(!window.__isOwner){dbState.textContent="Turn on Admin mode to remove tools.";return;}
+  if(btn.dataset.confirm!=="1"){btn.dataset.confirm="1";btn.textContent="confirm remove";setTimeout(function(){if(btn&&btn.isConnected){btn.dataset.confirm="0";btn.textContent="remove";}},3000);return;}
+  try{
+    const r=await fetch("api/tools/"+encodeURIComponent(btn.dataset.doc),{method:"DELETE",headers:{"X-Admin-Token":adminToken}});
+    if(r.status===403){dbState.textContent="Admin token rejected.";return;}
+    if(!r.ok)throw 0;
+    await loadCommunity();
+  }catch(_){dbState.textContent="Could not remove.";}
+}
+
+/* ---------- Add tool form ---------- */
+addBtn.addEventListener("click",function(){modal.classList.add("show");});
+modal.addEventListener("click",function(e){if(e.target===modal||e.target.closest("[data-close]"))modal.classList.remove("show");});
+function v(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function vlines(id){return v(id).split("\n").map(function(s){return s.trim();}).filter(Boolean);}
+
+document.getElementById("saveTool").addEventListener("click",async function(){
+  const msg=document.getElementById("formMsg");
+  const name=v("f_name");if(!name){msg.textContent="Tool name is required.";return;}
+  const tag=v("f_tag"),what=v("f_what");
+  if(!tag||!what){msg.textContent="Tagline and 'what it does' are required.";return;}
+  const findings=vlines("f_find").map(function(l){const p=l.split("|").map(function(x){return x.trim();});return [p[0]||"",p[1]||"NV",p[2]||"",p[3]||""];});
+  const links=[];const repo=v("f_repo"),site=v("f_site");
+  if(repo)links.push(["GitHub",repo]);if(site)links.push(["Site",site]);
+  const rRead=vlines("f_read").map(function(l){const p=l.split("|").map(function(x){return x.trim();});return [p[0]||p[1]||"",p[1]||""];});
+  const rCwe=v("f_cwe").split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);
+  const rCve=v("f_cve").split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);
+  const flow=parseFlow(v("f_flow"));
+  const tool={name:name,cat:v("f_cat")||"osint",sub:v("f_sub")||"Team addition",tag:tag,what:what,links:links,
+    install:v("f_install"),usage:v("f_usage"),check:vlines("f_check"),findings:findings,validate:v("f_validate"),
+    author:v("f_author")||"Team member",refs:{read:rRead,cwe:rCwe,cve:rCve},flow:flow,
+    ex:{t:v("f_ex_t")||name,a:v("f_ex_a"),e:v("f_ex_e"),i:v("f_ex_i"),s:v("f_ex_s")||"M",r:v("f_ex_r")}};
+  msg.textContent="Saving…";
+  try{
+    const r=await fetch("api/tools",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(tool)});
+    if(!r.ok)throw 0;
+    msg.textContent="Added ✓";
+    ["f_name","f_author","f_sub","f_tag","f_what","f_flow","f_repo","f_site","f_install","f_usage","f_check","f_find","f_validate","f_read","f_cwe","f_cve","f_ex_t","f_ex_a","f_ex_e","f_ex_i","f_ex_r"].forEach(function(i){const el=document.getElementById(i);if(el)el.value="";});
+    await loadCommunity();
+    setTimeout(function(){modal.classList.remove("show");msg.textContent="";},700);
+  }catch(_){msg.textContent="Couldn't save — is the server running?";}
+});
+</script>
+</body>
+</html>
