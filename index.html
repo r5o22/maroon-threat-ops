@@ -238,6 +238,15 @@ body.ws .controls{display:none}
 .ws-ff label{display:block;font-size:11px;color:var(--mut);margin-bottom:3px}
 .ws-ff input,.ws-ff select,.ws-ff textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:7px 10px}
 .ws-ff textarea{min-height:60px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+#ws_report{display:none;position:fixed;inset:0;z-index:1000;background:#2a2a2e;overflow:auto}
+#ws_report .rpt-bar{position:sticky;top:0;display:flex;gap:9px;align-items:center;padding:12px 18px;background:#17121a;border-bottom:1px solid #2f1f28}
+#ws_report .rpt-scroll{padding:22px 12px 70px}
+@media print{
+  body.rpt-open>*{display:none!important}
+  body.rpt-open #ws_report{display:block!important;position:static;background:#fff;overflow:visible}
+  #ws_report .rpt-bar{display:none!important}
+  #ws_report .rpt-scroll{padding:0}
+}
 .sc-grid{display:flex;gap:22px;flex-wrap:wrap}
 .sc-col{flex:1;min-width:270px}
 .sc-box{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:14px}
@@ -2175,6 +2184,7 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     h+='<div class="ws-dh"><h2>'+esc(e.name)+'</h2><span class="eid2">'+esc(e.id)+'</span>'
       +(e.client?'<span class="ecl">'+esc(e.client)+'</span>':'')+'<span style="flex:1"></span>'
       +'<select id="ws_status">'+STATUSES.map(function(s){return '<option value="'+s+'"'+(s===st?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
+      +'<button class="ws-add-btn" data-report="1" style="padding:6px 12px;font-size:12px">Generate report</button>'
       +'<button class="ws-back" data-engdel="1" style="color:var(--tp)">delete</button></div>';
     h+='<div class="ws-sec"><h4>Scope</h4>';
     const sk=Object.keys(e.scope||{});
@@ -2211,6 +2221,7 @@ document.getElementById("saveTool").addEventListener("click",async function(){
         await apiSend("engagements/"+encodeURIComponent(wsEng.id),"DELETE");wsCurrent=null;wsEng=null;wsRender();
       }return;
     }
+    if(t.closest("[data-report]")){openReport();return;}
     if(t.closest("[data-fadd]")){wsAddingFinding=true;wsEditFid="";renderDetail();return;}
     if(t.closest("[data-fcancel]")){wsAddingFinding=false;wsEditFid="";renderDetail();return;}
     const fe=t.closest("[data-fedit]");if(fe){wsEditFid=fe.getAttribute("data-fedit");wsAddingFinding=true;renderDetail();return;}
@@ -2231,6 +2242,85 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     const pn=t.getAttribute&&t.getAttribute("data-pnote");if(pn!=null){const i=+pn;if(wsEng.plan[i]){wsEng.plan[i].notes=t.value;saveEng();}return;}
   }
   (function bind(){const el=bodyEl();if(!el)return;el.addEventListener("click",onClick);el.addEventListener("change",onChange);})();
+
+  /* ---- Report generation (print-to-PDF + Word .doc, no server libs) ---- */
+  const SEVLABEL={C:"Critical",H:"High",M:"Medium",L:"Low",INFO:"Informational"};
+  const SEVORDER=["C","H","M","L","INFO"];
+  const VDLABEL={TP:"Confirmed (true positive)",FP:"False positive",NV:"Not validated"};
+  const RPT_CSS='.rpt-wrap{background:#fff;color:#16181d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:860px;margin:0 auto;padding:40px 48px;line-height:1.5}'
+    +'.rpt-kicker{color:#800020;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}'
+    +'.rpt-title{border-bottom:3px solid #800020;padding-bottom:14px;margin-bottom:22px}'
+    +'.rpt-title h1{margin:4px 0 10px;font-size:26px;color:#111}'
+    +'.rpt-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#444}'
+    +'.rpt-wrap h2{color:#800020;font-size:16px;border-bottom:1px solid #e3d7da;padding-bottom:5px;margin:26px 0 12px}'
+    +'.rpt-wrap h3{font-size:14px;margin:14px 0 8px}.rpt-wrap p{font-size:13.5px}.rpt-muted{color:#888}'
+    +'.rpt-tbl{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 4px}'
+    +'.rpt-tbl th,.rpt-tbl td{border:1px solid #e0d6d9;padding:7px 10px;text-align:left;vertical-align:top}'
+    +'.rpt-tbl th{background:#faf3f5;color:#333;font-weight:600}.rpt-total td{font-weight:700;background:#faf3f5}'
+    +'.rpt-find{margin:14px 0;page-break-inside:avoid}.rpt-find-tbl th{width:170px;white-space:nowrap}'
+    +'.rpt-find code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f4eef0;padding:1px 4px;border-radius:3px;word-break:break-word}'
+    +'.rpt-sev{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;color:#fff}'
+    +'.rpt-sev.sev-C{background:#b4232f}.rpt-sev.sev-H{background:#d9663a}.rpt-sev.sev-M{background:#c9962a}.rpt-sev.sev-L{background:#3a78c2}.rpt-sev.sev-INFO{background:#6b7685}'
+    +'.rpt-footer{margin-top:30px;padding-top:12px;border-top:1px solid #e3d7da;font-size:11px;color:#888}';
+  function reportInner(e){
+    const fs=e.findings||[],counts={C:0,H:0,M:0,L:0,INFO:0};
+    fs.forEach(function(f){var s=f.severity||"M";if(counts[s]!=null)counts[s]++;});
+    const day=new Date().toISOString().slice(0,10),total=fs.length;
+    let h='<div class="rpt-title"><div class="rpt-kicker">Penetration Test Report</div><h1>'+esc(e.name)+'</h1>'
+      +'<div class="rpt-meta">'+(e.client?'<span><b>Client:</b> '+esc(e.client)+'</span>':'')
+      +'<span><b>Engagement:</b> '+esc(e.id)+'</span><span><b>Status:</b> '+esc(e.status||"scoping")+'</span>'
+      +'<span><b>Generated:</b> '+day+'</span></div></div>';
+    h+='<h2>Executive summary</h2><p>This assessment of <b>'+esc(e.name)+'</b> recorded <b>'+total+'</b> finding'+(total===1?'':'s')
+      +' across the tested scope. The severity breakdown is below; each finding should be validated and remediated according to its severity.</p>';
+    h+='<table class="rpt-tbl"><thead><tr><th>Severity</th><th>Count</th></tr></thead><tbody>';
+    SEVORDER.forEach(function(s){h+='<tr><td><span class="rpt-sev sev-'+s+'">'+SEVLABEL[s]+'</span></td><td>'+counts[s]+'</td></tr>';});
+    h+='<tr class="rpt-total"><td>Total</td><td>'+total+'</td></tr></tbody></table>';
+    h+='<h2>Scope</h2>';
+    const sk=Object.keys(e.scope||{});
+    if(!sk.length)h+='<p class="rpt-muted">No scope recorded.</p>';
+    else{h+='<table class="rpt-tbl"><tbody>';sk.forEach(function(k){h+='<tr><th style="width:38%;text-transform:capitalize">'+esc(k)+'</th><td>'+esc(scopeVal(e.scope[k]))+'</td></tr>';});h+='</tbody></table>';}
+    h+='<h2>Methodology &amp; testing plan</h2>';
+    if(!(e.plan&&e.plan.length))h+='<p class="rpt-muted">No testing plan recorded.</p>';
+    else{h+='<table class="rpt-tbl"><thead><tr><th>Phase</th><th>Tool</th><th>Status</th></tr></thead><tbody>';
+      e.plan.forEach(function(p){h+='<tr><td>'+esc(p.phase||"")+'</td><td>'+esc(p.tool||"")+'</td><td>'+esc(p.status||"todo")+'</td></tr>';});h+='</tbody></table>';}
+    h+='<h2>Findings</h2>';
+    if(!total)h+='<p class="rpt-muted">No findings recorded.</p>';
+    else SEVORDER.forEach(function(s){
+      fs.filter(function(f){return (f.severity||"M")===s;}).forEach(function(f){
+        h+='<div class="rpt-find"><h3><span class="rpt-sev sev-'+s+'">'+SEVLABEL[s]+'</span> '+esc(f.title)+'</h3>'
+          +'<table class="rpt-tbl rpt-find-tbl"><tbody>'
+          +(f.affected?'<tr><th>Affected asset</th><td>'+esc(f.affected)+'</td></tr>':'')
+          +'<tr><th>Status</th><td>'+esc(VDLABEL[f.verdict]||f.verdict||"")+'</td></tr>'
+          +(f.source?'<tr><th>Source</th><td>'+esc(f.source)+'</td></tr>':'')
+          +(f.evidence?'<tr><th>Evidence</th><td><code>'+esc(f.evidence)+'</code></td></tr>':'')
+          +(f.notes?'<tr><th>Notes / remediation</th><td>'+esc(f.notes)+'</td></tr>':'')
+          +'</tbody></table></div>';
+      });
+    });
+    h+='<div class="rpt-footer">Generated by Maroon Threat Ops // Toolkit — internal use, authorized testing only · '+day
+      +'. Findings marked "Not validated" are leads requiring manual confirmation before reporting to the client.</div>';
+    return h;
+  }
+  function openReport(){
+    if(!wsEng)return;
+    let ov=document.getElementById("ws_report");
+    if(!ov){ov=document.createElement("div");ov.id="ws_report";document.body.appendChild(ov);}
+    const inner=reportInner(wsEng);
+    ov.innerHTML='<div class="rpt-bar"><button id="rpt_print" class="ws-add-btn">Print / Save as PDF</button>'
+      +'<button id="rpt_doc" class="ws-add-btn">Download Word (.doc)</button>'
+      +'<button id="rpt_close" class="ws-back" style="margin-left:auto">Close</button></div>'
+      +'<div class="rpt-scroll"><style>'+RPT_CSS+'</style><div class="rpt-wrap">'+inner+'</div></div>';
+    ov.style.display="block";document.body.classList.add("rpt-open");
+    ov.querySelector("#rpt_print").onclick=function(){window.print();};
+    ov.querySelector("#rpt_close").onclick=function(){ov.style.display="none";document.body.classList.remove("rpt-open");};
+    ov.querySelector("#rpt_doc").onclick=function(){
+      const doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>'+RPT_CSS+'</style></head><body><div class="rpt-wrap">'+inner+'</div></body></html>';
+      const blob=new Blob(["﻿"+doc],{type:"application/msword"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download=(wsEng.id||"engagement")+"-report.doc";
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);
+    };
+  }
 
   /* hooks for the Scoper ("Save as engagement") and Output Analyzer ("Save as finding") */
   window.wsCreateFromScope=async function(payload){
