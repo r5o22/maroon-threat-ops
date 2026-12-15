@@ -60,6 +60,7 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1
     <span class="sub">Offensive tooling reference — authorized assessments only</span>
     <div class="modeswitch">
       <button type="button" data-mode="toolkit" class="on">Toolkit</button>
+      <button type="button" data-mode="workspace">Engagements</button>
       <button type="button" data-mode="scoper">Engagement Scoper</button>
       <button type="button" data-mode="analyzer">Output Analyzer</button>
     </div>
@@ -74,9 +75,9 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1
 
 <style>
 main{padding:18px 22px 120px;min-width:0;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
-body.oa main,body.sc main{grid-template-columns:minmax(0,1fr)}
+body.oa main,body.sc main,body.ws main{grid-template-columns:minmax(0,1fr)}
 .side{position:sticky;top:96px}
-body.oa .side,body.sc .side{display:none}
+body.oa .side,body.sc .side,body.ws .side{display:none}
 .mainwrap{min-width:0}
 .side-toggle{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-weight:650;font-size:14px;padding:11px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .side-toggle:hover{border-color:var(--line2)}
@@ -187,6 +188,56 @@ body.sc #scoper{display:block}
 body.sc #list,body.sc #empty,body.sc .note,body.sc #analyzer{display:none}
 body.sc .controls{display:none}
 body.oa #scoper{display:none}
+#workspace{display:none}
+body.ws #workspace{display:block}
+body.ws #list,body.ws #empty,body.ws .note,body.ws #analyzer,body.ws #scoper{display:none}
+body.ws .controls{display:none}
+.ws-head{font-size:19px;font-weight:700;margin:2px 0 2px}
+.ws-sub{color:var(--mut);font-size:13px;margin-bottom:16px;max-width:760px}
+.ws-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ws-new input,.ws-new select{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:8px 11px}
+.ws-eng{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:11px;cursor:pointer;display:flex;align-items:center;gap:13px}
+.ws-eng:hover{border-color:var(--accent)}
+.ws-eng .eid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--accent2)}
+.ws-eng .enm{font-weight:650;font-size:15px}
+.ws-eng .ecl{color:var(--mut);font-size:12.5px}
+.ws-eng .espacer{flex:1}
+.st-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+.st-scoping{background:#1c2733;color:#8fb6e8}.st-testing{background:#2a1c10;color:#e9c89a}.st-reporting{background:#2c2342;color:#c3a4ff}.st-done{background:#14322c;color:#5fe8c9}
+.ws-fcount{font-size:12px;color:var(--mut)}
+.ws-back{background:none;border:none;color:var(--accent2);font:inherit;font-size:13px;cursor:pointer;padding:0;margin-bottom:10px}
+.ws-dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ws-dh h2{margin:0;font-size:20px}
+.ws-dh .eid2{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--accent2)}
+.ws-sec{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:12px 0}
+.ws-sec h4{margin:0 0 11px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent)}
+.ws-scope-row{display:flex;gap:10px;padding:5px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.ws-scope-row:last-child{border-bottom:none}
+.ws-scope-row .k{color:var(--mut);min-width:150px;text-transform:capitalize}
+.ws-scope-row .vv{color:var(--tx);min-width:0;word-break:break-word}
+.ws-plan{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ws-plan:last-child{border-bottom:none}
+.ws-plan .pt{font-weight:600;min-width:150px}
+.ws-plan .pph{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+.ws-plan select{font:inherit;font-size:12px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:4px 8px}
+.ws-plan input.pn{flex:1;min-width:120px;font:inherit;font-size:12.5px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:5px 9px}
+.ws-fd{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:9px;padding:11px 13px;margin:9px 0;background:var(--panel2)}
+.ws-fd.sev-C{border-left-color:#ff5c6c}.ws-fd.sev-H{border-left-color:#ff8a5c}.ws-fd.sev-M{border-left-color:#ffb347}.ws-fd.sev-L{border-left-color:#5aa0ff}.ws-fd.sev-INFO{border-left-color:#8699b3}
+.ws-fd .fdt{font-weight:650;font-size:14px}
+.ws-fd .fdmeta{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0}
+.ws-fd .fpill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--panel);border:1px solid var(--line2);color:var(--mut)}
+.ws-fd .fdbody{font-size:12.5px;color:var(--mut);margin-top:4px}
+.ws-fd .fdbody code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;color:var(--codetx)}
+.ws-fd .fdact{margin-top:7px;display:flex;gap:8px}
+.ws-fd .fdact button{font:inherit;font-size:11px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);padding:3px 9px;cursor:pointer}
+.ws-fd .fdact button:hover{border-color:var(--accent);color:var(--tx)}
+.ws-add-btn{background:var(--accent);color:#2a0710;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.ws-empty{color:var(--mut);font-size:13px;padding:8px 0}
+.ws-ff{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.ws-ff .full{grid-column:1/3}
+.ws-ff label{display:block;font-size:11px;color:var(--mut);margin-bottom:3px}
+.ws-ff input,.ws-ff select,.ws-ff textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:7px 10px}
+.ws-ff textarea{min-height:60px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
 .sc-grid{display:flex;gap:22px;flex-wrap:wrap}
 .sc-col{flex:1;min-width:270px}
 .sc-box{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:14px}
@@ -339,6 +390,12 @@ nav.side a .st{color:var(--accent);font-weight:800}
       </div>
       <div id="roe_fields" class="sc-box" style="display:none"></div>
       <div id="sc_out"></div>
+    </section>
+
+    <section id="workspace">
+      <div class="ws-head">Engagements</div>
+      <div class="ws-sub">Your saved assessments. Scope an engagement, work the testing plan, and collect findings as you go — everything is stored on the server and survives a refresh, shared across the team. Recommend / plan / record only; nothing here runs a tool or decides a finding is real.</div>
+      <div id="ws_body"></div>
     </section>
     </div>
   </main>
@@ -1476,6 +1533,11 @@ function oaRender(res,auto){
        +'<div class="row"><b>False-positive check:</b> '+oaEsc(f.fp)+'</div>'
        +'<div class="row"><b>Evidence to collect:</b> '+oaEsc(f.evidence)+'</div></div>';
     });
+    h+='<div class="oa-savebar" style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0 2px">'
+      +'<span style="font-size:12.5px;color:var(--mut)">Save these leads to:</span>'
+      +'<select id="oa_eng" style="font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:7px 10px"><option value="">— pick an engagement —</option></select>'
+      +'<button id="oa_save_flags" type="button" style="font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#2a0710;padding:7px 13px;font-weight:700;cursor:pointer">Save '+res.flagged.length+' as findings</button>'
+      +'<span class="samp" id="oa_save_fnote">Saved as unvalidated (NV) findings — you still confirm each one.</span></div>';
   }else{
     h+='<div class="oa-sub">Nothing rose above routine — still review the full table below yourself.</div>';
   }
@@ -1510,6 +1572,34 @@ function oaRun(){
   res.rows.forEach(function(r){r._v=oaVerdict(res.tool,r);});
   OA.current=res;OA.marks={};
   out.innerHTML=oaRender(res,sel==='auto');
+  oaFillEngPicker();
+}
+function oaFillEngPicker(){
+  var sel=document.getElementById('oa_eng');if(!sel||!window.wsGetEngagements)return;
+  window.wsGetEngagements().then(function(list){
+    var s=document.getElementById('oa_eng');if(!s)return;
+    var cur=s.value;
+    s.innerHTML='<option value="">— pick an engagement —</option>'+(list||[]).map(function(e){return '<option value="'+oaEsc(e.id)+'">'+oaEsc(e.id+' · '+e.name)+'</option>';}).join('');
+    if(cur)s.value=cur;
+    if(!list||!list.length){var n=document.getElementById('oa_save_fnote');if(n)n.textContent='No engagements yet — create one in the Engagements tab first.';}
+  });
+}
+function oaSaveFlags(btn){
+  var res=OA.current;if(!res||!res.flagged||!res.flagged.length)return;
+  var sel=document.getElementById('oa_eng');var eid=sel?sel.value:'';
+  var note=document.getElementById('oa_save_fnote');
+  if(!eid){if(note)note.textContent='Pick an engagement first.';return;}
+  if(!window.wsAddFinding)return;
+  var sevMap={hi:'H',med:'M',lo:'L',info:'INFO'};
+  btn.disabled=true;btn.textContent='Saving…';
+  var tasks=res.flagged.map(function(fl){return window.wsAddFinding(eid,{
+    title:fl.label,source:res.tool,severity:sevMap[fl.level]||'M',verdict:'NV',affected:'',
+    evidence:fl.label,notes:'Why: '+fl.why+'  |  Validate: '+fl.validate+'  |  FP check: '+fl.fp});});
+  Promise.all(tasks).then(function(rs){
+    var ok=rs.filter(Boolean).length;
+    btn.disabled=false;btn.textContent='Save '+res.flagged.length+' as findings';
+    if(note)note.textContent=ok+' finding'+(ok===1?'':'s')+' saved to '+eid+' — open the Engagements tab to triage.';
+  });
 }
 
 /* ---------- Engagement Scoper: ROE -> scoped toolset (recommend/plan only) ---------- */
@@ -1700,6 +1790,24 @@ function oaScBuild(){
     h+='<div class="sc-sec-h">Results that need manual validation</div><ul class="sc-ul">'+valPhases.map(function(ph){return '<li><b>'+oaEsc(OA.phaseName[ph])+':</b> '+oaEsc(OA.phaseValidation[ph])+'</li>';}).join('')+'</ul><div class="sc-h">Full TP/FP guidance and validation steps live on each tool’s Toolkit card — click any tool above to open it, or use the Output Analyzer once you have results.</div>';
   }
   h+='<div class="oa-warn" style="margin-top:16px">This is a <b>plan, not permission</b>. Run only what your signed ROE authorizes, against the explicitly authorized targets only. The junior tester remains responsible for executing authorized testing and validating every finding.</div>';
+  // build a savable engagement payload (scope + plan) for the Engagements workspace
+  var scopeObj={};
+  if(f.client)scopeObj['client']=f.client;
+  if(f.url)scopeObj['target url']=f.url;
+  if(host)scopeObj['primary domain']=host;
+  if(f.ip)scopeObj['ip address/range']=f.ip;
+  if(f.env)scopeObj['environment']=f.env;
+  if(f.visibility)scopeObj['visibility']=f.visibility;
+  if(f.testType)scopeObj['methodology']=f.testType;
+  if(f.hostedOn)scopeObj['hosted on']=f.hostedOn;
+  if(f.complexity)scopeObj['complexity']=f.complexity;
+  var allowedList=OA.ALLOW.filter(function(o){return f.allowedSet[o];});
+  if(allowedList.length)scopeObj['allowed activities']=allowedList;
+  if(shun)scopeObj['shunning']='enabled';
+  var planArr=seq.map(function(x){return {tool:oaTool(x.id).name,phase:OA.phaseName[x.phase]||x.phase,status:'todo',notes:''};});
+  var engName=((f.client?f.client:(f.siteName||host||'Engagement'))+(f.testType?' — '+f.testType:'')).slice(0,160);
+  OA.eng.savePayload={name:engName,client:f.client||'',scope:scopeObj,plan:planArr};
+  h+='<div class="oa-ctl" style="margin-top:14px"><button class="primary" id="sc_save_eng" type="button">＋ Save as engagement</button><span class="samp" id="sc_save_note">Creates a tracked engagement in the <b>Engagements</b> tab with this scope and '+planArr.length+'-step plan.</span></div>';
   out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function oaOpenTool(id){
@@ -1711,7 +1819,7 @@ function oaOpenTool(id){
 
 (function(){
   const ms=document.querySelector('.modeswitch');
-  if(ms)ms.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;ms.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.mode;document.body.classList.toggle('oa',m==='analyzer');document.body.classList.toggle('sc',m==='scoper');});
+  if(ms)ms.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;ms.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.mode;document.body.classList.toggle('oa',m==='analyzer');document.body.classList.toggle('sc',m==='scoper');document.body.classList.toggle('ws',m==='workspace');if(m==='workspace'&&window.wsRender)window.wsRender();});
   const run=document.getElementById('oa_run');if(run)run.addEventListener('click',oaRun);
   const clr=document.getElementById('oa_clear');if(clr)clr.addEventListener('click',function(){document.getElementById('oa_in').value='';document.getElementById('oa_out').innerHTML='';});
   document.querySelectorAll('.samp a[data-samp]').forEach(function(a){a.addEventListener('click',function(){const k=a.dataset.samp;document.getElementById('oa_in').value=OA.samples[k]||'';const sel=document.getElementById('oa_tool');const opt=sel.querySelector('option[value="'+k+'"]');sel.value=opt?k:'auto';oaRun();});});
@@ -1722,11 +1830,16 @@ function oaOpenTool(id){
     if(mk){const sp=mk.parentNode;const i=sp.dataset.i;const v=mk.dataset.v;if(OA.marks[i]===v)delete OA.marks[i];else OA.marks[i]=v;sp.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',OA.marks[i]===b.dataset.v);});oaUpdateCounts();return;}
     if(e.target.id==='oa_csv'){oaExportCsv();return;}
     if(e.target.id==='oa_md'){oaCopyMd();return;}
+    if(e.target.id==='oa_save_flags'){oaSaveFlags(e.target);return;}
   });
   const rex=document.getElementById('roe_extract');if(rex)rex.addEventListener('click',oaRoeExtractUI);
   const rfile=document.getElementById('roe_file');if(rfile)rfile.addEventListener('change',oaRoeFile);
   const scp=document.getElementById('scoper');
-  if(scp)scp.addEventListener('click',function(e){if(e.target.id==='sc_build')oaScBuild();const tn=e.target.closest('.tn[data-open]');if(tn)oaOpenTool(tn.dataset.open);});
+  if(scp)scp.addEventListener('click',function(e){
+    if(e.target.id==='sc_build'){oaScBuild();return;}
+    if(e.target.id==='sc_save_eng'){var p=OA.eng&&OA.eng.savePayload;if(p&&window.wsCreateFromScope){e.target.textContent='Saving…';e.target.disabled=true;window.wsCreateFromScope(p).then(function(id){if(!id){e.target.disabled=false;e.target.textContent='＋ Save as engagement';var n=document.getElementById('sc_save_note');if(n)n.textContent='Couldn\'t save — is the server running?';}});}return;}
+    const tn=e.target.closest('.tn[data-open]');if(tn)oaOpenTool(tn.dataset.open);
+  });
   const scOut=document.getElementById('sc_out');
   if(scOut)scOut.addEventListener('change',function(e){const s=e.target.closest('.sc-st');if(s){const id=s.dataset.id;OA.eng.status[id]=s.value;const row=s.closest('.sc-ptool');if(row)row.className='sc-ptool st-'+s.value.replace(/\s/g,'');}});
 })();
@@ -1981,6 +2094,155 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     note.textContent="";
     reveal(banner,isAi);
   });
+})();
+
+/* ---------- Engagement Workspace (saved engagements, plan, findings) ---------- */
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  const STATUSES=["scoping","testing","reporting","done"];
+  const PSTATE=["todo","doing","done","skip"];
+  const SEVS=["C","H","M","L","INFO"];
+  const VDS=["TP","FP","NV"];
+  let wsCurrent=null, wsEng=null, wsList=[], wsAddingFinding=false, wsEditFid="";
+  function bodyEl(){return document.getElementById("ws_body");}
+
+  async function apiGet(path){const r=await fetch("api/"+path,{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);return r.json();}
+  async function apiSend(path,method,obj){return fetch("api/"+path,{method:method,headers:{"Content-Type":"application/json"},body:obj?JSON.stringify(obj):undefined});}
+
+  async function wsRender(){
+    const el=bodyEl();if(!el)return;
+    if(wsCurrent)return renderDetail();
+    el.innerHTML='<div class="ws-empty">Loading…</div>';
+    try{wsList=await apiGet("engagements");}
+    catch(_){el.innerHTML='<div class="ws-empty">Can\'t reach the server — is app.py running?</div>';return;}
+    renderList();
+  }
+  window.wsRender=wsRender;
+
+  function renderList(){
+    let h='<div class="ws-bar ws-new">'
+      +'<input id="ws_name" placeholder="New engagement name" style="min-width:220px">'
+      +'<input id="ws_client" placeholder="Client (optional)">'
+      +'<button class="ws-add-btn" id="ws_create">Create engagement</button></div>';
+    if(!wsList.length)h+='<div class="ws-empty">No engagements yet. Create one above — or scope one in the Engagement Scoper and save it here.</div>';
+    else wsList.forEach(function(e){
+      const st=e.status||"scoping",fc=e.findingsCount||0;
+      h+='<div class="ws-eng" data-open="'+esc(e.id)+'"><span class="eid">'+esc(e.id)+'</span>'
+        +'<span><span class="enm">'+esc(e.name)+'</span>'+(e.client?' <span class="ecl">· '+esc(e.client)+'</span>':'')+'</span>'
+        +'<span class="espacer"></span><span class="ws-fcount">'+fc+' finding'+(fc===1?'':'s')+'</span>'
+        +'<span class="st-badge st-'+esc(st)+'">'+esc(st)+'</span></div>';
+    });
+    bodyEl().innerHTML=h;
+  }
+
+  async function openEng(id){wsCurrent=id;wsAddingFinding=false;wsEditFid="";await renderDetail();}
+
+  function scopeVal(v){
+    if(Array.isArray(v))return v.join(", ");
+    if(v&&typeof v==="object")return Object.keys(v).map(function(k){return k+": "+v[k];}).join("; ");
+    return String(v==null?"":v);
+  }
+  function findById(fid){return ((wsEng&&wsEng.findings)||[]).filter(function(x){return x.id===fid;})[0]||null;}
+
+  function findingCard(f){
+    const sev=f.severity||"M",vd=f.verdict||"NV";
+    return '<div class="ws-fd sev-'+esc(sev)+'"><div class="fdt">'+esc(f.title)+'</div>'
+      +'<div class="fdmeta"><span class="fpill">sev '+esc(sev)+'</span><span class="fpill">'+esc(vd)+'</span>'
+      +(f.source?'<span class="fpill">'+esc(f.source)+'</span>':'')+(f.affected?'<span class="fpill">'+esc(f.affected)+'</span>':'')+'</div>'
+      +(f.evidence?'<div class="fdbody"><code>'+esc(f.evidence)+'</code></div>':'')
+      +(f.notes?'<div class="fdbody">'+esc(f.notes)+'</div>':'')
+      +'<div class="fdact"><button data-fedit="'+esc(f.id)+'">edit</button><button data-fdel="'+esc(f.id)+'">delete</button></div></div>';
+  }
+  function findingForm(f){
+    f=f||{};
+    return '<div class="ws-ff">'
+      +'<div class="full"><label>Title *</label><input id="wf_title" value="'+esc(f.title||"")+'"></div>'
+      +'<div><label>Source tool</label><input id="wf_source" value="'+esc(f.source||"")+'"></div>'
+      +'<div><label>Affected asset</label><input id="wf_affected" value="'+esc(f.affected||"")+'"></div>'
+      +'<div><label>Severity</label><select id="wf_sev">'+SEVS.map(function(s){return '<option'+(s===(f.severity||"M")?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'
+      +'<div><label>Verdict</label><select id="wf_vd">'+VDS.map(function(s){return '<option'+(s===(f.verdict||"NV")?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'
+      +'<div class="full"><label>Evidence</label><textarea id="wf_ev">'+esc(f.evidence||"")+'</textarea></div>'
+      +'<div class="full"><label>Notes</label><textarea id="wf_notes">'+esc(f.notes||"")+'</textarea></div>'
+      +'<div class="full"><button class="ws-add-btn" id="wf_save">'+(f.id?"Save changes":"Add finding")+'</button> <button class="ws-back" data-fcancel="1">cancel</button></div></div>';
+  }
+
+  async function renderDetail(){
+    const el=bodyEl();el.innerHTML='<div class="ws-empty">Loading…</div>';
+    try{wsEng=await apiGet("engagements/"+encodeURIComponent(wsCurrent));}
+    catch(_){el.innerHTML='<button class="ws-back" data-back="1">← All engagements</button><div class="ws-empty">Couldn\'t load that engagement.</div>';return;}
+    const e=wsEng,st=e.status||"scoping";
+    let h='<button class="ws-back" data-back="1">← All engagements</button>';
+    h+='<div class="ws-dh"><h2>'+esc(e.name)+'</h2><span class="eid2">'+esc(e.id)+'</span>'
+      +(e.client?'<span class="ecl">'+esc(e.client)+'</span>':'')+'<span style="flex:1"></span>'
+      +'<select id="ws_status">'+STATUSES.map(function(s){return '<option value="'+s+'"'+(s===st?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
+      +'<button class="ws-back" data-engdel="1" style="color:var(--tp)">delete</button></div>';
+    h+='<div class="ws-sec"><h4>Scope</h4>';
+    const sk=Object.keys(e.scope||{});
+    if(!sk.length)h+='<div class="ws-empty">No scope recorded.</div>';
+    else sk.forEach(function(k){h+='<div class="ws-scope-row"><span class="k">'+esc(k)+'</span><span class="vv">'+esc(scopeVal(e.scope[k]))+'</span></div>';});
+    h+='</div><div class="ws-sec"><h4>Testing plan</h4>';
+    if(!(e.plan&&e.plan.length))h+='<div class="ws-empty">No testing plan yet. Scope this engagement in the Engagement Scoper to generate one.</div>';
+    else e.plan.forEach(function(p,i){
+      h+='<div class="ws-plan"><span class="pt">'+esc(p.tool||"")+(p.phase?' <span class="pph">'+esc(p.phase)+'</span>':'')+'</span>'
+        +'<select data-pstat="'+i+'">'+PSTATE.map(function(s){return '<option value="'+s+'"'+(s===(p.status||"todo")?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
+        +'<input class="pn" data-pnote="'+i+'" value="'+esc(p.notes||"")+'" placeholder="notes…"></div>';
+    });
+    h+='</div><div class="ws-sec"><h4>Findings</h4>';
+    const fs=e.findings||[];
+    if(!fs.length)h+='<div class="ws-empty">No findings yet.</div>';else fs.forEach(function(f){h+=findingCard(f);});
+    h+='<div style="margin-top:10px">'+(wsAddingFinding?findingForm(wsEditFid?findById(wsEditFid):null):'<button class="ws-add-btn" data-fadd="1">+ Add finding</button>')+'</div></div>';
+    el.innerHTML=h;
+  }
+
+  async function saveEng(){if(!wsEng)return;await apiSend("engagements/"+encodeURIComponent(wsEng.id),"PUT",{name:wsEng.name,client:wsEng.client,status:wsEng.status,scope:wsEng.scope,plan:wsEng.plan});}
+
+  async function onClick(ev){
+    const t=ev.target;
+    const op=t.closest("[data-open]");if(op){openEng(op.getAttribute("data-open"));return;}
+    if(t.closest("[data-back]")){wsCurrent=null;wsEng=null;wsRender();return;}
+    if(t.id==="ws_create"){
+      const nm=(document.getElementById("ws_name")||{}).value||"",cl=(document.getElementById("ws_client")||{}).value||"";
+      if(!nm.trim()){const n=document.getElementById("ws_name");if(n)n.focus();return;}
+      const r=await apiSend("engagements","POST",{name:nm.trim(),client:cl.trim()});
+      if(r.ok){const d=await r.json();openEng(d.id);}return;
+    }
+    if(t.closest("[data-engdel]")){
+      if(wsEng&&confirm("Delete engagement "+wsEng.id+" and all its findings? This cannot be undone.")){
+        await apiSend("engagements/"+encodeURIComponent(wsEng.id),"DELETE");wsCurrent=null;wsEng=null;wsRender();
+      }return;
+    }
+    if(t.closest("[data-fadd]")){wsAddingFinding=true;wsEditFid="";renderDetail();return;}
+    if(t.closest("[data-fcancel]")){wsAddingFinding=false;wsEditFid="";renderDetail();return;}
+    const fe=t.closest("[data-fedit]");if(fe){wsEditFid=fe.getAttribute("data-fedit");wsAddingFinding=true;renderDetail();return;}
+    const fd=t.closest("[data-fdel]");if(fd){if(confirm("Delete this finding?")){await apiSend("findings/"+encodeURIComponent(fd.getAttribute("data-fdel")),"DELETE");renderDetail();}return;}
+    if(t.id==="wf_save"){
+      function val(id){const e=document.getElementById(id);return e?e.value:"";}
+      const f={title:val("wf_title"),source:val("wf_source"),affected:val("wf_affected"),severity:val("wf_sev"),verdict:val("wf_vd"),evidence:val("wf_ev"),notes:val("wf_notes")};
+      if(!f.title.trim()){const e=document.getElementById("wf_title");if(e)e.focus();return;}
+      if(wsEditFid)await apiSend("findings/"+encodeURIComponent(wsEditFid),"PUT",f);
+      else await apiSend("engagements/"+encodeURIComponent(wsEng.id)+"/findings","POST",f);
+      wsAddingFinding=false;wsEditFid="";renderDetail();return;
+    }
+  }
+  async function onChange(ev){
+    const t=ev.target;if(!wsEng)return;
+    if(t.id==="ws_status"){wsEng.status=t.value;saveEng();return;}
+    const ps=t.getAttribute&&t.getAttribute("data-pstat");if(ps!=null&&t.tagName==="SELECT"){const i=+ps;if(wsEng.plan[i]){wsEng.plan[i].status=t.value;saveEng();}return;}
+    const pn=t.getAttribute&&t.getAttribute("data-pnote");if(pn!=null){const i=+pn;if(wsEng.plan[i]){wsEng.plan[i].notes=t.value;saveEng();}return;}
+  }
+  (function bind(){const el=bodyEl();if(!el)return;el.addEventListener("click",onClick);el.addEventListener("change",onChange);})();
+
+  /* hooks for the Scoper ("Save as engagement") and Output Analyzer ("Save as finding") */
+  window.wsCreateFromScope=async function(payload){
+    const r=await apiSend("engagements","POST",payload);
+    if(!r.ok)return null;const d=await r.json();
+    wsCurrent=d.id;wsEng=null;wsAddingFinding=false;wsEditFid="";
+    const btn=document.querySelector('.modeswitch button[data-mode="workspace"]');
+    if(btn)btn.click();else renderDetail();
+    return d.id;
+  };
+  window.wsGetEngagements=async function(){try{return await apiGet("engagements");}catch(_){return [];}};
+  window.wsAddFinding=async function(engId,finding){try{const r=await apiSend("engagements/"+encodeURIComponent(engId)+"/findings","POST",finding);return r.ok;}catch(_){return false;}};
 })();
 </script>
 </body>

@@ -41,6 +41,12 @@ SEV = {"C", "H", "M", "L"}
 MAX_FIELD = 6000
 MAX_ITEMS = 40
 MAX_TOOLS = 5000
+# Engagement workspace
+EST = {"scoping", "testing", "reporting", "done"}  # engagement status
+FSEV = {"C", "H", "M", "L", "INFO"}                # finding severity
+FVERD = {"TP", "FP", "NV"}                          # finding verdict
+MAX_ENG = 2000
+MAX_FINDINGS = 20000
 _lock = threading.Lock()
 
 
@@ -50,6 +56,17 @@ def _db():
         "CREATE TABLE IF NOT EXISTS tools "
         "(id TEXT PRIMARY KEY, data TEXT NOT NULL, author TEXT, created_at TEXT)"
     )
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS engagements "
+        "(id TEXT PRIMARY KEY, name TEXT, client TEXT, scope TEXT, plan TEXT, "
+        " status TEXT, author TEXT, created_at TEXT, updated_at TEXT)"
+    )
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS findings "
+        "(id TEXT PRIMARY KEY, engagement_id TEXT NOT NULL, data TEXT NOT NULL, "
+        " author TEXT, created_at TEXT)"
+    )
+    con.execute("CREATE INDEX IF NOT EXISTS idx_find_eng ON findings(engagement_id)")
     return con
 
 
@@ -370,6 +387,93 @@ def ai_draft(ctx):
     return draft
 
 
+# ---- Engagement workspace: validation + id generation -------------------------
+
+def _next_eng_id(con):
+    """ENG-YYYY-NNN, sequential within the current year. Caller must hold _lock."""
+    year = datetime.datetime.now(datetime.timezone.utc).year
+    prefix = "ENG-%d-" % year
+    rows = con.execute("SELECT id FROM engagements WHERE id LIKE ?", (prefix + "%",)).fetchall()
+    maxn = 0
+    for (eid,) in rows:
+        try:
+            maxn = max(maxn, int(eid.rsplit("-", 1)[1]))
+        except (ValueError, IndexError):
+            pass
+    return "%s%03d" % (prefix, maxn + 1)
+
+
+def clean_scope(raw):
+    """Bound an engagement scope object. Credentials are never stored."""
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for k, v in raw.items():
+        key = _s(k, 60)
+        if key.lower() in ("password", "passwd", "secret", "credential", "credentials", "token"):
+            continue
+        if isinstance(v, list):
+            out[key] = [_s(x, 300) for x in v][:50]
+        elif isinstance(v, (dict,)):
+            out[key] = {_s(kk, 60): _s(vv, 500) for kk, vv in list(v.items())[:40]}
+        else:
+            out[key] = _s(v, 2000)
+    return out
+
+
+def clean_plan(raw):
+    """Bound a testing-plan checklist: a list of {tool, phase, status, notes}."""
+    if not isinstance(raw, list):
+        return []
+    out = []
+    for it in raw[:300]:
+        if not isinstance(it, dict):
+            continue
+        st = it.get("status") if it.get("status") in ("todo", "doing", "done", "skip") else "todo"
+        out.append({
+            "tool": _s(it.get("tool"), 160),
+            "phase": _s(it.get("phase"), 80),
+            "status": st,
+            "notes": _s(it.get("notes"), 1000),
+        })
+    return out
+
+
+def clean_engagement(raw):
+    if not isinstance(raw, dict):
+        raise ValueError("body must be a JSON object")
+    name = _s(raw.get("name"), 160).strip()
+    if not name:
+        raise ValueError("name is required")
+    status = raw.get("status") if raw.get("status") in EST else "scoping"
+    return {
+        "name": name,
+        "client": _s(raw.get("client"), 160).strip(),
+        "status": status,
+        "scope": clean_scope(raw.get("scope")),
+        "plan": clean_plan(raw.get("plan")),
+    }
+
+
+def clean_finding(raw):
+    if not isinstance(raw, dict):
+        raise ValueError("body must be a JSON object")
+    title = _s(raw.get("title"), 300).strip()
+    if not title:
+        raise ValueError("title is required")
+    sev = raw.get("severity") if raw.get("severity") in FSEV else "M"
+    verdict = raw.get("verdict") if raw.get("verdict") in FVERD else "NV"
+    return {
+        "title": title,
+        "source": _s(raw.get("source"), 160),
+        "severity": sev,
+        "verdict": verdict,
+        "affected": _s(raw.get("affected"), 300),
+        "evidence": _s(raw.get("evidence"), 3000),
+        "notes": _s(raw.get("notes"), 2000),
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "MaroonThreatOps/1.0"
 
@@ -385,6 +489,215 @@ class Handler(BaseHTTPRequestHandler):
 
     def _json(self, code, obj):
         self._send(code, json.dumps(obj).encode("utf-8"))
+
+    def _read_json(self, cap=100000):
+        """Return (obj, None) or (None, error_message)."""
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0 or length > cap:
+            return None, "empty body or body too large"
+        try:
+            return json.loads(self.rfile.read(length).decode("utf-8")), None
+        except Exception:
+            return None, "invalid JSON"
+
+    # ---- engagement workspace endpoints ----
+    def _eng_row(self, row, findings_count=None):
+        eid, name, client, scope, plan, status, author, created, updated = row
+        try:
+            scope = json.loads(scope) if scope else {}
+        except Exception:
+            scope = {}
+        try:
+            plan = json.loads(plan) if plan else []
+        except Exception:
+            plan = []
+        o = {"id": eid, "name": name or "", "client": client or "",
+             "status": status or "scoping", "scope": scope, "plan": plan,
+             "author": author or "", "createdAt": created, "updatedAt": updated}
+        if findings_count is not None:
+            o["findingsCount"] = findings_count
+        return o
+
+    def _eng_list(self):
+        con = _db()
+        try:
+            rows = con.execute(
+                "SELECT id,name,client,scope,plan,status,author,created_at,updated_at "
+                "FROM engagements ORDER BY created_at DESC"
+            ).fetchall()
+            counts = dict(con.execute(
+                "SELECT engagement_id,COUNT(*) FROM findings GROUP BY engagement_id"
+            ).fetchall())
+        finally:
+            con.close()
+        out = [self._eng_row(r, counts.get(r[0], 0)) for r in rows]
+        self._json(200, out)
+
+    def _eng_get(self, eid):
+        con = _db()
+        try:
+            row = con.execute(
+                "SELECT id,name,client,scope,plan,status,author,created_at,updated_at "
+                "FROM engagements WHERE id=?", (eid,)
+            ).fetchone()
+            frows = con.execute(
+                "SELECT id,data,author,created_at FROM findings "
+                "WHERE engagement_id=? ORDER BY created_at", (eid,)
+            ).fetchall()
+        finally:
+            con.close()
+        if not row:
+            self._json(404, {"error": "no such engagement"})
+            return
+        obj = self._eng_row(row)
+        findings = []
+        for fid, data_, fauthor, fcreated in frows:
+            try:
+                f = json.loads(data_)
+            except Exception:
+                continue
+            f["id"] = fid
+            f["author"] = fauthor or ""
+            f["createdAt"] = fcreated
+            findings.append(f)
+        obj["findings"] = findings
+        self._json(200, obj)
+
+    def _eng_create(self):
+        body, err = self._read_json()
+        if err:
+            self._json(400, {"error": err})
+            return
+        try:
+            eng = clean_engagement(body)
+        except Exception as e:
+            self._json(400, {"error": str(e)})
+            return
+        author = _s((body or {}).get("author"), 80).strip() or "Team member"
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        with _lock:
+            con = _db()
+            try:
+                if con.execute("SELECT COUNT(*) FROM engagements").fetchone()[0] >= MAX_ENG:
+                    self._json(409, {"error": "engagement limit reached"})
+                    return
+                eid = _next_eng_id(con)
+                con.execute(
+                    "INSERT INTO engagements (id,name,client,scope,plan,status,author,created_at,updated_at) "
+                    "VALUES (?,?,?,?,?,?,?,?,?)",
+                    (eid, eng["name"], eng["client"], json.dumps(eng["scope"]),
+                     json.dumps(eng["plan"]), eng["status"], author, now, now),
+                )
+                con.commit()
+            finally:
+                con.close()
+        self._json(201, {"id": eid})
+
+    def _eng_update(self, eid):
+        body, err = self._read_json()
+        if err:
+            self._json(400, {"error": err})
+            return
+        try:
+            eng = clean_engagement(body)
+        except Exception as e:
+            self._json(400, {"error": str(e)})
+            return
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        with _lock:
+            con = _db()
+            try:
+                cur = con.execute(
+                    "UPDATE engagements SET name=?,client=?,scope=?,plan=?,status=?,updated_at=? WHERE id=?",
+                    (eng["name"], eng["client"], json.dumps(eng["scope"]),
+                     json.dumps(eng["plan"]), eng["status"], now, eid),
+                )
+                con.commit()
+            finally:
+                con.close()
+        if cur.rowcount == 0:
+            self._json(404, {"error": "no such engagement"})
+            return
+        self._json(200, {"ok": True, "id": eid})
+
+    def _eng_delete(self, eid):
+        with _lock:
+            con = _db()
+            try:
+                con.execute("DELETE FROM findings WHERE engagement_id=?", (eid,))
+                con.execute("DELETE FROM engagements WHERE id=?", (eid,))
+                con.commit()
+            finally:
+                con.close()
+        self._send(204)
+
+    def _finding_add(self, eid):
+        body, err = self._read_json()
+        if err:
+            self._json(400, {"error": err})
+            return
+        try:
+            finding = clean_finding(body)
+        except Exception as e:
+            self._json(400, {"error": str(e)})
+            return
+        author = _s((body or {}).get("author"), 80).strip() or "Team member"
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        with _lock:
+            con = _db()
+            try:
+                if not con.execute("SELECT 1 FROM engagements WHERE id=?", (eid,)).fetchone():
+                    self._json(404, {"error": "no such engagement"})
+                    return
+                if con.execute("SELECT COUNT(*) FROM findings").fetchone()[0] >= MAX_FINDINGS:
+                    self._json(409, {"error": "findings limit reached"})
+                    return
+                fid = secrets.token_hex(8)
+                con.execute(
+                    "INSERT INTO findings (id,engagement_id,data,author,created_at) VALUES (?,?,?,?,?)",
+                    (fid, eid, json.dumps(finding), author, now),
+                )
+                con.commit()
+            finally:
+                con.close()
+        self._json(201, {"id": fid})
+
+    def _finding_update(self, fid):
+        body, err = self._read_json()
+        if err:
+            self._json(400, {"error": err})
+            return
+        try:
+            finding = clean_finding(body)
+        except Exception as e:
+            self._json(400, {"error": str(e)})
+            return
+        with _lock:
+            con = _db()
+            try:
+                cur = con.execute(
+                    "UPDATE findings SET data=? WHERE id=?", (json.dumps(finding), fid)
+                )
+                con.commit()
+            finally:
+                con.close()
+        if cur.rowcount == 0:
+            self._json(404, {"error": "no such finding"})
+            return
+        self._json(200, {"ok": True, "id": fid})
+
+    def _finding_delete(self, fid):
+        with _lock:
+            con = _db()
+            try:
+                con.execute("DELETE FROM findings WHERE id=?", (fid,))
+                con.commit()
+            finally:
+                con.close()
+        self._send(204)
 
     _STATIC_CT = {
         ".js": "application/javascript; charset=utf-8",
@@ -450,6 +763,13 @@ class Handler(BaseHTTPRequestHandler):
                 out.append(t)
             self._json(200, out)
             return
+        if path == "/api/engagements":
+            self._eng_list()
+            return
+        m = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)$", path)
+        if m:
+            self._eng_get(m.group(1))
+            return
         self._send(404, b"not found", "text/plain")
 
     def _analyze_zip(self):
@@ -504,6 +824,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/ai-draft":
             self._ai_draft_ep()
             return
+        if self.path == "/api/engagements":
+            self._eng_create()
+            return
+        mfa = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)/findings$", self.path)
+        if mfa:
+            self._finding_add(mfa.group(1))
+            return
         if self.path != "/api/tools":
             self._send(404, b"not found", "text/plain")
             return
@@ -539,6 +866,14 @@ class Handler(BaseHTTPRequestHandler):
         self._json(201, {"id": tid})
 
     def do_PUT(self):
+        me = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)$", self.path)
+        if me:
+            self._eng_update(me.group(1))
+            return
+        mf = re.match(r"^/api/findings/([a-f0-9]+)$", self.path)
+        if mf:
+            self._finding_update(mf.group(1))
+            return
         m = re.match(r"^/api/tools/([A-Za-z0-9_-]+)$", self.path)
         if not m:
             self._send(404, b"not found", "text/plain")
@@ -573,6 +908,14 @@ class Handler(BaseHTTPRequestHandler):
         self._json(200, {"ok": True, "id": tid})
 
     def do_DELETE(self):
+        me = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)$", self.path)
+        if me:
+            self._eng_delete(me.group(1))
+            return
+        mf = re.match(r"^/api/findings/([a-f0-9]+)$", self.path)
+        if mf:
+            self._finding_delete(mf.group(1))
+            return
         m = re.match(r"^/api/tools/([A-Za-z0-9_-]+)$", self.path)
         if not m:
             self._send(404, b"not found", "text/plain")
