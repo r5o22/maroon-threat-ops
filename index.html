@@ -9,11 +9,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
-  --bg:#0a0d13; --panel:#121825; --panel2:#0f141f; --line:#1f2a3d; --line2:#27354d;
-  --tx:#dbe4f0; --mut:#8699b3; --dim:#5e708c;
-  --accent:#e0566e; --accent2:#9ab0d0; --code:#0c1119; --codetx:#c7f0e4;
-  --tp:#ff5c6c; --fp:#7d8aa0; --nv:#ffb347; --info:#5aa0ff; --arch:#ff8a5c;
-  --chip:#17202f;
+  --bg:#0b0b0f; --panel:#17121a; --panel2:#120d12; --line:#2f1f28; --line2:#432b36;
+  --tx:#ece6ea; --mut:#a2949c; --dim:#6f5f68;
+  --accent:#c62845; --accent2:#e0909e; --code:#120b0f; --codetx:#e6dde1;
+  --tp:#ff5c6c; --fp:#9a8f96; --nv:#ffb347; --info:#5aa0ff; --arch:#ff8a5c;
+  --chip:#1f141a;
 }
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -26,7 +26,7 @@ code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberatio
 <body>
 
 <style>
-header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0b1019,#0a0d13);border-bottom:1px solid var(--line);padding:14px 20px 12px}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1a0e14,#0b0b0f);border-bottom:1px solid var(--line);padding:14px 20px 12px}
 .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{display:inline-flex;align-items:center;filter:drop-shadow(0 2px 6px rgba(192,48,74,.35))}
 .logo svg{display:block}
@@ -133,7 +133,7 @@ table.f th{background:var(--panel2);color:var(--mut);font-weight:600}
 /* ---- Output Analyzer ---- */
 .modeswitch{display:inline-flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px;margin-top:11px}
 .modeswitch button{background:none;border:none;color:var(--mut);font:inherit;font-size:13px;padding:6px 15px;border-radius:7px;cursor:pointer;font-weight:600}
-.modeswitch button.on{background:var(--accent);color:#06130f}
+.modeswitch button.on{background:var(--accent);color:#2a0710}
 .modeswitch button:hover:not(.on){color:var(--tx)}
 #analyzer{display:none}
 body.oa #analyzer{display:block}
@@ -145,7 +145,7 @@ body.oa .controls{display:none}
 .oa-warn b{color:#ffdca8}
 .oa-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .oa-ctl select,.oa-ctl button{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:8px 12px;cursor:pointer}
-.oa-ctl button.primary{background:var(--accent);color:#06130f;border-color:var(--accent);font-weight:700}
+.oa-ctl button.primary{background:var(--accent);color:#2a0710;border-color:var(--accent);font-weight:700}
 .oa-ctl .samp{color:var(--dim);font-size:12px}
 .oa-ctl .samp a{cursor:pointer;margin-right:9px;color:var(--accent2)}
 .oa-ctl .samp a:hover{text-decoration:underline}
