@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Maroon Threat Ops // Toolkit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 2 L36 8 V22 C36 33 28 40 20 43 C12 40 4 33 4 22 V8 Z' fill='%235b0018' stroke='%23e0607a' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='21' r='8' fill='none' stroke='%23ffd7df' stroke-width='1.6'/%3E%3Cline x1='20' y1='9.5' x2='20' y2='32.5' stroke='%23ffd7df' stroke-width='1.2'/%3E%3Cline x1='8.5' y1='21' x2='31.5' y2='21' stroke='%23ffd7df' stroke-width='1.2'/%3E%3C/svg%3E">
+
 <meta name="claude:search" content="Maroon Threat Ops Toolkit — an internal searchable reference of OSINT, reconnaissance and penetration-testing command-line tools for an authorized security team. Each tool card covers what it does, install and usage commands, what to check, how to classify a finding (TP/FP), manual validation, and a sample finding. Teammates with contributor access can add new tools through a built-in form that saves to a shared store, rendered in the same format. A pentester tool encyclopedia / cheat sheet with search, category filters and copy-to-clipboard commands.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -25,7 +27,9 @@ code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberatio
 
 <style>
 header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0b1019,#0a0d13);border-bottom:1px solid var(--line);padding:14px 20px 12px}
-.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;filter:drop-shadow(0 2px 6px rgba(192,48,74,.35))}
+.logo svg{display:block}
 .brand h1{font-size:18px;margin:0;letter-spacing:.3px}
 .brand .sub{color:var(--mut);font-size:12.5px}
 .brand .dot{color:var(--accent)}
@@ -51,12 +55,17 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0
 </style>
 <header class="top">
   <div class="brand">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 40 44" width="30" height="33" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mtoLg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0304a"/><stop offset="1" stop-color="#5b0018"/></linearGradient></defs><path d="M20 2 L36 8 V22 C36 33 28 40 20 43 C12 40 4 33 4 22 V8 Z" fill="url(#mtoLg)" stroke="#e0607a" stroke-width="1.3"/><circle cx="20" cy="21" r="8" fill="none" stroke="#ffd7df" stroke-width="1.5"/><line x1="20" y1="9.5" x2="20" y2="32.5" stroke="#ffd7df" stroke-width="1.1"/><line x1="8.5" y1="21" x2="31.5" y2="21" stroke="#ffd7df" stroke-width="1.1"/><circle cx="20" cy="21" r="2.1" fill="#ffd7df"/></svg></span>
     <h1>Maroon Threat Ops <span class="dot">//</span> Toolkit</h1>
     <span class="sub">Offensive tooling reference — authorized assessments only</span>
+    <div class="modeswitch">
+      <button type="button" data-mode="toolkit" class="on">Toolkit</button>
+      <button type="button" data-mode="scoper">Engagement Scoper</button>
+      <button type="button" data-mode="analyzer">Output Analyzer</button>
+    </div>
   </div>
   <div class="controls">
     <input id="q" type="search" placeholder="Search tools, techniques, commands…  (e.g. subdomain, s3, ffuf, cname)" autocomplete="off">
-    <div class="chips" id="chips"></div>
     <button id="addBtn" class="addbtn" type="button" hidden>+ Add tool</button>
     <span class="count" id="count"></span>
     <span class="dbstate" id="dbstate"></span>
@@ -64,20 +73,19 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0
 </header>
 
 <style>
-.wrap{max-width:1080px;margin:0 auto}
-nav.side{border-right:1px solid var(--line);padding:16px 10px 60px;position:sticky;top:96px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
-nav.side .grp{color:var(--accent);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin:14px 10px 6px;font-weight:700}
-nav.side a{display:block;color:var(--mut);padding:5px 10px;border-radius:7px;font-size:13px;cursor:pointer}
-nav.side a:hover{background:var(--panel);color:var(--tx);text-decoration:none}
-nav.side a.hide{display:none}
-nav.side .sgrp{margin:2px 0}
-nav.side .ghead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;color:var(--accent);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:9px 10px;text-align:left}
-nav.side .ghead:hover{color:var(--tx)}
-nav.side .ghead .gcar{display:inline-block;font-size:10px;color:var(--dim);transition:transform .15s;transform:rotate(90deg)}
-nav.side .sgrp.collapsed .ghead .gcar{transform:rotate(0deg)}
-nav.side .ghead .gcount{margin-left:auto;color:var(--dim);font-weight:600;font-size:10px}
-nav.side .sgrp.collapsed .glist{display:none}
-main{padding:18px 22px 120px;min-width:0}
+main{padding:18px 22px 120px;min-width:0;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+body.oa main,body.sc main{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:96px}
+body.oa .side,body.sc .side{display:none}
+.mainwrap{min-width:0}
+.side-toggle{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-weight:650;font-size:14px;padding:11px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.side-toggle:hover{border-color:var(--line2)}
+.side-toggle .caret{transition:transform .18s;color:var(--mut)}
+.side.collapsed .side-toggle .caret{transform:rotate(-90deg)}
+.side .chips{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.side.collapsed .chips{display:none}
+.side .chip{width:100%;text-align:left;border-radius:10px;padding:10px 14px;font-size:13.5px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static}.side .chips{flex-direction:row;flex-wrap:wrap}.side .chip{width:auto}}
 .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--nv);border-radius:9px;padding:12px 15px;color:var(--mut);font-size:13px;margin-bottom:18px}
 .note b{color:var(--tx)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
@@ -120,7 +128,123 @@ table.f th{background:var(--panel2);color:var(--mut);font-weight:600}
 .tag-cwe,.tag-cve{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:6px;text-decoration:none;font-family:ui-monospace,Menlo,Consolas,monospace}
 .tag-cwe{background:#2c2342;color:#c3a4ff;border:1px solid #3a2d55}
 .tag-cve{background:#3a1a1a;color:#ff9b9b;border:1px solid #5a2a2a}
-.tag-cwe:hover,.tag-cve:hover{filter:brightness(1.15);text-decoration:none}
+.tag-doc{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:6px;text-decoration:none;background:#14302a;color:#7fe3c0;border:1px solid #1f4a3f;font-weight:600}
+.tag-cwe:hover,.tag-cve:hover,.tag-doc:hover{filter:brightness(1.15);text-decoration:none}
+/* ---- Output Analyzer ---- */
+.modeswitch{display:inline-flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px;margin-top:11px}
+.modeswitch button{background:none;border:none;color:var(--mut);font:inherit;font-size:13px;padding:6px 15px;border-radius:7px;cursor:pointer;font-weight:600}
+.modeswitch button.on{background:var(--accent);color:#06130f}
+.modeswitch button:hover:not(.on){color:var(--tx)}
+#analyzer{display:none}
+body.oa #analyzer{display:block}
+body.oa #list,body.oa #empty,body.oa .note{display:none}
+body.oa .controls{display:none}
+.oa-head{font-size:19px;font-weight:650;margin:2px 0 2px}
+.oa-sub{color:var(--mut);font-size:13px;margin-bottom:13px}
+.oa-warn{background:#2a1c10;border:1px solid #4a3414;border-left:3px solid var(--arch);border-radius:9px;padding:11px 14px;color:#e9c89a;font-size:12.7px;margin-bottom:16px}
+.oa-warn b{color:#ffdca8}
+.oa-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.oa-ctl select,.oa-ctl button{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:8px 12px;cursor:pointer}
+.oa-ctl button.primary{background:var(--accent);color:#06130f;border-color:var(--accent);font-weight:700}
+.oa-ctl .samp{color:var(--dim);font-size:12px}
+.oa-ctl .samp a{cursor:pointer;margin-right:9px;color:var(--accent2)}
+.oa-ctl .samp a:hover{text-decoration:underline}
+#oa_in{width:100%;min-height:150px;box-sizing:border-box;background:var(--code);border:1px solid var(--line2);border-radius:9px;color:var(--codetx);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;padding:12px;resize:vertical}
+#oa_out{margin-top:16px}
+.oa-stat{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.oa-pill{font-size:12px;padding:4px 11px;border-radius:20px;border:1px solid var(--line2);background:var(--panel2);color:var(--mut)}
+.oa-pill b{color:var(--tx)}
+table.oa{width:100%;border-collapse:collapse;font-size:12.4px;margin-top:4px}
+table.oa th,table.oa td{border:1px solid var(--line2);padding:6px 9px;text-align:left;vertical-align:top;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-word}
+table.oa th{background:var(--panel2);color:var(--mut);font-weight:600;font-family:inherit}
+tr.lv-hi{background:rgba(255,80,80,.06)}
+tr.lv-med{background:rgba(255,180,60,.05)}
+.badge-lv{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 6px;border-radius:5px;margin-right:6px;font-family:var(--sans,inherit)}
+.lvb-hi{background:#3a1a1a;color:#ff9b9b}.lvb-med{background:#2a1c10;color:#e9c89a}.lvb-lo{background:#16253f;color:#78b4ff}.lvb-info{background:#242a30;color:#9aa6b2}
+.oa-flag{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--arch);border-radius:10px;padding:12px 15px;margin:10px 0}
+.oa-flag.f-hi{border-left-color:#ff6b6b}.oa-flag.f-med{border-left-color:var(--arch)}.oa-flag.f-lo{border-left-color:#78b4ff}
+.oa-flag h5{margin:0 0 7px;font-size:13.5px;display:flex;align-items:center}
+.oa-flag .row{font-size:12.6px;margin:5px 0;color:var(--mut);line-height:1.5}
+.oa-flag .row b{color:var(--tx)}
+.oa-sec-h{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:22px 0 8px}
+/* triage marking + heuristic badge */
+.oa-tri{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.oa-tri button{font:inherit;font-size:12px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:6px 11px;cursor:pointer}
+.oa-tri button:hover{border-color:var(--accent)}
+.oa-tri .cnt{font-size:12px;color:var(--mut)}
+.oa-tri .cnt b{color:var(--tx)}
+.vb{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:2px 7px;border-radius:5px;white-space:nowrap;font-family:var(--sans,inherit)}
+.vb-fp{background:#15303a;color:#7fd4e8}.vb-nv{background:#2a2512;color:#e7d58a}.vb-pri{background:#3a1a1a;color:#ff9b9b}
+.mk{display:inline-flex;gap:3px}
+.mk button{font:inherit;font-size:10px;font-weight:700;border-radius:5px;border:1px solid var(--line2);background:var(--panel2);color:var(--mut);padding:2px 7px;cursor:pointer}
+.mk button:hover{color:var(--tx)}
+.mk button.on[data-v="TP"]{background:#14322c;color:#5fe8c9;border-color:#1f5a4a}
+.mk button.on[data-v="FP"]{background:#15303a;color:#7fd4e8;border-color:#245a66}
+.mk button.on[data-v="NV"]{background:#2a2512;color:#e7d58a;border-color:#5a4e1f}
+/* engagement scoper */
+#scoper{display:none}
+body.sc #scoper{display:block}
+body.sc #list,body.sc #empty,body.sc .note,body.sc #analyzer{display:none}
+body.sc .controls{display:none}
+body.oa #scoper{display:none}
+.sc-grid{display:flex;gap:22px;flex-wrap:wrap}
+.sc-col{flex:1;min-width:270px}
+.sc-box{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:14px}
+.sc-box h4{margin:0 0 10px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent)}
+#roe_in{width:100%;min-height:120px;box-sizing:border-box;background:var(--code);border:1px solid var(--line2);border-radius:9px;color:var(--codetx);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;padding:11px;resize:vertical}
+.sc-opt{display:block;margin:7px 0;font-size:13px;color:var(--tx);cursor:pointer}
+.sc-opt input{margin-right:8px;vertical-align:middle}
+.sc-opt .d{color:var(--dim);font-size:11.5px}
+.sc-det{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.sc-chip{font-size:11.5px;padding:3px 10px;border-radius:20px;background:var(--panel2);border:1px solid var(--line2);color:var(--mut)}
+.sc-chip b{color:var(--tx)}
+.sc-phase{margin:16px 0 4px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent2)}
+.sc-tool{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;margin:6px 0;background:var(--panel)}
+.sc-tool .tn{font-weight:650;cursor:pointer;color:var(--tx)}
+.sc-tool .tn:hover{color:var(--accent);text-decoration:underline}
+.sc-tool .ts{color:var(--dim);font-size:12px;flex:1}
+.intr{font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.intr-passive{background:#14322c;color:#5fe8c9}.intr-active{background:#16253f;color:#78b4ff}.intr-aggressive{background:#3a1a1a;color:#ff9b9b}
+.sc-excl{background:var(--panel2);border:1px solid var(--line);border-left:3px solid #ff9b9b;border-radius:9px;padding:11px 14px;margin-top:14px;font-size:12.6px;color:var(--mut)}
+.sc-excl b{color:var(--tx)}
+.sc-fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px 14px}
+.sc-field{display:flex;flex-direction:column;margin:5px 0}
+.sc-field>label{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.sc-field input,.sc-field select,.sc-ta{font:inherit;font-size:13px;background:var(--code);border:1px solid var(--line2);border-radius:7px;color:var(--tx);padding:7px 9px}
+.sc-ta{width:100%;box-sizing:border-box;min-height:52px;resize:vertical;font-family:inherit}
+.sc-h{font-size:11px;color:var(--dim);margin-top:4px}
+.sc-h b{color:var(--mut)}
+.sc-sec-h{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:18px 0 9px}
+.sc-allow{display:flex;flex-wrap:wrap;gap:4px 18px}
+.sc-allow .sc-opt{font-size:12.5px;margin:3px 0}
+.sc-ul{margin:2px 0 2px;padding-left:18px;font-size:13px;color:var(--mut)}
+.sc-ul li{margin:4px 0}
+.sc-ul b{color:var(--tx)}
+.sc-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.sc-ov .lab{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim)}
+.sc-ov .val{font-size:13px;color:var(--tx);margin-top:2px;word-break:break-word}
+.sc-auth{width:100%;border-collapse:collapse;font-size:12.4px;margin:2px 0}
+.sc-auth th,.sc-auth td{border:1px solid var(--line2);padding:6px 9px;text-align:left;vertical-align:top}
+.sc-auth th{background:var(--panel2);color:var(--mut);font-weight:600}
+.az{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.az-ok{background:#14322c;color:#5fe8c9}.az-no{background:#3a1a1a;color:#ff9b9b}.az-prohib{background:#450d0d;color:#ff7b7b}.az-clar{background:#2a2512;color:#e7d58a}.az-na{background:#242a30;color:#9aa6b2}
+.sc-ptool{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:var(--panel)}
+.sc-ptool .tn{font-weight:650;cursor:pointer;color:var(--tx)}
+.sc-ptool .tn:hover{color:var(--accent);text-decoration:underline}
+.sc-ptool .ts{color:var(--dim);font-size:12px}
+.sc-ord{font-size:11px;color:var(--dim);min-width:30px;padding-top:2px}
+.sc-why{color:var(--mut);font-size:12px;margin-top:4px;line-height:1.5}
+.sc-why b{color:var(--tx)}
+.sc-auth-note{color:#e7b98a;font-size:11.5px;margin-top:4px;line-height:1.45}
+.sc-st{font:inherit;font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;color:var(--tx);padding:4px 7px;align-self:center}
+.sc-ptool.st-Completed{opacity:.68}.sc-ptool.st-Skipped{opacity:.55}.sc-ptool.st-Blocked{border-color:#5a2a2a}
+.sc-shun{background:#2a0d0d;border:1px solid #6b1a1a;border-left:3px solid #ff7b7b;border-radius:10px;padding:12px 15px;margin:12px 0;color:#ffc9c9;font-size:12.8px;line-height:1.55}
+.sc-shun b{color:#fff}
+.sc-upload{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:8px 12px;cursor:pointer}
+.sc-upload:hover{border-color:var(--accent)}
+.sc-alt{font-size:11.5px;color:var(--dim);margin:2px 0 6px 42px}
+.sc-alt .tn{cursor:pointer;color:var(--accent2)}
+.sc-alt .tn:hover{text-decoration:underline}
 .flowwrap{overflow-x:auto;padding:4px 0 2px}
 .flowsvg{min-width:440px;display:block}
 .flowsvg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -131,14 +255,34 @@ table.f th{background:var(--panel2);color:var(--mut);font-weight:600}
 footer{border-top:1px solid var(--line);padding:22px;color:var(--dim);font-size:12.5px;text-align:center}
 @media(max-width:820px){.wrap{grid-template-columns:1fr}nav.side{display:none}}
 .b-team{background:#3a1420;color:#ff9db0}
+.b-ai{background:#2a1c10;color:#e9c89a;border:1px solid #4a3414}
 nav.side a .st{color:var(--accent);font-weight:800}
 .del{background:#2a0a12;border:1px solid #5a2030;color:#ff8ba0;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;margin-left:6px}
+.edit{background:var(--panel2);border:1px solid var(--line2);color:var(--mut);border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;margin-left:6px}
+.edit:hover{color:var(--tx);border-color:var(--accent)}
+.b-edit{background:#14302a;color:#7fe3c0;border:1px solid #1f4a3f}
 .del:hover{border-color:var(--accent);color:#ffb3c0}
 #modal{position:fixed;inset:0;background:rgba(4,6,10,.72);display:none;z-index:50;padding:24px;overflow:auto}
 #modal.show{display:flex;align-items:flex-start;justify-content:center}
 .modalbox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;max-width:720px;width:100%;margin:20px auto;padding:20px 22px}
 .modalbox h3{margin:0 0 4px;font-size:17px}
 .modalbox .mh{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.quickadd{background:var(--panel2);border:1px solid var(--line2);border-radius:11px;padding:13px 15px;margin-bottom:16px}
+.qa-h{font-size:13px;font-weight:650;color:var(--tx);margin-bottom:9px}
+.qa-h span{display:block;font-weight:400;font-size:11.5px;color:var(--dim);margin-top:2px}
+.qa-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.qa-row #qa_url{flex:1;min-width:200px;font:inherit;font-size:13px;background:var(--code);border:1px solid var(--line2);border-radius:7px;color:var(--tx);padding:8px 10px}
+.qa-note{font-size:11.5px;color:var(--dim);margin-top:9px;line-height:1.5}
+.qa-note b{color:var(--mut)}
+.qa-fname{font-size:12px;color:var(--mut)}
+.qa-link{font-size:12.5px;color:var(--accent2);cursor:pointer}
+.qa-link:hover{text-decoration:underline}
+#qa_review{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.qa-banner{display:none;font-size:12.6px;line-height:1.55;color:var(--mut);background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--line2);border-radius:9px;padding:11px 14px;margin-bottom:14px}
+.qa-banner b{color:var(--tx)}
+.qa-banner.ai{background:#2a1c10;border-color:#4a3414;border-left-color:var(--arch,#e0a94a);color:#e9c89a}
+.qa-banner.ai b{color:#ffdca8}
+.qa-sec{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:16px 0 6px;font-weight:700}
 .frow{margin-bottom:11px}
 .frow label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
 .frow input,.frow textarea,.frow select{width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--tx);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}
@@ -154,55 +298,105 @@ nav.side a .st{color:var(--accent);font-weight:800}
 
 <div class="wrap">
   <main>
+    <nav id="side" class="side">
+      <button class="side-toggle" id="sideToggle" type="button">Categories <span class="caret">▾</span></button>
+      <div class="chips" id="chips"></div>
+    </nav>
+    <div class="mainwrap">
     <div class="note">
       <b>Authorized use only.</b> Every command here is for systems you own or are explicitly contracted to test. All sample findings are <b>hypothetical illustrations</b>, not real vulnerabilities. Discovery ≠ exploitation — validate before you report. Install commands verified Dec 2026; versions move, so confirm with each tool's <span class="mono">-h</span>.
     </div>
     <div id="list"></div>
     <div class="empty hide" id="empty">No tools match that search.</div>
+
+    <section id="analyzer">
+      <div class="oa-head">Output Analyzer</div>
+      <div class="oa-sub">Paste raw tool output — it's parsed <b>in your browser</b>, nothing is uploaded or stored. The analyzer points you at what's worth a closer look and how to confirm it.</div>
+      <div class="oa-warn">⚠ <b>You are the final validator.</b> This flags leads and shows you how to verify them — it never decides that something is a real vulnerability. Always reproduce a finding by hand and judge its impact before reporting.</div>
+      <div class="oa-ctl">
+        <select id="oa_tool" aria-label="Tool"><option value="auto">Auto-detect</option></select>
+        <button class="primary" id="oa_run" type="button">Analyze</button>
+        <button id="oa_clear" type="button">Clear</button>
+        <span class="samp">load a sample: <a data-samp="nmap">nmap</a><a data-samp="nuclei">nuclei</a><a data-samp="ffuf">ffuf</a><a data-samp="gobuster">gobuster</a><a data-samp="katana">katana</a></span>
+      </div>
+      <textarea id="oa_in" spellcheck="false" placeholder="Paste Nmap / Nuclei / FFUF / Gobuster / Katana output here…"></textarea>
+      <div id="oa_out"></div>
+    </section>
+
+    <section id="scoper">
+      <div class="oa-head">Engagement Scoper</div>
+      <div class="oa-sub">Paste the client's VAPT Request Form / ROE. The Scoper extracts the scope, flags what is and isn't authorized, and recommends a <b>scoped, ordered</b> toolset from the 46-tool library. It recommends and plans only — it never runs anything, and it never treats missing information as permission.</div>
+      <div class="oa-warn">⚠ A plan is not permission. Every recommendation must be confirmed against the <b>signed ROE</b>, and testing must stay on the explicitly authorized targets. When anything is unclear, ask the engagement lead.</div>
+      <div class="sc-box">
+        <h4>1 · Paste the VAPT Request Form / ROE</h4>
+        <textarea id="roe_in" spellcheck="false" placeholder="Paste the VAPT Request Form row or the generated ROE text. Markdown tables, spreadsheet rows, and 'Field: value' lines all work…"></textarea>
+        <div class="oa-ctl" style="margin-top:9px">
+          <button class="primary" id="roe_extract" type="button">Extract fields</button>
+          <label class="sc-upload" for="roe_file">Upload file…</label>
+          <input type="file" id="roe_file" accept=".pdf,.txt,.csv,.tsv,.md,.text" style="display:none">
+          <span class="samp" id="roe_note">Paste the form, or upload a PDF / CSV / text export (max 5 MB), then Extract.</span>
+        </div>
+      </div>
+      <div id="roe_fields" class="sc-box" style="display:none"></div>
+      <div id="sc_out"></div>
+    </section>
+    </div>
   </main>
 </div>
 
 <div id="modal" aria-hidden="true">
   <div class="modalbox">
     <h3>Add a tool</h3>
-    <div class="mh">Shared with everyone who has access. Fields marked <b style="color:var(--accent)">*</b> are required; the rest render in the same 8-part format when filled.</div>
-    <div class="frow"><label><b>*</b> Tool name</label><input id="f_name" type="text" placeholder="e.g. nuclei"></div>
+    <div class="mh">Give it four things and the rest is filled from the repo — you review and edit before saving. Shared with everyone who has access.</div>
+
+    <div id="qa_primary">
+      <div class="fgrid">
+        <div class="frow"><label><b>*</b> Category</label><select id="f_cat"><option value="osint">OSINT &amp; Intel</option><option value="easm">Attack Surface</option><option value="recon">Recon &amp; Enum</option></select></div>
+        <div class="frow"><label>Repo / URL</label><input id="f_repo" type="text" placeholder="https://github.com/owner/repo"></div>
+      </div>
+      <div class="frow"><label>Upload repo ZIP</label>
+        <div class="qa-row"><label class="sc-upload" for="qa_zip">Choose repo ZIP…</label><input id="qa_zip" type="file" accept=".zip" style="display:none"><span class="qa-fname" id="qa_fname"></span></div>
+      </div>
+      <div class="frow"><label><b>*</b> What it does</label><textarea id="f_what" placeholder="2-3 sentences: what it is, when a pentester uses it, why it's useful"></textarea></div>
+      <div class="qa-row" style="margin-top:4px"><button type="button" class="addbtn" id="qa_go">Analyze &amp; auto-fill</button> <a class="qa-link" id="qa_manual">or fill in manually</a></div>
+      <div class="qa-note" id="qa_note">Download the repo (GitHub ▸ Code ▸ Download ZIP) and pick it here. Install, usage and language come from the README; the security sections are drafted for you to review. Nothing runs — files are only read (5 MB max).</div>
+    </div>
+
+    <div id="qa_review" style="display:none">
+      <div class="qa-banner" id="qa_banner"></div>
+      <div class="frow"><label><b>*</b> Tool name</label><input id="f_name" type="text" placeholder="e.g. nuclei"></div>
     <div class="frow"><label>Your name (optional)</label><input id="f_author" type="text" placeholder="e.g. Alex"></div>
-    <div class="fgrid">
-      <div class="frow"><label><b>*</b> Category</label><select id="f_cat"><option value="osint">OSINT &amp; Intel</option><option value="easm">Attack Surface</option><option value="recon">Recon &amp; Enum</option></select></div>
       <div class="frow"><label>Sub-label</label><input id="f_sub" type="text" placeholder="e.g. Vuln scanner"></div>
-    </div>
-    <div class="frow"><label><b>*</b> One-line tagline</label><input id="f_tag" type="text" placeholder="What it does in one line"></div>
-    <div class="frow"><label><b>*</b> What it does</label><textarea id="f_what" placeholder="2-3 sentences: what it is, when a pentester uses it, why it's useful"></textarea></div>
-    <div class="frow"><label>How it works (flow diagram)</label><input id="f_flow" type="text" placeholder="example.com &gt; sources &gt; process &gt; output"><div class="hint">Stages separated by &gt;, group items by comma. Optional — leave blank to skip.</div></div>
-    <div class="fgrid">
-      <div class="frow"><label>Repo URL</label><input id="f_repo" type="text" placeholder="https://github.com/..."></div>
+      <div class="frow"><label><b>*</b> One-line tagline</label><input id="f_tag" type="text" placeholder="What it does in one line"></div>
+      <div class="frow"><label>How it works (flow diagram)</label><input id="f_flow" type="text" placeholder="example.com &gt; sources &gt; process &gt; output"><div class="hint">Stages separated by &gt;, group items by comma. Optional.</div></div>
       <div class="frow"><label>Site / docs URL</label><input id="f_site" type="text" placeholder="https://..."></div>
-    </div>
-    <div class="frow"><label>Install</label><textarea id="f_install" placeholder="Install commands"></textarea></div>
-    <div class="frow"><label>Usage</label><textarea id="f_usage" placeholder="Common commands"></textarea></div>
-    <div class="frow"><label>What to check in results</label><textarea id="f_check" placeholder="One item per line"></textarea><div class="hint">One point per line.</div></div>
-    <div class="frow"><label>Findings</label><textarea id="f_find" placeholder="result | class | why | validation"></textarea><div class="hint">One row per line, pipe-separated: result | TP / FP / NV / INFO | why | validation</div></div>
-    <div class="frow"><label>Manual validation</label><textarea id="f_validate" placeholder="Commands to independently confirm"></textarea></div>
-    <div class="frow"><label>Example finding — title</label><input id="f_ex_t" type="text"></div>
-    <div class="fgrid">
-      <div class="frow"><label>Affected asset</label><input id="f_ex_a" type="text"></div>
-      <div class="frow"><label>Severity</label><select id="f_ex_s"><option value="C">Critical</option><option value="H">High</option><option value="M" selected>Medium</option><option value="L">Low</option></select></div>
-    </div>
-    <div class="frow"><label>Evidence</label><textarea id="f_ex_e"></textarea></div>
-    <div class="fgrid">
-      <div class="frow"><label>Impact</label><input id="f_ex_i" type="text"></div>
-      <div class="frow"><label>Remediation</label><input id="f_ex_r" type="text"></div>
-    </div>
-    <div class="frow"><label>References — further reading</label><textarea id="f_read" placeholder="Label | https://..."></textarea><div class="hint">One per line: Label | https://link</div></div>
-    <div class="fgrid">
-      <div class="frow"><label>CWE</label><input id="f_cwe" type="text" placeholder="e.g. 200, 538"></div>
-      <div class="frow"><label>CVE</label><input id="f_cve" type="text" placeholder="e.g. CVE-2021-41773"></div>
-    </div>
-    <div class="mactions">
-      <button id="saveTool" class="btn-save" type="button">Add tool</button>
-      <button class="btn-cancel" type="button" data-close>Cancel</button>
-      <span id="formMsg"></span>
+      <div class="frow"><label>Install</label><textarea id="f_install" placeholder="Install commands"></textarea></div>
+      <div class="frow"><label>Usage</label><textarea id="f_usage" placeholder="Common commands"></textarea></div>
+      <div class="qa-sec">Security sections — review carefully before saving</div>
+      <div class="frow"><label>What to check in results</label><textarea id="f_check" placeholder="One item per line"></textarea><div class="hint">One point per line.</div></div>
+      <div class="frow"><label>Findings</label><textarea id="f_find" placeholder="result | class | why | validation"></textarea><div class="hint">One row per line, pipe-separated: result | TP / FP / NV / INFO | why | validation</div></div>
+      <div class="frow"><label>Manual validation</label><textarea id="f_validate" placeholder="Commands to independently confirm"></textarea></div>
+      <div class="frow"><label>Example finding — title</label><input id="f_ex_t" type="text"></div>
+      <div class="fgrid">
+        <div class="frow"><label>Affected asset</label><input id="f_ex_a" type="text"></div>
+        <div class="frow"><label>Severity</label><select id="f_ex_s"><option value="C">Critical</option><option value="H">High</option><option value="M" selected>Medium</option><option value="L">Low</option></select></div>
+      </div>
+      <div class="frow"><label>Evidence</label><textarea id="f_ex_e"></textarea></div>
+      <div class="fgrid">
+        <div class="frow"><label>Impact</label><input id="f_ex_i" type="text"></div>
+        <div class="frow"><label>Remediation</label><input id="f_ex_r" type="text"></div>
+      </div>
+      <div class="frow"><label>Official documentation</label><input id="f_doc" type="text" placeholder="https://docs.example.com"><div class="hint">Link to the tool's official docs / wiki / man page</div></div>
+      <div class="frow"><label>References — further reading</label><textarea id="f_read" placeholder="Label | https://..."></textarea><div class="hint">One per line: Label | https://link</div></div>
+      <div class="fgrid">
+        <div class="frow"><label>CWE</label><input id="f_cwe" type="text" placeholder="e.g. 200, 538"></div>
+        <div class="frow"><label>CVE</label><input id="f_cve" type="text" placeholder="e.g. CVE-2021-41773"></div>
+      </div>
+      <div class="mactions">
+        <button id="saveTool" class="btn-save" type="button">Add tool</button>
+        <button class="btn-cancel" type="button" data-close>Cancel</button>
+        <span id="formMsg"></span>
+      </div>
     </div>
   </div>
 </div>
@@ -745,53 +939,54 @@ const _BREACH=[[521,"Weak password requirements"],[640,"Weak password recovery m
 const _META=[[212,"Improper removal of sensitive information"],[200,"Exposure of sensitive information"]];
 const _TLS=[[326,"Inadequate encryption strength"],[327,"Use of a broken or risky cryptographic algorithm"]];
 const _IDOR=[[639,"Authorization bypass through user-controlled key"],[284,"Improper access control"]];
+const D="Official docs";
 const REFS={
- theharvester:{read:[_rO],cwe:_INFO},
- spiderfoot:{read:[_rO],cwe:_INFO.concat(_BREACH)},
- "recon-ng":{read:[_rO],cwe:_INFO},
- maltego:{read:[_rO],cwe:_INFO},
- shodan:{read:[_rH],cwe:_OPEN},
- sherlock:{read:[_rO],cwe:_INFO},
- maigret:{read:[_rO],cwe:_INFO},
- holehe:{read:[_rH],cwe:_USER},
- phoneinfoga:{read:[_rO],cwe:_INFO},
- ghunt:{read:[_rO],cwe:_INFO},
- censys:{read:[_rH],cwe:_TLS.concat(_INFO)},
- dnsrecon:{read:[_rH],cwe:_DNSZT},
- dnsenum:{read:[_rH],cwe:_DNSZT},
- fierce:{read:[_rH],cwe:_SUB},
- metagoofil:{read:[_rH],cwe:_META},
- metadetective:{read:[_rH],cwe:_META},
- exiftool:{read:[_rH],cwe:_META},
- h8mail:{read:[_rH],cwe:_BREACH},
- photon:{read:[_rW],cwe:_SECR.concat(_INFO)},
- blackbird:{read:[_rO],cwe:_INFO},
- socialscan:{read:[_rO],cwe:_USER},
- ctfr:{read:[_rH],cwe:_SUB},
- gitdorker:{read:[_rH],cwe:_SECR},
- googledork:{read:[_rG],cwe:_WEB.concat(_INFO)},
- amass:{read:[_rH],cwe:_TAKE},
- subfinder:{read:[_rH],cwe:_SUB},
- assetfinder:{read:[_rH],cwe:_SUB},
- findomain:{read:[_rH],cwe:_SUB},
- dnsx:{read:[_rH],cwe:_TAKE},
- httpx:{read:[_rW],cwe:_WEB},
- gowitness:{read:[_rW],cwe:_DEF},
- cloud_enum:{read:[_rC],cwe:_CLOUD},
- puredns:{read:[_rH],cwe:_SUB},
- shuffledns:{read:[_rH],cwe:_SUB},
- gau:{read:[_rW],cwe:_WEB.concat(_IDOR)},
- eyewitness:{read:[_rW],cwe:_DEF},
- pdtm:{read:[_rP],cwe:[]},
- nmap:{read:[_rH],cwe:_OPEN.concat(_TLS)},
- naabu:{read:[_rH],cwe:_OPEN},
- masscan:{read:[_rH],cwe:_OPEN},
- rustscan:{read:[_rH],cwe:_OPEN},
- ffuf:{read:[_rW],cwe:_WEB},
- feroxbuster:{read:[_rW],cwe:_WEB},
- gobuster:{read:[_rW],cwe:_WEB},
- dirsearch:{read:[_rW],cwe:_WEB},
- katana:{read:[_rW],cwe:_IDOR.concat(_WEB)}
+ theharvester:{doc:[D,"https://github.com/laramies/theHarvester/wiki"],read:[_rO],cwe:_INFO},
+ spiderfoot:{doc:[D,"https://github.com/smicallef/spiderfoot/wiki"],read:[_rO],cwe:_INFO.concat(_BREACH)},
+ "recon-ng":{doc:[D,"https://github.com/lanmaster53/recon-ng/wiki"],read:[_rO],cwe:_INFO},
+ maltego:{doc:[D,"https://docs.maltego.com"],read:[_rO],cwe:_INFO},
+ shodan:{doc:[D,"https://help.shodan.io"],read:[_rH],cwe:_OPEN},
+ sherlock:{doc:[D,"https://github.com/sherlock-project/sherlock"],read:[_rO],cwe:_INFO},
+ maigret:{doc:[D,"https://maigret.readthedocs.io"],read:[_rO],cwe:_INFO},
+ holehe:{doc:[D,"https://github.com/megadose/holehe"],read:[_rH],cwe:_USER},
+ phoneinfoga:{doc:[D,"https://sundowndev.github.io/phoneinfoga/"],read:[_rO],cwe:_INFO},
+ ghunt:{doc:[D,"https://github.com/mxrch/GHunt/wiki"],read:[_rO],cwe:_INFO},
+ censys:{doc:[D,"https://docs.censys.com"],read:[_rH],cwe:_TLS.concat(_INFO)},
+ dnsrecon:{doc:[D,"https://github.com/darkoperator/dnsrecon"],read:[_rH],cwe:_DNSZT},
+ dnsenum:{doc:[D,"https://www.kali.org/tools/dnsenum/"],read:[_rH],cwe:_DNSZT},
+ fierce:{doc:[D,"https://github.com/mschwager/fierce"],read:[_rH],cwe:_SUB},
+ metagoofil:{doc:[D,"https://github.com/opsdisk/metagoofil"],read:[_rH],cwe:_META},
+ metadetective:{doc:[D,"https://github.com/franckferman/MetaDetective"],read:[_rH],cwe:_META},
+ exiftool:{doc:[D,"https://exiftool.org"],read:[_rH],cwe:_META},
+ h8mail:{doc:[D,"https://github.com/khast3x/h8mail/wiki"],read:[_rH],cwe:_BREACH},
+ photon:{doc:[D,"https://github.com/s0md3v/Photon/wiki"],read:[_rW],cwe:_SECR.concat(_INFO)},
+ blackbird:{doc:[D,"https://p1ngul1n0.gitbook.io/blackbird/"],read:[_rO],cwe:_INFO},
+ socialscan:{doc:[D,"https://github.com/iojw/socialscan"],read:[_rO],cwe:_USER},
+ ctfr:{doc:[D,"https://github.com/UnaPibaGeek/ctfr"],read:[_rH],cwe:_SUB},
+ gitdorker:{doc:[D,"https://github.com/obheda12/GitDorker"],read:[_rH],cwe:_SECR},
+ googledork:{doc:[D,"https://www.exploit-db.com/google-hacking-database"],read:[_rG],cwe:_WEB.concat(_INFO)},
+ amass:{doc:[D,"https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md"],read:[_rH],cwe:_TAKE},
+ subfinder:{doc:[D,"https://docs.projectdiscovery.io/tools/subfinder"],read:[_rH],cwe:_SUB},
+ assetfinder:{doc:[D,"https://github.com/tomnomnom/assetfinder"],read:[_rH],cwe:_SUB},
+ findomain:{doc:[D,"https://github.com/Findomain/Findomain"],read:[_rH],cwe:_SUB},
+ dnsx:{doc:[D,"https://docs.projectdiscovery.io/tools/dnsx"],read:[_rH],cwe:_TAKE},
+ httpx:{doc:[D,"https://docs.projectdiscovery.io/tools/httpx"],read:[_rW],cwe:_WEB},
+ gowitness:{doc:[D,"https://github.com/sensepost/gowitness"],read:[_rW],cwe:_DEF},
+ cloud_enum:{doc:[D,"https://github.com/initstring/cloud_enum"],read:[_rC],cwe:_CLOUD},
+ puredns:{doc:[D,"https://github.com/d3mondev/puredns"],read:[_rH],cwe:_SUB},
+ shuffledns:{doc:[D,"https://docs.projectdiscovery.io/tools/shuffledns"],read:[_rH],cwe:_SUB},
+ gau:{doc:[D,"https://github.com/lc/gau"],read:[_rW],cwe:_WEB.concat(_IDOR)},
+ eyewitness:{doc:[D,"https://github.com/RedSiege/EyeWitness/wiki"],read:[_rW],cwe:_DEF},
+ pdtm:{doc:[D,"https://docs.projectdiscovery.io/tools/pdtm"],read:[_rP],cwe:[]},
+ nmap:{doc:[D,"https://nmap.org/book/man.html"],read:[_rH],cwe:_OPEN.concat(_TLS)},
+ naabu:{doc:[D,"https://docs.projectdiscovery.io/tools/naabu"],read:[_rH],cwe:_OPEN},
+ masscan:{doc:[D,"https://github.com/robertdavidgraham/masscan"],read:[_rH],cwe:_OPEN},
+ rustscan:{doc:[D,"https://github.com/RustScan/RustScan/wiki"],read:[_rH],cwe:_OPEN},
+ ffuf:{doc:[D,"https://github.com/ffuf/ffuf/wiki"],read:[_rW],cwe:_WEB},
+ feroxbuster:{doc:[D,"https://epi052.github.io/feroxbuster-docs/docs/"],read:[_rW],cwe:_WEB},
+ gobuster:{doc:[D,"https://github.com/OJ/gobuster"],read:[_rW],cwe:_WEB},
+ dirsearch:{doc:[D,"https://github.com/maurosoria/dirsearch"],read:[_rW],cwe:_WEB},
+ katana:{doc:[D,"https://docs.projectdiscovery.io/tools/katana"],read:[_rW],cwe:_IDOR.concat(_WEB)}
 };
 const FLOWCOL={seed:["#1b2230","#2a3650","#aab6c8"],src:["#221a33","#3a2d55","#c3a4ff"],proc:["#10241f","#1f5a4a","#5fe8c9"],filter:["#10233a","#1c3a5f","#78b4ff"],out:["#2a1812","#5a3020","#f0a07b"]};
 const FLOWS={
@@ -877,10 +1072,12 @@ function pre(code){return `<pre><button class="copy" type="button">copy</button>
 function sev(k){const s=SEV[k]||SEV.M;return `<span class="${s[0]}">${s[1]}</span>`;}
 function refsBlock(t){
   const r=(t._community?t.refs:(REFS[t.id]||t.refs))||{};
+  const doc=Array.isArray(r.doc)?r.doc:null;
   const read=Array.isArray(r.read)?r.read:[];
   const cwe=Array.isArray(r.cwe)?r.cwe:[];
   const cve=Array.isArray(r.cve)?r.cve:[];
   let h="";
+  if(doc){const u=String(doc[1]||"");const lab=String(doc[0]||"Official docs");if(u.startsWith("https://"))h+=`<div class="tags"><span class="tlab">Docs</span><a class="tag-doc" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)} ↗</a></div>`;}
   if(read.length)h+=`<div class="rr">${read.map(l=>{const u=String((Array.isArray(l)?l[1]:l)||"");const lab=String((Array.isArray(l)?l[0]:l)||u);const ok=u.startsWith("https://");return ok?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a>`:`<span class="lnk">${esc(lab)}</span>`;}).join("")}</div>`;
   if(cwe.length)h+=`<div class="tags"><span class="tlab">CWE</span>${cwe.map(c=>{const id=Array.isArray(c)?c[0]:c;const name=Array.isArray(c)?(c[1]||""):"";const num=String(id).replace(/[^0-9]/g,"");const lab="CWE-"+num+(name?" · "+name:"");const u=num?("https://cwe.mitre.org/data/definitions/"+num+".html"):"";return u?`<a class="tag-cwe" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a>`:`<span class="tag-cwe">${esc(lab)}</span>`;}).join("")}</div>`;
   if(cve.length)h+=`<div class="tags"><span class="tlab">CVE</span>${cve.map(c=>{const id=String(c).toUpperCase();const m=id.match(/CVE-\d{4}-\d+/);const u=m?("https://nvd.nist.gov/vuln/detail/"+m[0]):"";const lab=m?m[0]:id;return u?`<a class="tag-cve" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a>`:`<span class="tag-cve">${esc(lab)}</span>`;}).join("")}</div>`;
@@ -913,18 +1110,20 @@ function card(t){
       </div>
       <div class="sec"><h4>9 · References</h4>${refsBlock(t)}</div>
     </div>`;
-  const comm=t._community?`<span class="badge b-team">Team-added</span>`:'';
+  const comm=t._editedBuiltin?`<span class="badge b-edit">Edited</span>`:(t._community?`<span class="badge b-team">Team-added</span>`:'');
+  const aidr=(t._community&&t.aiDrafted)?`<span class="badge b-ai" title="Security sections were AI-drafted — verify before relying on them">AI-drafted · verify</span>`:'';
   const auth=(t._community&&t._author)?` · ${esc(t._author)}`:'';
-  const del=(t._community&&window.__isOwner)?`<button class="del" type="button" data-doc="${esc(t._docId)}" data-tid="${esc(t._toolId)}">remove</button>`:'';
-  return `<article class="card" id="${esc(t.id)}" data-cat="${t.cat}" data-comm="${t._community?1:0}" data-blob="${esc((t.name+' '+t.tag+' '+t.what+' '+t.sub).toLowerCase())}">
+  const edit=`<button class="edit" type="button" data-tid="${esc(t.id)}">edit</button>`;
+  const del=t._community?`<button class="del" type="button" data-doc="${esc(t._docId)}" data-tid="${esc(t._toolId)}">${t._editedBuiltin?'revert':'remove'}</button>`:'';
+  return `<article class="card" id="${esc(t.id)}" data-cat="${t.cat}" data-comm="${(t._community&&!t._editedBuiltin)?1:0}" data-blob="${esc((t.name+' '+t.tag+' '+t.what+' '+t.sub).toLowerCase())}">
     <div class="chead">
       <span class="nm">${esc(t.name)}</span>
       <span class="badge ${cm[1]}">${cm[0]}</span>
-      ${comm}
+      ${comm}${aidr}
       <span class="badge ${arch?'b-arch':''}" style="${arch?'':'display:none'}">Archived</span>
       <span class="sub-t">${esc(t.sub)}${auth}</span>
       <span class="tag">${esc(t.tag)}</span>
-      ${del}
+      ${edit}${del}
       <span class="ar">&#9656;</span>
     </div>${body}
   </article>`;
@@ -948,13 +1147,24 @@ const ALLCATS=["all",...Object.keys(CATS),"community"];
 function catLabel(k){return k==="all"?"All":k==="community"?"Team-added":CATS[k][0];}
 chipsEl.innerHTML=ALLCATS.map(k=>`<button class="chip${k==='all'?' on':''}" data-cat="${k}">${catLabel(k)}</button>`).join("");
 
-function allTools(){return TOOLS.concat(community);}
+function allTools(){
+  const ov={};const add=[];
+  community.forEach(function(t){if(t._overrideOf)ov[t._overrideOf]=t;else add.push(t);});
+  const base=TOOLS.map(function(b){
+    const o=ov[b.id];if(!o)return b;
+    const m=Object.assign({},o);
+    m.id=b.id;m.cat=o.cat||b.cat;m._community=true;m._editedBuiltin=true;m._overrideOf=b.id;
+    return m;
+  });
+  return base.concat(add);
+}
 
 function renderAll(){
   const openIds=new Set([...document.querySelectorAll('.card.open')].map(c=>c.id));
   listEl.innerHTML=allTools().map(card).join("");
   openIds.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('open');});
   apply();
+  if(window.oaRefreshTools)window.oaRefreshTools();
 }
 
 function apply(){
@@ -973,17 +1183,553 @@ function apply(){
 
 q.addEventListener("input",apply);
 chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");activeCat=b.dataset.cat;apply();});
+const sideToggle=document.getElementById("sideToggle");const sideEl=document.getElementById("side");
+if(sideToggle&&sideEl)sideToggle.addEventListener("click",()=>sideEl.classList.toggle("collapsed"));
 
 listEl.addEventListener("click",e=>{
   const cp=e.target.closest(".copy");
   if(cp){const code=cp.parentElement.innerText.replace(/^copy\n?/,"");navigator.clipboard.writeText(code).then(()=>{cp.textContent="copied";cp.classList.add("ok");setTimeout(()=>{cp.textContent="copy";cp.classList.remove("ok");},1200);}).catch(()=>{});e.stopPropagation();return;}
   const del=e.target.closest(".del");
   if(del){e.stopPropagation();onDelete(del);return;}
+  const ed=e.target.closest(".edit");
+  if(ed){e.stopPropagation();if(window.onEditTool)window.onEditTool(ed.dataset.tid);return;}
   const head=e.target.closest(".chead");
   if(head){head.parentElement.classList.toggle("open");}
 });
 
 renderAll();
+
+/* ---------- Output Analyzer (client-side only; nothing leaves the browser) ---------- */
+const OA={};
+OA.levels={hi:'lvb-hi',med:'lvb-med',lo:'lvb-lo',info:'lvb-info'};
+OA.lname={hi:'High',med:'Medium',lo:'Low',info:'Info'};
+function oaEsc(s){return esc(String(s==null?'':s));}
+
+function oaNmap(text){
+  const lines=text.split(/\r?\n/);
+  let host='target';const rows=[];
+  const risky={21:['FTP','Cleartext credentials; test anonymous login and exposure to sniffing.'],23:['Telnet','Cleartext protocol — credentials and sessions are exposed.'],25:['SMTP','Test for open relay and user enumeration (VRFY/EXPN).'],69:['TFTP','No authentication; arbitrary file read/write may be possible.'],110:['POP3','Cleartext credentials unless wrapped in TLS.'],143:['IMAP','Cleartext credentials unless wrapped in TLS.'],111:['RPCbind','Enumerate exported NFS shares and RPC services.'],135:['MSRPC','Windows RPC endpoint — map exposed services.'],139:['NetBIOS','Legacy SMB — test for null sessions.'],445:['SMB','Test null sessions, SMB signing, and SMBv1 (EternalBlue).'],389:['LDAP','Test anonymous bind and directory enumeration.'],1433:['MSSQL','Test weak/blank sa credentials and exposure.'],1521:['Oracle','Test SID enumeration and default accounts.'],2049:['NFS','Check exported shares and no_root_squash.'],2375:['Docker API','Unauthenticated Docker API usually means host RCE.'],3306:['MySQL','Test weak/blank credentials and remote exposure.'],3389:['RDP','Check NLA; legacy builds are vulnerable to BlueKeep.'],5432:['PostgreSQL','Test weak/blank credentials.'],5900:['VNC','Frequently exposed with no or weak authentication.'],5985:['WinRM','Valid credentials give remote command execution.'],6379:['Redis','Frequently unauthenticated; can lead to RCE.'],9200:['Elasticsearch','Frequently unauthenticated; data exposure.'],11211:['Memcached','No auth; data exposure and amplification.'],27017:['MongoDB','Frequently unauthenticated; full database access.']};
+  const webHints=/http|ssl|https|web|nginx|apache|iis|tomcat|jetty/i;
+  const webPorts=[80,443,8080,8443,8000,8888,3000,5000,8081];
+  for(const ln of lines){
+    const mh=ln.match(/Nmap scan report for (.+)/);if(mh){host=mh[1].trim();continue;}
+    const m=ln.match(/^\s*(\d+)\/(tcp|udp)\s+(open|open\|filtered)\s+(\S+)(?:\s+(.*))?$/);
+    if(!m)continue;
+    const port=+m[1],proto=m[2],state=m[3],svc=m[4],ver=(m[5]||'').trim();
+    let level='lo',reason='';
+    if(risky[port]){level='hi';reason=risky[port][0]+': '+risky[port][1];}
+    else if(webHints.test(svc)||webHints.test(ver)||webPorts.indexOf(port)>=0){level='med';reason='Web service — map it and spider it for an attack surface.';}
+    rows.push({cells:[host,port+'/'+proto,state,svc,ver||'—'],level:level,reason:reason});
+  }
+  const flagged=rows.filter(r=>r.level==='hi'||r.level==='med').map(function(r){
+    const pnum=r.cells[1].split('/')[0];const hi=r.level==='hi';
+    return {level:r.level,label:r.cells[0]+' · '+r.cells[1]+' ('+r.cells[3]+')',why:r.reason,
+      validate:hi?('Connect directly and confirm the service and its auth state — e.g. a native client or `nmap -sV -sC -p'+pnum+' '+r.cells[0]+'`. Grab the real banner/version.'):('Probe it with `httpx`/`whatweb`, then crawl with Katana. Confirm it actually serves an application.'),
+      fp:hi?'A port can be open yet gated at the app layer, honeypotted, or already hardened. `open|filtered` means nmap was unsure — reconfirm.':'Default landing pages, parked hosts, and load-balancer health checks are not findings on their own.',
+      evidence:'Save the nmap line, a service banner / `-sV` version string, and a timestamped raw response or screenshot.'};
+  });
+  return {tool:'Nmap',headers:['Host','Port','State','Service','Version'],rows:rows,flagged:flagged,
+    stats:[{k:'Open ports',v:rows.length},{k:'High-interest',v:rows.filter(r=>r.level==='hi').length},{k:'Web services',v:rows.filter(r=>r.level==='med').length}],
+    note:'Open ≠ vulnerable. Each open port is an attack surface to enumerate, not a finding by itself.'};
+}
+
+function oaNuclei(text){
+  const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const rows=[];const rank={critical:4,high:3,medium:2,low:1,info:0,unknown:0};
+  for(const ln of lines){
+    let id='',sev='',url='';
+    if(ln.charAt(0)==='{'){try{const j=JSON.parse(ln);id=j['template-id']||j.templateID||(j.info&&j.info.name)||'';sev=((j.info&&j.info.severity)||'unknown').toLowerCase();url=j['matched-at']||j.host||j.matched||'';}catch(e){continue;}}
+    else{const m=ln.match(/\[([^\]]+)\]\s*\[([^\]]+)\]\s*\[(critical|high|medium|low|info|unknown)\]\s*(\S+)/i);if(!m)continue;id=m[1];sev=m[3].toLowerCase();url=m[4];}
+    if(!id)continue;
+    const level=(sev==='critical'||sev==='high')?'hi':sev==='medium'?'med':sev==='low'?'lo':'info';
+    rows.push({cells:[sev.toUpperCase(),id,url||'—'],level:level,sev:sev});
+  }
+  rows.sort((a,b)=>rank[b.sev]-rank[a.sev]);
+  const flagged=rows.filter(r=>r.level==='hi'||r.level==='med').map(function(r){
+    return {level:r.level,label:r.cells[0]+' · '+r.cells[1],
+      why:'Nuclei matched a template for a known issue at '+(r.cells[2]||'the target')+'. High/critical templates map to real, often exploitable weaknesses — but a match is a lead, not proof.',
+      validate:'Open the template to see exactly what it matched, then reproduce the request by hand (curl / Burp Repeater). Confirm the condition truly holds here, not just that a signature fired.',
+      fp:'Version-only templates fire on back-ported/patched builds (the banner stayed the same). WAFs, redirects, and generic error pages also trigger matches — confirm impact, not just the banner.',
+      evidence:'Save the template id, the full raw request and response, the matched value, and the exact target URL and time.'};
+  });
+  const info=rows.filter(r=>r.level==='info').length;
+  return {tool:'Nuclei',headers:['Severity','Template','Matched at'],rows:rows,flagged:flagged,
+    stats:[{k:'Findings',v:rows.length},{k:'High/Critical',v:rows.filter(r=>r.level==='hi').length},{k:'Medium',v:rows.filter(r=>r.level==='med').length},{k:'Info',v:info}],
+    note:'Work top-down by severity. '+(info?('The '+info+' info / tech-detect lines are context, not vulnerabilities — don’t report them as findings.'):'')};
+}
+
+function oaHttpRow(path,status,size,words,lines,url){
+  status=+status||0;
+  let level='lo';
+  if(status>=200&&status<300)level='med';
+  else if(status===401||status===403)level='med';
+  return {cells:[path||url||'—',status||'—',size==null?'—':size,words==null?'—':words,lines==null?'—':lines],level:level,status:status,size:size};
+}
+function oaHttpResult(tool,rows,headers){
+  const found=rows.filter(r=>r.status>=200&&r.status<300);
+  const prot=rows.filter(r=>r.status===401||r.status===403);
+  const errs=rows.filter(r=>r.status>=500);
+  const sizes={};found.forEach(r=>{if(r.size!=null){sizes[r.size]=(sizes[r.size]||0)+1;}});
+  let cluster=null;for(const s in sizes){if(sizes[s]>=4&&sizes[s]>=found.length*0.5){cluster=s;}}
+  found.forEach(function(r){r._cluster=(cluster!=null&&String(r.size)===String(cluster));r._unique=!r._cluster;});
+  const flagged=[];
+  if(found.length)flagged.push({level:'med',label:found.length+' response(s) with 2xx — resources that exist',
+    why:'A 2xx means the path returned content. These are your candidate endpoints to inspect (admin panels, backups, API routes, dev files).',
+    validate:'Open each in a browser / Burp and confirm it is real content, not a catch-all page. Note what the endpoint actually does.',
+    fp:cluster?('Many 2xx responses share size '+cluster+' bytes — almost certainly a wildcard / soft-404 page. Re-run filtering it out (ffuf `-fs '+cluster+'`, gobuster `--exclude-length '+cluster+'`).'):'Watch for soft-404s: pages that return 200 for anything. Compare response size/body against a known-bad path.',
+    evidence:'Save the URL, status, size, and the response body/screenshot for each real hit.'});
+  if(prot.length)flagged.push({level:'med',label:prot.length+' path(s) returning 401/403 — protected but present',
+    why:'The server confirms these resources exist but gated them. They point at real functionality and are prime targets for access-control testing.',
+    validate:'Try access-control angles: alternate verbs, path/case tricks, trailing characters, header overrides (X-Forwarded-For, X-Original-URL). Confirm whether content becomes reachable.',
+    fp:'A 403 on a directory with no index, or blanket WAF blocking, is expected and not a finding by itself.',
+    evidence:'Record the path, the gated status, and any request/response where a bypass changed the outcome.'});
+  if(errs.length)flagged.push({level:'lo',label:errs.length+' path(s) returning 5xx — server errors',
+    why:'A 500 can mean input reached code that choked — sometimes an injection or deserialization surface.',
+    validate:'Reproduce and vary the input; check whether the error is input-driven. Pair with manual testing before concluding anything.',
+    fp:'Many 5xx are just unstable endpoints, timeouts, or rate-limiting under fuzzing load.',
+    evidence:'Save the exact request that triggered it and the error response.'});
+  return {tool:tool,headers:headers,rows:rows,flagged:flagged,
+    stats:[{k:'Results',v:rows.length},{k:'2xx',v:found.length},{k:'401/403',v:prot.length},{k:'5xx',v:errs.length}],
+    note:'Content discovery lists what exists — not what is vulnerable. Triage by what each endpoint does.'};
+}
+function oaFfuf(text){
+  const rows=[];const t=text.trim();
+  if(t.charAt(0)==='{'){try{const j=JSON.parse(t);const res=j.results||[];for(const r of res){const w=r.input&&(r.input.FUZZ||r.input.FUZ2Z||Object.keys(r.input).map(k=>r.input[k])[0]);rows.push(oaHttpRow(w||r.url||'',r.status,r.length,r.words,r.lines,r.url));}}catch(e){}}
+  if(!rows.length){
+    text.split(/\r?\n/).forEach(function(ln){
+      const m=ln.match(/^(\S+)\s+\[Status:\s*(\d+),\s*Size:\s*(\d+),\s*Words:\s*(\d+),\s*Lines:\s*(\d+)/);
+      if(m)rows.push(oaHttpRow(m[1],+m[2],+m[3],+m[4],+m[5],''));
+    });
+  }
+  return oaHttpResult('FFUF',rows,['Path / word','Status','Size','Words','Lines']);
+}
+function oaGobuster(text){
+  const rows=[];
+  text.split(/\r?\n/).forEach(function(ln){
+    const m=ln.match(/^(\/\S*)\s+\(Status:\s*(\d+)\)(?:\s*\[Size:\s*(\d+)\])?(?:\s*\[-->\s*([^\]]+)\])?/);
+    if(m){const r=oaHttpRow(m[1],+m[2],m[3]?+m[3]:null,null,null,'');if(m[4])r.cells[0]=m[1]+' → '+m[4].trim();rows.push(r);return;}
+    const f=ln.match(/^Found:\s*(\S+)/);if(f)rows.push(oaHttpRow(f[1],200,null,null,null,''));
+  });
+  return oaHttpResult('Gobuster',rows,['Path','Status','Size','Words','Lines']);
+}
+function oaKatana(text){
+  const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const urls=[];
+  for(const ln of lines){
+    if(ln.charAt(0)==='{'){try{const j=JSON.parse(ln);const u=(j.request&&j.request.endpoint)||j.endpoint||j.url||'';if(u){urls.push(u);continue;}}catch(e){}}
+    const m=ln.match(/https?:\/\/\S+/);if(m)urls.push(m[0]);
+  }
+  const sensitive=/\.(bak|old|sql|zip|tar|gz|tgz|rar|7z|env|config|conf|log|swp|pem|key)(\?|#|$)/i;
+  const juicy=/(\/admin|\/login|\/api\/|\/upload|\/debug|actuator|graphql|\/\.git|backup|\/config|console|phpinfo|swagger|wp-admin|\/internal|\/private|jenkins|\/wp-json)/i;
+  const seen={};const rows=[];const cats={sensitive:0,params:0,juicy:0,js:0};
+  for(const u of urls){
+    if(seen[u])continue;seen[u]=1;
+    let level='lo',reason='Crawled endpoint';let hasQ=false;
+    try{hasQ=!!new URL(u).search;}catch(e){hasQ=/\?[^#]/.test(u);}
+    if(sensitive.test(u)){level='hi';reason='Sensitive file extension — may expose source, secrets, or backups';cats.sensitive++;}
+    else if(juicy.test(u)){level='med';reason='Interesting path (admin / api / debug / VCS …)';cats.juicy++;}
+    else if(hasQ){level='med';reason='Has query parameters — candidate for injection / IDOR / access-control tests';cats.params++;}
+    else if(/\.js(\?|#|$)/i.test(u)){level='lo';reason='JavaScript — review for endpoints, keys, and logic';cats.js++;}
+    rows.push({cells:[u,reason],level:level});
+  }
+  const ord={hi:0,med:1,lo:2,info:3};rows.sort((a,b)=>ord[a.level]-ord[b.level]);
+  const flagged=[];
+  if(cats.sensitive)flagged.push({level:'hi',label:cats.sensitive+' URL(s) with sensitive extensions',
+    why:'Files like .bak / .sql / .env / .git can leak source code, credentials, or database dumps directly.',
+    validate:'Request each and confirm it returns the actual file (not a 404/redirect/app shell). Inspect the content for real secrets before claiming exposure.',
+    fp:'Many SPAs return the 200 app page for any path — confirm the body is really the file, not the framework shell.',
+    evidence:'Save the URL, HTTP status, content-type, and a redacted snippet proving what it exposes.'});
+  if(cats.params)flagged.push({level:'med',label:cats.params+' URL(s) with query parameters',
+    why:'Parameterised endpoints are where input reaches the app — the starting set for SQLi, XSS, IDOR, SSRF, and access-control testing.',
+    validate:'Pick parameters that look like ids, paths, or URLs and test them deliberately by hand / in Burp. A crawled parameter is not a vuln until you prove it.',
+    fp:'Analytics / tracking params (utm_*, fbclid) and static cache-busters are not injection points.',
+    evidence:'Record the parameter, the payload, and the response that demonstrates the behaviour.'});
+  if(cats.juicy)flagged.push({level:'med',label:cats.juicy+' interesting path(s)',
+    why:'Admin, API, debug, actuator, swagger, and VCS paths expose privileged or revealing functionality.',
+    validate:'Visit each, check whether it requires auth, and whether it exposes data or actions it should not.',
+    fp:'A link to /admin that returns a login page is expected — the finding would be unauthenticated access, not the link.',
+    evidence:'Save the URL, the auth state, and exactly what was reachable.'});
+  return {tool:'Katana',headers:['URL','Why it stands out'],rows:rows,flagged:flagged,
+    stats:[{k:'Unique URLs',v:rows.length},{k:'Sensitive',v:cats.sensitive},{k:'Parametrised',v:cats.params},{k:'Interesting paths',v:cats.juicy}],
+    note:'A crawl is an inventory of reachable endpoints. It tells you where to test, not what is broken.'};
+}
+
+function oaDetect(text){
+  if(/Nmap scan report|PORT\s+STATE\s+SERVICE|^\s*\d+\/(tcp|udp)\s+open/mi.test(text))return 'nmap';
+  if(/"template-id"|\[(critical|high|medium|low|info)\]\s*\S*:?\/?\/?/i.test(text)&&!/\[Status:/i.test(text))return 'nuclei';
+  if(/\[Status:\s*\d+,\s*Size:/i.test(text))return 'ffuf';
+  if(/\(Status:\s*\d+\)|^Found:\s/mi.test(text))return 'gobuster';
+  if(/https?:\/\//i.test(text))return 'katana';
+  return '';
+}
+
+OA.fns={nmap:oaNmap,nuclei:oaNuclei,ffuf:oaFfuf,gobuster:oaGobuster,katana:oaKatana};
+OA.samples={
+  nmap:'Nmap scan report for scanme.example.com (10.10.10.5)\nHost is up (0.012s latency).\nPORT     STATE SERVICE      VERSION\n21/tcp   open  ftp          vsftpd 2.3.4\n22/tcp   open  ssh          OpenSSH 8.2p1 Ubuntu\n80/tcp   open  http         nginx 1.18.0\n445/tcp  open  microsoft-ds Samba smbd 4.6.2\n3306/tcp open  mysql        MySQL 5.7.33\n8080/tcp open  http-proxy   Apache Tomcat 9.0.30',
+  nuclei:'[tech-detect:nginx] [http] [info] https://target.example.com\n[http-missing-security-headers] [http] [info] https://target.example.com\n[CVE-2021-41773] [http] [critical] https://target.example.com/cgi-bin/\n[apache-version] [http] [low] https://target.example.com\n[git-config] [http] [medium] https://target.example.com/.git/config',
+  ffuf:'admin                   [Status: 200, Size: 1256, Words: 112, Lines: 40, Duration: 48ms]\nlogin                   [Status: 200, Size: 2890, Words: 210, Lines: 77, Duration: 51ms]\nbackup                  [Status: 200, Size: 9211, Words: 420, Lines: 190, Duration: 60ms]\nserver-status           [Status: 403, Size: 277, Words: 20, Lines: 10, Duration: 33ms]\nconfig.php              [Status: 500, Size: 612, Words: 44, Lines: 18, Duration: 70ms]',
+  gobuster:'/images               (Status: 301) [Size: 312] [--> /images/]\n/admin                (Status: 200) [Size: 4096]\n/backup               (Status: 200) [Size: 10567]\n/.htaccess            (Status: 403) [Size: 277]\n/server-status        (Status: 403) [Size: 277]',
+  katana:'https://target.example.com/\nhttps://target.example.com/login\nhttps://target.example.com/api/v1/users?id=1021\nhttps://target.example.com/search?q=test&redirect=/home\nhttps://target.example.com/assets/app.min.js\nhttps://target.example.com/backup/db.sql\nhttps://target.example.com/.git/config'
+};
+
+/* ---- heuristic verdict (FP-likelihood) — a hint, never a verdict ---- */
+OA.vname={pri:'Prioritise',nv:'Validate',fp:'Likely noise'};
+OA.vclass={pri:'vb-pri',nv:'vb-nv',fp:'vb-fp'};
+function oaVerdict(tool,r){
+  if(tool==='Nuclei'){
+    if(r.sev==='info')return 'fp';
+    if(/version|detect|tech-|header|default|robots|favicon|waf-detect|dns-|http-missing/i.test(r.cells[1]))return 'fp';
+    if(r.level==='hi')return 'pri';return 'nv';
+  }
+  if(tool==='FFUF'||tool==='Gobuster'){
+    if(r._cluster)return 'fp';
+    if(r.status>=300&&r.status<400)return 'fp';
+    if(r.status>=200&&r.status<300)return r._unique?'pri':'nv';
+    if(r.status===401||r.status===403)return 'nv';
+    return 'nv';
+  }
+  if(tool==='Nmap')return r.level==='hi'?'pri':'nv';
+  if(tool==='Katana'){if(r.level==='hi')return 'pri';if(r.level==='lo')return 'fp';return 'nv';}
+  return r.level==='hi'?'pri':(r.level==='lo'?'fp':'nv');
+}
+function oaAnyTool(id){const a=(typeof allTools==='function'?allTools():TOOLS);for(let i=0;i<a.length;i++)if(a[i]&&a[i].id===id)return a[i];return {name:id,sub:''};}
+function oaPopulateTools(){
+  const sel=document.getElementById('oa_tool');if(!sel)return;
+  const cur=sel.value;
+  const tools=(typeof allTools==='function'?allTools():TOOLS).filter(function(t){return t&&t.id;}).slice();
+  tools.sort(function(a,b){return (a.name||a.id).toLowerCase()<(b.name||b.id).toLowerCase()?-1:1;});
+  let h='<option value="auto">Auto-detect</option>';
+  tools.forEach(function(t){h+='<option value="'+oaEsc(t.id)+'">'+oaEsc(t.name||t.id)+'</option>';});
+  sel.innerHTML=h;
+  let keep=false;sel.querySelectorAll('option').forEach(function(o){if(o.value===cur)keep=true;});
+  sel.value=keep?cur:'auto';
+}
+function oaGeneric(text,toolName){
+  const lines=text.split(/\r?\n/);const rows=[];
+  let nUrl=0,nIp=0,nHost=0,nPort=0,nSev=0,nSecret=0,nEmail=0;
+  const reUrl=/https?:\/\/[^\s"'<>]+/i,reIp=/\b(?:\d{1,3}\.){3}\d{1,3}\b/,reHost=/\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b/i,reEmail=/\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b/i;
+  const rePort=/\b\d{1,5}\/(tcp|udp)\b|\bopen\b/i,reSev=/\b(critical|high|medium|vulnerab(?:le|ility)|exploit|misconfig)\b|cve-\d{4}-\d+/i;
+  const reStatus=/\b(?:status|code)\b[^0-9]{0,6}([1-5]\d\d)\b|\[\s*([1-5]\d\d)\s*[,\]]/i;
+  const reSecret=/\b(api[_-]?key|secret|token|passwd|password|bearer|authorization|aws_?secret)\b|akia[0-9a-z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----/i;
+  for(let k=0;k<lines.length;k++){
+    const ln=lines[k].trim();if(ln.length<3)continue;const tags=[];let level='lo';
+    if(reSecret.test(ln)){tags.push('possible secret/credential');level='hi';nSecret++;}
+    if(reSev.test(ln)){tags.push('severity/vuln keyword');level='hi';nSev++;}
+    if(reUrl.test(ln)){tags.push('URL');if(/[?&][\w.%-]+=/.test(ln)){tags.push('has parameters');if(level!=='hi')level='med';}nUrl++;}
+    if(rePort.test(ln)){tags.push('open port/service');if(level==='lo')level='med';nPort++;}
+    const st=ln.match(reStatus);if(st){const code=st[1]||st[2];tags.push('HTTP '+code);if(level==='lo'&&(code.charAt(0)==='2'||code==='401'||code==='403'))level='med';}
+    if(reEmail.test(ln)){tags.push('email');nEmail++;}
+    if(!tags.length&&reIp.test(ln)){tags.push('IP address');nIp++;}
+    if(!tags.length&&reHost.test(ln)){tags.push('hostname/domain');nHost++;}
+    if(!tags.length)continue;
+    rows.push({cells:[ln.length>160?ln.slice(0,157)+'…':ln,tags.join(', ')],level:level});
+    if(rows.length>=400)break;
+  }
+  const flagged=[];
+  if(nSecret)flagged.push({level:'hi',label:nSecret+' line(s) with possible secrets / credentials',why:'The output contains tokens that look like API keys, passwords, bearer tokens, or private keys.',validate:'Confirm each is a real, live secret (not a placeholder, example, or revoked value) before treating it as a finding.',fp:'Scanner output and docs are full of dummy keys, "example", and redacted values.',evidence:'Redact the secret in any report; record where it appeared and how you confirmed it is live.'});
+  if(nSev)flagged.push({level:'hi',label:nSev+' line(s) with severity / vulnerability keywords',why:'Lines mention critical/high severity, "vulnerable", a CVE, or an exploit — candidate findings.',validate:'Reproduce the underlying condition by hand and judge real impact on the authorized target.',fp:'Keyword matches include version banners, informational notes, and unrelated prose.',evidence:'Save the exact line, the request/response behind it, and the target URL/host.'});
+  if(nUrl||nPort)flagged.push({level:'med',label:(nUrl+nPort)+' endpoint / port line(s)',why:'URLs, parameters, and open ports are attack surface to inspect.',validate:'Visit/connect and confirm what each exposes; parameters are candidates for manual input testing.',fp:'Static assets, health endpoints, and filtered ports are not findings on their own.',evidence:'Record the URL/port, what it serves, and any response that shows a problem.'});
+  if(nIp||nHost||nEmail)flagged.push({level:'lo',label:(nIp+nHost+nEmail)+' asset line(s) — hosts / IPs / emails',why:'Discovered assets map the target footprint.',validate:'Confirm each asset is in the authorized scope before any testing.',fp:'Third-party, CDN, and out-of-scope assets commonly appear in output.',evidence:'List the assets and note scope status for each.'});
+  return {tool:toolName,generic:true,headers:['Output line','What stood out'],rows:rows,flagged:flagged,
+    stats:[{k:'Noteworthy lines',v:rows.length},{k:'Secrets',v:nSecret},{k:'Severity/vuln',v:nSev},{k:'URLs/ports',v:nUrl+nPort},{k:'Hosts/IPs',v:nHost+nIp}],
+    note:'Generic analysis — no structured parser for '+toolName+' yet, so this scans for noteworthy indicators (secrets, severities, URLs, ports, hosts). Review every line yourself.'};
+}
+
+/* ---- triage marking + export ---- */
+function oaUpdateCounts(){
+  const c=document.getElementById('oa_counts');if(!c||!OA.current)return;
+  let tp=0,fp=0,nv=0;for(const k in OA.marks){const v=OA.marks[k];if(v==='TP')tp++;else if(v==='FP')fp++;else if(v==='NV')nv++;}
+  c.innerHTML='your calls: <b>'+tp+'</b> TP · <b>'+fp+'</b> FP · <b>'+nv+'</b> NV / '+OA.current.rows.length+' rows';
+}
+function oaFlash(msg){const c=document.getElementById('oa_counts');if(c){c.textContent=msg;setTimeout(oaUpdateCounts,1200);}}
+function oaCsvCell(s){s=String(s==null?'':s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function oaExportCsv(){
+  const res=OA.current;if(!res)return;
+  const head=res.headers.concat(['Heuristic','Your call']);
+  const lines=[head.map(oaCsvCell).join(',')];
+  res.rows.forEach(function(r,i){lines.push(r.cells.concat([OA.vname[r._v]||'',OA.marks[i]||'']).map(oaCsvCell).join(','));});
+  const blob=new Blob([lines.join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='maroon-triage-'+res.tool.toLowerCase()+'-'+Date.now()+'.csv';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);
+  oaFlash('CSV downloaded');
+}
+function oaCopyMd(){
+  const res=OA.current;if(!res)return;
+  const head=res.headers.concat(['Heuristic','Your call']);
+  let md='| '+head.join(' | ')+' |\n|'+head.map(function(){return '---';}).join('|')+'|\n';
+  res.rows.forEach(function(r,i){md+='| '+r.cells.concat([OA.vname[r._v]||'',OA.marks[i]||'']).map(function(c){return String(c==null?'':c).replace(/\|/g,'\\|');}).join(' | ')+' |\n';});
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(md).then(function(){oaFlash('Copied as Markdown');},function(){oaFlash('Copy failed');});}
+  else oaFlash('Clipboard unavailable');
+}
+
+function oaRender(res,auto){
+  let h='';
+  h+='<div class="oa-stat">'+(auto?'<span class="oa-pill">detected <b>'+oaEsc(res.tool)+'</b></span>':'')+res.stats.map(s=>'<span class="oa-pill"><b>'+oaEsc(s.v)+'</b> '+oaEsc(s.k)+'</span>').join('')+'</div>';
+  if(res.note)h+='<div class="oa-sub">'+oaEsc(res.note)+'</div>';
+  if(res.flagged.length){
+    h+='<div class="oa-sec-h">Flagged for a closer look ('+res.flagged.length+')</div>';
+    res.flagged.forEach(function(f){
+      h+='<div class="oa-flag f-'+f.level+'"><h5><span class="badge-lv '+OA.levels[f.level]+'">'+OA.lname[f.level]+'</span>'+oaEsc(f.label)+'</h5>'
+       +'<div class="row"><b>Why it matters:</b> '+oaEsc(f.why)+'</div>'
+       +'<div class="row"><b>Validate it:</b> '+oaEsc(f.validate)+'</div>'
+       +'<div class="row"><b>False-positive check:</b> '+oaEsc(f.fp)+'</div>'
+       +'<div class="row"><b>Evidence to collect:</b> '+oaEsc(f.evidence)+'</div></div>';
+    });
+  }else{
+    h+='<div class="oa-sub">Nothing rose above routine — still review the full table below yourself.</div>';
+  }
+  h+='<div class="oa-sec-h">Triage table ('+res.rows.length+' rows)</div>';
+  h+='<div class="oa-sub" style="margin-bottom:8px"><b>Heuristic</b> is an automated hint (Prioritise / Validate / Likely noise) from known patterns — not a verdict. <b>Your call</b> is yours: mark each row TP / FP / NV after you check it, then export.</div>';
+  h+='<div class="oa-tri"><button id="oa_csv" type="button">Export CSV</button><button id="oa_md" type="button">Copy as Markdown</button><span class="cnt" id="oa_counts">your calls: 0 TP · 0 FP · 0 NV / '+res.rows.length+' rows</span></div>';
+  h+='<table class="oa"><thead><tr>'+res.headers.map(x=>'<th>'+oaEsc(x)+'</th>').join('')+'<th>Heuristic</th><th>Your call</th></tr></thead><tbody>';
+  const sh={hi:'HI',med:'MED',lo:'LO',info:'INFO'};
+  res.rows.forEach(function(r,i){
+    const v=r._v;
+    h+='<tr class="lv-'+r.level+'">'
+      +r.cells.map((c,j)=>j===0?('<td><span class="badge-lv '+OA.levels[r.level]+'">'+sh[r.level]+'</span>'+oaEsc(c)+'</td>'):('<td>'+oaEsc(c)+'</td>')).join('')
+      +'<td><span class="vb '+OA.vclass[v]+'">'+OA.vname[v]+'</span></td>'
+      +'<td><span class="mk" data-i="'+i+'"><button type="button" data-v="TP">TP</button><button type="button" data-v="FP">FP</button><button type="button" data-v="NV">NV</button></span></td>'
+      +'</tr>';
+  });
+  h+='</tbody></table>';
+  h+='<div class="oa-warn" style="margin-top:16px">Reminder: the heuristic is a <b>hint</b>, not a decision. Nothing here is a confirmed true or false positive until you reproduce it by hand and judge the impact. <b>You make the call.</b></div>';
+  return h;
+}
+function oaRun(){
+  const sel=document.getElementById('oa_tool').value;
+  const text=document.getElementById('oa_in').value;
+  const out=document.getElementById('oa_out');
+  if(!text.trim()){out.innerHTML='<p style="color:var(--dim)">Paste some output first.</p>';return;}
+  const key=sel==='auto'?oaDetect(text):sel;
+  let res;try{
+    if(OA.fns[key]){res=OA.fns[key](text);}
+    else{res=oaGeneric(text,sel==='auto'?'Output':(oaAnyTool(sel).name||sel));}
+  }catch(e){out.innerHTML='<div class="oa-warn">Parse error: '+oaEsc(e.message)+'. Check the format or pick the tool manually.</div>';return;}
+  if(!res.rows.length){out.innerHTML='<div class="oa-warn">No parseable or noteworthy lines found'+(res.generic?'':(' for <b>'+oaEsc(res.tool)+'</b>'))+'. Paste the raw tool output, or pick a different tool.</div>';return;}
+  res.rows.forEach(function(r){r._v=oaVerdict(res.tool,r);});
+  OA.current=res;OA.marks={};
+  out.innerHTML=oaRender(res,sel==='auto');
+}
+
+/* ---------- Engagement Scoper: ROE -> scoped toolset (recommend/plan only) ---------- */
+OA.meta={
+  theharvester:['passive','recon','domain net person'],spiderfoot:['passive','recon','domain net person cloud web'],'recon-ng':['passive','recon','domain net person'],maltego:['passive','recon','domain person net'],shodan:['passive','recon','net web domain'],sherlock:['passive','person','person'],maigret:['passive','person','person'],holehe:['passive','person','person'],phoneinfoga:['passive','person','person'],ghunt:['passive','person','person'],censys:['passive','recon','net web domain'],dnsrecon:['active','dns','domain'],dnsenum:['active','dns','domain'],fierce:['active','dns','domain'],metagoofil:['passive','metadata','domain person'],metadetective:['passive','metadata','domain person'],exiftool:['passive','metadata','domain person web'],h8mail:['passive','person','person'],photon:['active','crawl','web domain'],blackbird:['passive','person','person'],socialscan:['passive','person','person'],ctfr:['passive','subenum','domain'],gitdorker:['passive','secrets','domain person'],googledork:['passive','recon','web domain'],
+  amass:['active','subenum','domain'],subfinder:['passive','subenum','domain'],assetfinder:['passive','subenum','domain'],findomain:['passive','subenum','domain'],dnsx:['active','dns','domain'],httpx:['active','httpprobe','web domain'],gowitness:['active','screenshot','web'],cloud_enum:['active','cloud','cloud'],puredns:['aggressive','subenum','domain'],shuffledns:['aggressive','subenum','domain'],gau:['passive','crawl','web domain'],eyewitness:['active','screenshot','web'],pdtm:['passive','tooling',''],
+  nmap:['active','portscan','net web'],naabu:['active','portscan','net'],masscan:['aggressive','portscan','net'],rustscan:['active','portscan','net'],ffuf:['aggressive','content','web'],feroxbuster:['aggressive','content','web'],gobuster:['aggressive','content','web domain'],dirsearch:['aggressive','content','web'],katana:['active','crawl','web domain']
+};
+OA.phaseOrder=['recon','person','metadata','secrets','subenum','dns','portscan','httpprobe','screenshot','crawl','content','cloud'];
+OA.phaseName={recon:'OSINT & footprint',person:'People / accounts OSINT',metadata:'Document metadata',secrets:'Exposed secrets / code',subenum:'Subdomain enumeration',dns:'DNS reconnaissance',portscan:'Port & service scanning',httpprobe:'HTTP probing',screenshot:'Visual recon (screenshots)',crawl:'Crawling & URL discovery',content:'Content discovery / fuzzing',cloud:'Cloud assets'};
+OA.intrName={passive:'Passive',active:'Active',aggressive:'Aggressive'};
+OA.intrOrder={passive:0,active:1,aggressive:2};
+function oaTool(id){const a=TOOLS.filter(function(x){return x.id===id;});return a[0]||{name:id,sub:''};}
+OA.ENV=['Development','Staging','Demonstration','Production'];
+OA.VIS=['Internal','External'];OA.CPX=['Static','Dynamic'];
+OA.HOST=['On-premise','Cloud','Multi-cloud','Hybrid'];OA.TT=['Black Box','Grey Box','White Box'];OA.YNU=['Yes','No','Unknown'];
+OA.ALLOW=['Privilege escalation','Lateral movement','Denial of service checks','Sensitive-data evaluation'];
+OA.statusList=['Not Started','In Progress','Completed','Skipped','Blocked'];
+OA.LABELS={client:['client name'],siteName:['target application','website name'],url:['target url','website url'],ip:['ip address/range','website ip address','ip address'],desc:['application description','website description'],pii:['contains pii','personally identifiable information','store pii'],env:['target environment','environment'],visibility:['visibility'],complexity:['complexity'],hostedOn:['hosted on'],secApp:['security application deployed','security application'],codedBy:['coded by'],hostedBy:['hosted by'],maintainedBy:['maintained by'],testType:['type of testing'],allowed:['allowed attack vectors','allowed during penetration testing','following are allowed'],shunning:['shunning'],backupSrc:['last source code backup','source code backup'],backupDb:['last database backup','database backup'],backupFull:['last full system backup','last full backup','full backup'],testCreds:['authorized test credentials','test credentials']};
+OA.FORMORDER=['client','siteName','url','ip','desc','pii','env','visibility','complexity','hostedOn','secApp','codedBy','hostedBy','maintainedBy','testType','allowed','shunning','backupSrc','backupDb','backupFull','testCreds','password'];
+OA.phaseObjective={recon:'Map the public footprint and gather OSINT on the authorized target.',person:'OSINT on people / accounts tied to the engagement.',metadata:'Extract metadata from published documents.',secrets:'Search for exposed secrets or source code.',subenum:'Enumerate hostnames under the authorized domain (each must be confirmed in scope before testing).',dns:'Resolve and inspect DNS for the authorized domain.',portscan:'Identify open ports and services on the authorized host.',httpprobe:'Probe which hosts serve live HTTP(S) applications.',screenshot:'Capture how each in-scope web surface looks.',crawl:'Discover reachable application paths and parameters within scope.',content:'Discover unlinked content and endpoints.',cloud:'Enumerate cloud assets (only if cloud infrastructure is explicitly in scope).'};
+OA.phaseAuthNote={subenum:'Discovery only — do not test any discovered subdomain until it is confirmed in the authorized scope.',crawl:'Stay on the authorized host; a discovered path is not authorization to attack it.',portscan:'Scan only the authorized host/IP — do not expand to the surrounding subnet.',dns:'Query only the authorized domain.',content:'Active content discovery is high-volume — confirm it is authorized and agree rate limits/timing with the engagement lead.'};
+OA.phaseValidation={portscan:'Open ports/versions are leads, not findings — confirm the service and version by hand before reporting.',httpprobe:'A live host is a surface, not a vuln.',content:'A 200/403 is a discovered path, not a confirmed issue — verify it is real content, not a soft-404.',crawl:'A crawled parameter is a test candidate, not a finding until you prove the behaviour.',subenum:'Confirm each host resolves and is in scope before any testing.'};
+OA.primary={recon:'theharvester',person:'sherlock',metadata:'exiftool',secrets:'gitdorker',subenum:'subfinder',dns:'dnsx',portscan:'nmap',httpprobe:'httpx',screenshot:'gowitness',crawl:'katana',content:'ffuf',cloud:'cloud_enum'};
+function oaCleanVal(v){if(v==null)return '';v=String(v).replace(/\[([^\]]*)\]\(([^)]+)\)/g,'$2').replace(/<\/?[^>]+>/g,'').replace(/\*\*/g,'').trim();if(/^(n\/?a|tbd|none|-|–|—|\.|)$/i.test(v))return '';return v;}
+function oaLabelKey(cell){const c=String(cell).toLowerCase();for(const k in OA.LABELS){if(OA.LABELS[k].some(function(v){return c.indexOf(v)>=0;}))return k;}return null;}
+function oaSplitRow(line){return line.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(function(c){return c.trim();});}
+function oaRoeExtract(text){
+  const f={};const lines=text.split(/\r?\n/).map(function(s){return s.replace(/ /g,' ').trim();}).filter(Boolean);
+  // (0) tab-separated spreadsheet row (values only, optional leading timestamp)
+  let tabLine=null,maxT=0;lines.forEach(function(l){const n=(l.match(/\t/g)||[]).length;if(n>=10&&n>maxT){maxT=n;tabLine=l;}});
+  if(tabLine){
+    let cells=tabLine.split('\t').map(function(c){return c.trim();});
+    if(/^\d{1,2}\/\d{1,2}\/\d{2,4}.*\d{1,2}:\d{2}/.test(cells[0])||/^\d{4}-\d{2}-\d{2}/.test(cells[0]))cells=cells.slice(1);
+    OA.FORMORDER.forEach(function(k,i){if(cells[i]!=null&&f[k]==null)f[k]=cells[i];});
+  }
+  // (a) markdown header row + value row
+  for(let i=0;i<lines.length-1;i++){
+    if(lines[i].indexOf('|')<0)continue;
+    const hc=oaSplitRow(lines[i]);const keys=hc.map(oaLabelKey);
+    if(keys.filter(Boolean).length>=3){
+      let j=i+1;while(j<lines.length&&/^[\s|:\-]+$/.test(lines[j]))j++;
+      if(j<lines.length&&lines[j].indexOf('|')>=0){const vc=oaSplitRow(lines[j]);keys.forEach(function(k,idx){if(k&&f[k]==null&&vc[idx]!=null)f[k]=vc[idx];});}
+    }
+  }
+  // (b) per line: pipe-joined "k: v | k2: v2" (PDF), markdown "k | v", or "k: v"
+  lines.forEach(function(line){
+    const segs=line.split('|').map(function(s){return s.trim();}).filter(Boolean);
+    if(segs.length>=2&&segs.filter(function(s){return s.indexOf(':')>0;}).length>=2){
+      segs.forEach(function(seg){const m=seg.match(/^([^:]{2,70}):\s*(.*)$/);if(m){const k=oaLabelKey(m[1]);if(k&&f[k]==null)f[k]=m[2].trim();}});return;
+    }
+    if(line.indexOf('|')>=0){const cells=oaSplitRow(line);if(cells.length>=2){const k=oaLabelKey(cells[0]);if(k&&f[k]==null){f[k]=cells.slice(1).join(' ').trim();return;}}}
+    const m=line.match(/^([^:]{2,70}):\s*(.*)$/);if(m){const k=oaLabelKey(m[1]);if(k&&f[k]==null)f[k]=m[2].trim();}
+  });
+  // credentials: presence only, never the secret value
+  if(/authorized test credentials provided/i.test(text)&&!f.testCreds)f.testCreds='Provided';
+  delete f.password;
+  const out={};for(const k in f)out[k]=oaCleanVal(f[k]);return out;
+}
+function oaMatchOpt(val,opts){if(!val)return '';const v=String(val).toLowerCase();for(let i=0;i<opts.length;i++){if(v.indexOf(opts[i].toLowerCase())>=0)return opts[i];}return '';}
+function oaMatchAllowed(val){const v=String(val||'').toLowerCase();const g={};if(/privilege|privesc/.test(v))g['Privilege escalation']=1;if(/lateral/.test(v))g['Lateral movement']=1;if(/denial|\bdos\b|ddos/.test(v))g['Denial of service checks']=1;if(/sensitive|data eval|\bpii\b|data exposure/.test(v))g['Sensitive-data evaluation']=1;return g;}
+function oaFieldHtml(label,inner,hint){return '<div class="sc-field"><label>'+oaEsc(label)+'</label>'+inner+(hint?'<div class="sc-h">'+hint+'</div>':'')+'</div>';}
+function oaSel(key,opts,val){let h='<select data-ek="'+key+'"><option value="">—</option>';opts.forEach(function(o){h+='<option'+(o===val?' selected':'')+'>'+oaEsc(o)+'</option>';});return h+'</select>';}
+function oaTxt(key,val){return '<input type="text" data-ek="'+key+'" value="'+oaEsc(val||'')+'">';}
+function oaRoeExtractUI(){
+  const text=document.getElementById('roe_in').value;const box=document.getElementById('roe_fields');const note=document.getElementById('roe_note');
+  OA.eng={source:text,fields:{},status:{}};
+  const f=text.trim()?oaRoeExtract(text):{};OA.eng.raw=f;
+  const ag=oaMatchAllowed(f.allowed);
+  let h='<div class="sc-sec-h">Review &amp; correct the extracted scope</div><div class="sc-fgrid">';
+  h+=oaFieldHtml('Client name',oaTxt('client',f.client));
+  h+=oaFieldHtml('Website name',oaTxt('siteName',f.siteName));
+  h+=oaFieldHtml('Website URL',oaTxt('url',f.url));
+  h+=oaFieldHtml('Website IP address',oaTxt('ip',f.ip));
+  h+=oaFieldHtml('Environment',oaSel('env',OA.ENV,oaMatchOpt(f.env,OA.ENV)));
+  h+=oaFieldHtml('Visibility',oaSel('visibility',OA.VIS,oaMatchOpt(f.visibility,OA.VIS)));
+  h+=oaFieldHtml('Complexity',oaSel('complexity',OA.CPX,oaMatchOpt(f.complexity,OA.CPX)));
+  h+=oaFieldHtml('Hosted on',oaSel('hostedOn',OA.HOST,oaMatchOpt(f.hostedOn,OA.HOST)));
+  h+=oaFieldHtml('Type of testing',oaSel('testType',OA.TT,oaMatchOpt(f.testType,OA.TT)));
+  h+=oaFieldHtml('Stores PII?',oaSel('pii',OA.YNU,oaMatchOpt(f.pii,OA.YNU)));
+  h+=oaFieldHtml('Shunning concludes test?',oaSel('shunning',OA.YNU,oaMatchOpt(f.shunning,OA.YNU)));
+  h+=oaFieldHtml('Security app deployed',oaTxt('secApp',f.secApp));
+  h+='</div>';
+  h+='<div class="sc-field"><label>Website description</label><textarea data-ek="desc" class="sc-ta">'+oaEsc(f.desc||'')+'</textarea></div>';
+  h+='<div class="sc-field"><label>Allowed during penetration testing</label><div class="sc-allow">';
+  OA.ALLOW.forEach(function(o){h+='<label class="sc-opt"><input type="checkbox" class="f_allow" value="'+oaEsc(o)+'"'+(ag[o]?' checked':'')+'> '+oaEsc(o)+'</label>';});
+  h+='</div><div class="sc-h">Only what the ROE explicitly permits. Anything not ticked is treated as <b>not authorized</b>.</div></div>';
+  const others=[['Coded by',f.codedBy],['Hosted by',f.hostedBy],['Maintained by',f.maintainedBy],['Last source backup',f.backupSrc],['Last DB backup',f.backupDb],['Last full backup',f.backupFull],['Test credentials',f.testCreds||(f.password?'Provided':'')]].filter(function(o){return o[1];});
+  if(others.length)h+='<div class="sc-h" style="margin-top:8px">Other ROE details captured: '+others.map(function(o){return oaEsc(o[0])+' = '+oaEsc(o[1]);}).join(' · ')+'. <i>(Credentials and passwords are never shown or stored in the generated plan.)</i></div>';
+  h+='<div class="oa-ctl" style="margin-top:13px"><button class="primary" id="sc_build" type="button">Analyze scope &amp; generate plan</button></div>';
+  box.innerHTML=h;box.style.display='block';
+  if(note)note.textContent=text.trim()?'Extracted from the pasted ROE — correct anything the parser misread, then generate the plan.':'No ROE pasted — fill the fields in manually, then generate the plan.';
+}
+function oaReadFields(){const f={};document.querySelectorAll('#roe_fields [data-ek]').forEach(function(el){f[el.dataset.ek]=(el.value||'').trim();});const a={};document.querySelectorAll('#roe_fields .f_allow:checked').forEach(function(cb){a[cb.value]=1;});f.allowedSet=a;return f;}
+function oaLoadPdfjs(){return new Promise(function(res,rej){if(window.pdfjsLib){res(window.pdfjsLib);return;}const s=document.createElement('script');s.src='vendor/pdfjs/pdf.min.js';s.onload=function(){if(window.pdfjsLib){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js';}catch(e){}res(window.pdfjsLib);}else rej('PDF reader unavailable');};s.onerror=function(){rej('PDF reader could not load (offline build missing)');};document.head.appendChild(s);});}
+function oaReadPdf(file){return oaLoadPdfjs().then(function(lib){return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise.then(function(pdf){const tasks=[];for(let p=1;p<=pdf.numPages;p++){tasks.push(pdf.getPage(p).then(function(pg){return pg.getTextContent().then(function(tc){let t='';tc.items.forEach(function(it){t+=it.str;t+=it.hasEOL?'\n':' ';});return t;});}));}return Promise.all(tasks).then(function(a){return a.join('\n');});});});});}
+function oaRoeFile(e){
+  const file=e.target.files&&e.target.files[0];if(!file){return;}
+  const note=document.getElementById('roe_note');const MAX=5*1024*1024;
+  if(file.size>MAX){note.textContent='File too large — 5 MB maximum.';e.target.value='';return;}
+  const name=(file.name||'').toLowerCase();
+  if(/\.pdf$/.test(name)){
+    note.textContent='Reading PDF…';
+    oaReadPdf(file).then(function(txt){document.getElementById('roe_in').value=txt;oaRoeExtractUI();note.textContent='PDF text loaded — review the extracted fields below.';}).catch(function(err){note.textContent='Could not read PDF: '+err;});
+  }else{
+    const r=new FileReader();r.onload=function(){document.getElementById('roe_in').value=String(r.result||'');oaRoeExtractUI();note.textContent='File loaded — review the extracted fields below.';};r.onerror=function(){note.textContent='Could not read the file.';};r.readAsText(file);
+  }
+  e.target.value='';
+}
+function oaAz(status){const m={ok:'az-ok',no:'az-no',prohib:'az-prohib',clar:'az-clar',na:'az-na'};const n={ok:'Authorized',no:'Not authorized',prohib:'Prohibited',clar:'Needs clarification',na:'N/A'};return '<span class="az '+m[status]+'">'+n[status]+'</span>';}
+function oaScBuild(){
+  const f=oaReadFields();OA.eng.fields=f;
+  let urlTok='';if(f.url){const u=f.url.match(/https?:\/\/[^\s)]+/);urlTok=u?u[0]:f.url.split(/\s/)[0];}
+  let host='';if(urlTok){try{host=new URL(/^https?:/i.test(urlTok)?urlTok:'https://'+urlTok).hostname;}catch(e){host=urlTok.replace(/^https?:\/\//i,'').split('/')[0];}}
+  const targets={};if(f.url)targets.web=1;if(host)targets.domain=1;if(f.ip)targets.net=1;
+  const dosOK=!!f.allowedSet['Denial of service checks'];
+  const prod=/production/i.test(f.env||'');const shun=/^yes/i.test(f.shunning||'');
+  const out=document.getElementById('sc_out');
+  if(!f.url&&!f.ip){out.innerHTML='<div class="sc-excl"><b>No authorized target found.</b> Enter at least a Website URL or IP address above — the Scoper will not recommend anything without an explicitly authorized target.</div>';return;}
+  // ---- tool selection ----
+  const inc=[],hold=[];
+  TOOLS.forEach(function(t){
+    const m=OA.meta[t.id];if(!m)return;const ti=m[0],phase=m[1],tg=m[2];if(phase==='tooling')return;
+    const tt=tg?tg.split(' '):[];if(!tt.some(function(x){return targets[x];}))return;
+    if(ti==='passive'||ti==='active'){inc.push({id:t.id,phase:phase,intr:ti});return;}
+    let reason;
+    if(phase==='portscan'){if(dosOK){inc.push({id:t.id,phase:phase,intr:ti,hi:1});return;}reason='Mass/high-rate scanning — confirm "Denial of service checks" are permitted before use.';}
+    else if(phase==='content')reason='Active content discovery / fuzzing is high request-volume and is not an itemized allowed activity — confirm with the engagement lead before running.';
+    else if(phase==='subenum')reason='Mass subdomain brute-force generates heavy DNS query volume — confirm it is authorized.';
+    else reason='High operational impact — confirm explicit authorization.';
+    hold.push({id:t.id,phase:phase,intr:ti,reason:reason});
+  });
+  // smallest practical set: one primary tool per phase, the rest offered as alternatives
+  let order=0;const seq=[];const alts={};const incPhasesSet={};
+  OA.phaseOrder.forEach(function(ph){
+    const g=inc.filter(function(x){return x.phase===ph;});if(!g.length)return;
+    incPhasesSet[ph]=1;
+    g.sort(function(a,b){return OA.intrOrder[a.intr]-OA.intrOrder[b.intr];});
+    let primary=null;for(let i=0;i<g.length;i++){if(g[i].id===OA.primary[ph]){primary=g[i];break;}}
+    if(!primary)primary=g[0];
+    primary.ord=++order;seq.push(primary);
+    alts[ph]=g.filter(function(x){return x!==primary;});
+  });
+  // ---- render ----
+  let h='';
+  // overview
+  const ov=[['Client',f.client],['Website',f.siteName||host],['Target URL',f.url],['Target IP',f.ip],['Environment',f.env],['Visibility',f.visibility],['Methodology',f.testType],['Complexity',f.complexity]];
+  h+='<div class="sc-sec-h">Engagement overview</div><div class="sc-ov">'+ov.map(function(o){return '<div><div class="lab">'+oaEsc(o[0])+'</div><div class="val">'+oaEsc(o[1]||'—')+'</div></div>';}).join('')+'</div>';
+  // shunning
+  if(shun)h+='<div class="sc-shun"><b>⛔ Operational restriction — Shunning is enabled.</b> If your source IP is automatically blocked during testing, <b>stop</b>. Notify the engagement lead and get approval before resuming. Do <b>not</b> switch to another IP to bypass the block.</div>';
+  // scope authorization
+  h+='<div class="sc-sec-h">Scope authorization</div><table class="sc-auth"><thead><tr><th>Scope element</th><th>Status</th><th>Note</th></tr></thead><tbody>';
+  h+='<tr><td>'+oaEsc(f.url||'(no URL)')+'</td><td>'+(f.url?oaAz('ok'):oaAz('clar'))+'</td><td>'+(f.url?'Explicitly authorized target.':'No website URL in the ROE — clarify before testing.')+'</td></tr>';
+  h+='<tr><td>'+oaEsc(f.ip||'(no IP)')+'</td><td>'+(f.ip?oaAz('ok'):oaAz('na'))+'</td><td>'+(f.ip?'Explicitly authorized host.':'No IP provided.')+'</td></tr>';
+  if(host)h+='<tr><td>Subdomains of '+oaEsc(host)+'</td><td>'+oaAz('clar')+'</td><td>Discovery is allowed, but each discovered subdomain must be confirmed in scope before testing — not automatically authorized.</td></tr>';
+  if(f.ip)h+='<tr><td>Subnet around '+oaEsc(f.ip)+'</td><td>'+oaAz('no')+'</td><td>A single authorized IP does not authorize its surrounding subnet.</td></tr>';
+  if(/cloud|multi-cloud|hybrid/i.test(f.hostedOn||''))h+='<tr><td>Cloud / hosting infrastructure</td><td>'+oaAz('no')+'</td><td>Hosting on a cloud provider ('+oaEsc(f.hostedOn)+') does not authorize testing the provider’s infrastructure.</td></tr>';
+  OA.ALLOW.forEach(function(o){const ok=!!f.allowedSet[o];h+='<tr><td>'+oaEsc(o)+'</td><td>'+(ok?oaAz('ok'):oaAz('no'))+'</td><td>'+(ok?'Explicitly permitted in the ROE.':'Not listed as permitted — treat as not authorized.')+'</td></tr>';});
+  if(!f.env)h+='<tr><td>Environment</td><td>'+oaAz('clar')+'</td><td>Not specified — confirm before testing.</td></tr>';
+  else if(prod)h+='<tr><td>Production environment</td><td>'+oaAz('clar')+'</td><td>Live system — agree timing, rate limits, and a rollback contact before any active testing.</td></tr>';
+  h+='</tbody></table><div class="sc-h" style="margin-top:6px">Missing information is never read as permission. Anything marked “Needs clarification” must be resolved with the engagement lead.</div>';
+  // what to test
+  const incPhases=[];OA.phaseOrder.forEach(function(ph){if(incPhasesSet[ph])incPhases.push(ph);});
+  h+='<div class="sc-sec-h">What should I test?</div><ul class="sc-ul">'+incPhases.map(function(ph){return '<li>'+oaEsc(OA.phaseObjective[ph])+'</li>';}).join('')+'</ul>';
+  // recommended tools — one primary per phase, alternatives listed
+  h+='<div class="sc-sec-h">Recommended tools &amp; testing sequence ('+seq.length+' primary)</div>';
+  h+='<div class="sc-h" style="margin-bottom:6px">Smallest practical set — one primary tool per phase, in order. Alternatives are interchangeable; swap based on what you have installed or prefer.</div>';
+  if(!seq.length)h+='<div class="sc-excl">No passive/active tools matched this target scope. Check the URL/IP fields.</div>';
+  OA.phaseOrder.forEach(function(ph){
+    const x=seq.filter(function(s){return s.phase===ph;})[0];if(!x)return;
+    const tl=oaTool(x.id);const st=OA.eng.status[x.id]||'Not Started';
+    h+='<div class="sc-phase">'+oaEsc(OA.phaseName[ph])+'</div>';
+    h+='<div class="sc-ptool st-'+st.replace(/\s/g,'')+'" data-tid="'+oaEsc(x.id)+'"><span class="sc-ord">#'+x.ord+'</span><div style="flex:1">'
+     +'<div><span class="intr intr-'+x.intr+'">'+OA.intrName[x.intr]+'</span> <span class="tn" data-open="'+oaEsc(x.id)+'">'+oaEsc(tl.name)+'</span> <span class="ts">'+oaEsc(tl.sub)+'</span></div>'
+     +'<div class="sc-why"><b>Why:</b> '+oaEsc(tl.sub)+' — '+oaEsc(OA.phaseObjective[ph])+'</div>'
+     +(OA.phaseAuthNote[ph]?'<div class="sc-auth-note">⚠ '+oaEsc(OA.phaseAuthNote[ph])+'</div>':'')
+     +'</div><select class="sc-st" data-id="'+oaEsc(x.id)+'">'+OA.statusList.map(function(s){return '<option'+(s===st?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>';
+    if(alts[ph]&&alts[ph].length)h+='<div class="sc-alt">Alternatives: '+alts[ph].map(function(a){return '<span class="tn" data-open="'+oaEsc(a.id)+'">'+oaEsc(oaTool(a.id).name)+'</span>';}).join(', ')+'</div>';
+  });
+  // hold for authorization
+  if(hold.length){
+    h+='<div class="sc-sec-h">Hold for explicit authorization ('+hold.length+')</div>';
+    hold.forEach(function(x){const tl=oaTool(x.id);h+='<div class="sc-ptool" style="border-left:3px solid #ff9b9b"><span class="sc-ord">—</span><div style="flex:1"><div><span class="intr intr-aggressive">Aggressive</span> <span class="tn" data-open="'+oaEsc(x.id)+'">'+oaEsc(tl.name)+'</span> <span class="ts">'+oaEsc(tl.sub)+'</span></div><div class="sc-auth-note">⚠ '+oaEsc(x.reason)+'</div></div></div>';});
+  }
+  // manual validation
+  const valPhases=incPhases.filter(function(ph){return OA.phaseValidation[ph];});
+  if(valPhases.length){
+    h+='<div class="sc-sec-h">Results that need manual validation</div><ul class="sc-ul">'+valPhases.map(function(ph){return '<li><b>'+oaEsc(OA.phaseName[ph])+':</b> '+oaEsc(OA.phaseValidation[ph])+'</li>';}).join('')+'</ul><div class="sc-h">Full TP/FP guidance and validation steps live on each tool’s Toolkit card — click any tool above to open it, or use the Output Analyzer once you have results.</div>';
+  }
+  h+='<div class="oa-warn" style="margin-top:16px">This is a <b>plan, not permission</b>. Run only what your signed ROE authorizes, against the explicitly authorized targets only. The junior tester remains responsible for executing authorized testing and validating every finding.</div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function oaOpenTool(id){
+  const tb=document.querySelector('.modeswitch button[data-mode="toolkit"]');if(tb)tb.click();
+  const q=document.getElementById('q');if(q){q.value='';q.dispatchEvent(new Event('input'));}
+  const allc=document.querySelector('.chip[data-cat="all"]');if(allc)allc.click();
+  setTimeout(function(){const c=document.getElementById(id);if(c){c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'center'});}},70);
+}
+
+(function(){
+  const ms=document.querySelector('.modeswitch');
+  if(ms)ms.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;ms.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.mode;document.body.classList.toggle('oa',m==='analyzer');document.body.classList.toggle('sc',m==='scoper');});
+  const run=document.getElementById('oa_run');if(run)run.addEventListener('click',oaRun);
+  const clr=document.getElementById('oa_clear');if(clr)clr.addEventListener('click',function(){document.getElementById('oa_in').value='';document.getElementById('oa_out').innerHTML='';});
+  document.querySelectorAll('.samp a[data-samp]').forEach(function(a){a.addEventListener('click',function(){const k=a.dataset.samp;document.getElementById('oa_in').value=OA.samples[k]||'';const sel=document.getElementById('oa_tool');const opt=sel.querySelector('option[value="'+k+'"]');sel.value=opt?k:'auto';oaRun();});});
+  oaPopulateTools();window.oaRefreshTools=oaPopulateTools;
+  const oaOut=document.getElementById('oa_out');
+  if(oaOut)oaOut.addEventListener('click',function(e){
+    const mk=e.target.closest('.mk button');
+    if(mk){const sp=mk.parentNode;const i=sp.dataset.i;const v=mk.dataset.v;if(OA.marks[i]===v)delete OA.marks[i];else OA.marks[i]=v;sp.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',OA.marks[i]===b.dataset.v);});oaUpdateCounts();return;}
+    if(e.target.id==='oa_csv'){oaExportCsv();return;}
+    if(e.target.id==='oa_md'){oaCopyMd();return;}
+  });
+  const rex=document.getElementById('roe_extract');if(rex)rex.addEventListener('click',oaRoeExtractUI);
+  const rfile=document.getElementById('roe_file');if(rfile)rfile.addEventListener('change',oaRoeFile);
+  const scp=document.getElementById('scoper');
+  if(scp)scp.addEventListener('click',function(e){if(e.target.id==='sc_build')oaScBuild();const tn=e.target.closest('.tn[data-open]');if(tn)oaOpenTool(tn.dataset.open);});
+  const scOut=document.getElementById('sc_out');
+  if(scOut)scOut.addEventListener('change',function(e){const s=e.target.closest('.sc-st');if(s){const id=s.dataset.id;OA.eng.status[id]=s.value;const row=s.closest('.sc-ptool');if(row)row.className='sc-ptool st-'+s.value.replace(/\s/g,'');}});
+})();
 
 /* ---------- team-added tools via local API (self-hosted) ---------- */
 const CAT_KEYS=Object.keys(CATS);
@@ -997,7 +1743,7 @@ function sanitizeTool(raw,id,author){
   const ex=(raw.ex&&typeof raw.ex==="object")?raw.ex:{};
   const sid=String(id);
   return {
-    id:"c_"+sid,cat,_community:true,_docId:sid,_toolId:sid,_author:author||raw.author||"",status:null,
+    id:"c_"+sid,cat,_community:true,_docId:sid,_toolId:sid,_author:author||raw.author||"",status:null,aiDrafted:!!raw.aiDrafted,_overrideOf:String(raw.overrideOf||""),
     name:String(raw.name||"Untitled"),sub:String(raw.sub||"Team addition"),
     tag:String(raw.tag||""),what:String(raw.what||""),
     links:links.length?links:[["info","—"]],
@@ -1012,11 +1758,13 @@ function sanitizeTool(raw,id,author){
 }
 function normRefs(rf){
   rf=(rf&&typeof rf==="object")?rf:{};
-  return {
+  const out={
     read:Array.isArray(rf.read)?rf.read.filter(function(x){return Array.isArray(x)&&x.length>=1;}).map(function(x){return [String(x[0]||""),String(x[1]||"")];}):[],
     cwe:Array.isArray(rf.cwe)?rf.cwe.map(String):[],
     cve:Array.isArray(rf.cve)?rf.cve.map(String):[]
   };
+  if(Array.isArray(rf.doc)&&rf.doc.length>=2&&String(rf.doc[1]||"").indexOf("http")===0)out.doc=[String(rf.doc[0]||"Official docs"),String(rf.doc[1]||"")];
+  return out;
 }
 function normFlow(fl){
   if(!Array.isArray(fl))return [];
@@ -1038,22 +1786,8 @@ function parseFlow(str){
   });
 }
 
-/* Admin (moderation) toggle — paste the server's MTO_ADMIN_TOKEN to enable removals */
-let adminToken=sessionStorage.getItem("mto_admin")||"";
-window.__isOwner=!!adminToken;
-const adminBtn=document.createElement("button");
-adminBtn.type="button";adminBtn.className="addbtn";
-adminBtn.style.background="transparent";adminBtn.style.border="1px solid var(--line2)";adminBtn.style.color="var(--mut)";adminBtn.style.fontWeight="600";
-function updAdmin(){adminBtn.textContent=adminToken?"Admin ✓":"Admin";}
-updAdmin();
-adminBtn.addEventListener("click",function(){
-  const t=prompt(adminToken?"Admin mode is on. Enter a new token, or leave blank to exit:":"Enter the server admin token to enable removals:",adminToken||"");
-  if(t===null)return;
-  adminToken=t.trim();
-  if(adminToken)sessionStorage.setItem("mto_admin",adminToken);else sessionStorage.removeItem("mto_admin");
-  window.__isOwner=!!adminToken;updAdmin();renderAll();
-});
-addBtn.parentElement.insertBefore(adminBtn,addBtn);
+/* Removals are confirmed by entering the server admin token at delete time (no persistent admin mode). */
+window.__isOwner=true;
 addBtn.hidden=false;
 
 async function loadCommunity(){
@@ -1070,18 +1804,82 @@ loadCommunity();
 setInterval(loadCommunity,20000);
 
 async function onDelete(btn){
-  if(!window.__isOwner){dbState.textContent="Turn on Admin mode to remove tools.";return;}
-  if(btn.dataset.confirm!=="1"){btn.dataset.confirm="1";btn.textContent="confirm remove";setTimeout(function(){if(btn&&btn.isConnected){btn.dataset.confirm="0";btn.textContent="remove";}},3000);return;}
+  const isRevert=(btn.textContent||"").trim()==="revert";
+  const tok=prompt("Enter the server admin token to "+(isRevert?"revert this tool to the original":"remove this tool")+":");
+  if(tok===null)return;
+  if(!tok.trim()){alert("A token is required to "+(isRevert?"revert":"remove")+" a tool.");return;}
+  const old=btn.textContent;btn.textContent=isRevert?"reverting…":"removing…";
   try{
-    const r=await fetch("api/tools/"+encodeURIComponent(btn.dataset.doc),{method:"DELETE",headers:{"X-Admin-Token":adminToken}});
-    if(r.status===403){dbState.textContent="Admin token rejected.";return;}
+    const r=await fetch("api/tools/"+encodeURIComponent(btn.dataset.doc),{method:"DELETE",headers:{"X-Admin-Token":tok.trim()}});
+    if(r.status===403){btn.textContent=old;alert("Token rejected.\n\nThe token you entered does not match the server's MTO_ADMIN_TOKEN — or removals aren't enabled because MTO_ADMIN_TOKEN is blank on the server.\n\nSet MTO_ADMIN_TOKEN in docker-compose.yml, run 'docker compose up --build', and use that exact value.");return;}
     if(!r.ok)throw 0;
     await loadCommunity();
-  }catch(_){dbState.textContent="Could not remove.";}
+  }catch(_){btn.textContent=old;alert("Couldn't remove the tool — is the server running?");}
 }
 
-/* ---------- Add tool form ---------- */
-addBtn.addEventListener("click",function(){modal.classList.add("show");});
+/* ---------- Add / edit tool form ---------- */
+let qaAiDrafted=false;
+let editState={mode:"new",recordId:"",overrideOf:""};
+let aiAvailable=null;
+fetch("api/ai-status").then(function(r){return r.json();}).then(function(d){aiAvailable=!!(d&&d.available);}).catch(function(){aiAvailable=false;});
+const QA_FIELDS=["f_name","f_author","f_sub","f_tag","f_what","f_flow","f_repo","f_site","f_install","f_usage","f_check","f_find","f_validate","f_doc","f_read","f_cwe","f_cve","f_ex_t","f_ex_a","f_ex_e","f_ex_i","f_ex_r"];
+const QA_NOTE_DEFAULT="Download the repo (GitHub ▸ Code ▸ Download ZIP) and pick it here. Install, usage and language come from the README; the security sections are drafted for you to review. Nothing runs — files are only read (5 MB max).";
+function resetAddForm(){
+  QA_FIELDS.forEach(function(i){const el=document.getElementById(i);if(el)el.value="";});
+  const sev=document.getElementById("f_ex_s");if(sev)sev.value="M";
+  const rev=document.getElementById("qa_review");if(rev)rev.style.display="none";
+  const ban=document.getElementById("qa_banner");if(ban){ban.style.display="none";ban.className="qa-banner";}
+  const fn=document.getElementById("qa_fname");if(fn)fn.textContent="";
+  const zip=document.getElementById("qa_zip");if(zip)zip.value="";
+  const note=document.getElementById("qa_note");if(note)note.textContent=QA_NOTE_DEFAULT;
+  const fm=document.getElementById("formMsg");if(fm)fm.textContent="";
+  const prim=document.getElementById("qa_primary");if(prim)prim.style.display="";
+  const title=document.querySelector("#modal h3");if(title)title.textContent="Add a tool";
+  const saveb=document.getElementById("saveTool");if(saveb)saveb.textContent="Add tool";
+  qaAiDrafted=false;editState={mode:"new",recordId:"",overrideOf:""};
+}
+
+/* ---------- Edit an existing tool (team-added, or a built-in via an overlay) ---------- */
+function flowToStr(fl){if(!Array.isArray(fl))return "";return fl.map(function(s){return s.g?s.g.join(", "):(s.n||"");}).filter(Boolean).join(" > ");}
+function setVal(id,val){const el=document.getElementById(id);if(el)el.value=(val==null?"":String(val));}
+function onEditTool(id){
+  const list=(typeof allTools==="function"?allTools():[]);
+  const t=list.filter(function(x){return x.id===id;})[0];if(!t)return;
+  resetAddForm();
+  const isComm=!!t._community;
+  const refs=isComm?(t.refs||{}):((typeof REFS!=="undefined"&&REFS[t.id])||{});
+  const flow=isComm?(t.flow||[]):((typeof FLOWS!=="undefined"&&FLOWS[t.id])||[]);
+  setVal("f_cat",t.cat);setVal("f_name",t.name);setVal("f_sub",t.sub);setVal("f_tag",t.tag);setVal("f_what",t.what);
+  setVal("f_flow",flowToStr(flow));
+  let repo="",site="";(t.links||[]).forEach(function(l){const lab=String(l[0]||"").toLowerCase(),val=String(l[1]||"");if(/^https?:/.test(val)){if(/git/.test(lab)&&!repo)repo=val;else if(!site)site=val;}});
+  setVal("f_repo",repo);setVal("f_site",site);
+  setVal("f_install",t.install);setVal("f_usage",t.usage);
+  setVal("f_check",(t.check||[]).join("\n"));
+  setVal("f_find",(t.findings||[]).map(function(r){return (Array.isArray(r)?r:[]).join(" | ");}).join("\n"));
+  setVal("f_validate",t.validate);
+  const ex=t.ex||{};setVal("f_ex_t",ex.t);setVal("f_ex_a",ex.a);setVal("f_ex_e",ex.e);setVal("f_ex_i",ex.i);setVal("f_ex_r",ex.r);
+  const sv=document.getElementById("f_ex_s");if(sv)sv.value=(["C","H","M","L"].indexOf(ex.s)>=0?ex.s:"M");
+  setVal("f_read",(refs.read||[]).map(function(r){return Array.isArray(r)?(r[0]+" | "+(r[1]||"")):r;}).join("\n"));
+  setVal("f_cwe",(refs.cwe||[]).join(", "));
+  setVal("f_cve",(refs.cve||[]).join(", "));
+  setVal("f_doc",(refs.doc&&refs.doc[1])?refs.doc[1]:"");
+  setVal("f_author",t._author||"");
+  qaAiDrafted=!!t.aiDrafted;
+  if(t._editedBuiltin)editState={mode:"edit",recordId:t._docId,overrideOf:t.id};
+  else if(t._community)editState={mode:"edit",recordId:t._docId,overrideOf:""};
+  else editState={mode:"edit",recordId:"",overrideOf:t.id};
+  const prim=document.getElementById("qa_primary");if(prim)prim.style.display="none";
+  const title=document.querySelector("#modal h3");if(title)title.textContent="Edit "+(t.name||"tool");
+  const saveb=document.getElementById("saveTool");if(saveb)saveb.textContent="Save changes";
+  const b=document.getElementById("qa_banner");
+  b.className="qa-banner";b.style.display="block";
+  b.innerHTML=t._community?(t._editedBuiltin?"Editing your team's changes to a built-in tool. Save to update the overlay (an admin can remove it to revert to the original).":"Editing a team-added tool — changes update it for everyone."):"Editing a built-in tool. Your changes are saved as an <b>overlay</b> on top of the original; the core 46 stay in the code, and an admin can revert by removing the overlay.";
+  document.getElementById("qa_review").style.display="block";
+  modal.classList.add("show");
+  document.getElementById("qa_review").scrollIntoView({block:"start"});
+}
+window.onEditTool=onEditTool;
+addBtn.addEventListener("click",function(){resetAddForm();modal.classList.add("show");});
 modal.addEventListener("click",function(e){if(e.target===modal||e.target.closest("[data-close]"))modal.classList.remove("show");});
 function v(id){const el=document.getElementById(id);return el?el.value.trim():"";}
 function vlines(id){return v(id).split("\n").map(function(s){return s.trim();}).filter(Boolean);}
@@ -1097,21 +1895,93 @@ document.getElementById("saveTool").addEventListener("click",async function(){
   const rRead=vlines("f_read").map(function(l){const p=l.split("|").map(function(x){return x.trim();});return [p[0]||p[1]||"",p[1]||""];});
   const rCwe=v("f_cwe").split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);
   const rCve=v("f_cve").split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);
+  const rDocU=v("f_doc").trim();
+  const refs={read:rRead,cwe:rCwe,cve:rCve};
+  if(rDocU&&rDocU.indexOf("http")===0)refs.doc=["Official docs",rDocU];
   const flow=parseFlow(v("f_flow"));
   const tool={name:name,cat:v("f_cat")||"osint",sub:v("f_sub")||"Team addition",tag:tag,what:what,links:links,
     install:v("f_install"),usage:v("f_usage"),check:vlines("f_check"),findings:findings,validate:v("f_validate"),
-    author:v("f_author")||"Team member",refs:{read:rRead,cwe:rCwe,cve:rCve},flow:flow,
+    author:v("f_author")||"Team member",refs:refs,flow:flow,aiDrafted:qaAiDrafted,
     ex:{t:v("f_ex_t")||name,a:v("f_ex_a"),e:v("f_ex_e"),i:v("f_ex_i"),s:v("f_ex_s")||"M",r:v("f_ex_r")}};
+  let method="POST",ep="api/tools";
+  if(editState.mode==="edit"){
+    if(editState.overrideOf)tool.overrideOf=editState.overrideOf;
+    if(editState.recordId){method="PUT";ep="api/tools/"+encodeURIComponent(editState.recordId);}
+  }
   msg.textContent="Saving…";
   try{
-    const r=await fetch("api/tools",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(tool)});
+    const r=await fetch(ep,{method:method,headers:{"Content-Type":"application/json"},body:JSON.stringify(tool)});
     if(!r.ok)throw 0;
-    msg.textContent="Added ✓";
-    ["f_name","f_author","f_sub","f_tag","f_what","f_flow","f_repo","f_site","f_install","f_usage","f_check","f_find","f_validate","f_read","f_cwe","f_cve","f_ex_t","f_ex_a","f_ex_e","f_ex_i","f_ex_r"].forEach(function(i){const el=document.getElementById(i);if(el)el.value="";});
+    msg.textContent=editState.mode==="edit"?"Saved ✓":"Added ✓";
     await loadCommunity();
-    setTimeout(function(){modal.classList.remove("show");msg.textContent="";},700);
+    setTimeout(function(){modal.classList.remove("show");resetAddForm();},700);
   }catch(_){msg.textContent="Couldn't save — is the server running?";}
 });
+
+/* ---------- Auto-fill: ZIP facts + AI-drafted security sections (reviewed before save) ---------- */
+(function(){
+  const go=document.getElementById("qa_go");if(!go)return;
+  const note=document.getElementById("qa_note");const fileEl=document.getElementById("qa_zip");const fnameEl=document.getElementById("qa_fname");
+  function setv(id,val){const el=document.getElementById(id);if(el&&val)el.value=val;}
+  function urlName(url){if(!url)return "";const m=url.replace(/\/+$/,"").match(/([^\/]+?)(?:\.git)?$/);return m?m[1]:"";}
+  function reveal(bannerHtml,isAi){
+    const rev=document.getElementById("qa_review");rev.style.display="block";
+    const b=document.getElementById("qa_banner");
+    if(bannerHtml){b.innerHTML=bannerHtml;b.style.display="block";b.className="qa-banner"+(isAi?" ai":"");}else{b.style.display="none";}
+    rev.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  if(fileEl)fileEl.addEventListener("change",function(){const f=fileEl.files&&fileEl.files[0];if(fnameEl)fnameEl.textContent=f?f.name:"";});
+  const manual=document.getElementById("qa_manual");
+  if(manual)manual.addEventListener("click",function(){qaAiDrafted=false;if(!v("f_name"))setv("f_name",urlName(v("f_repo")));reveal("Fill in the tool's details below.",false);});
+  go.addEventListener("click",async function(){
+    const what=v("f_what");const f=fileEl&&fileEl.files&&fileEl.files[0];const url=v("f_repo");
+    if(!what){note.textContent="Add a short 'What it does' first — the draft is built from it.";return;}
+    if(!f&&!url){note.textContent="Add a repo ZIP (recommended) or at least the Repo / URL.";return;}
+    if(f&&f.size>5*1024*1024){note.textContent="That ZIP is over 5 MB.";return;}
+    if(location.protocol==="file:"){note.innerHTML="Open the app <b>through the server</b> (<code>docker compose up</code> or <code>python3 app.py</code>), not as a file — auto-fill needs the backend.";return;}
+    let facts={},readme="";
+    if(f){
+      note.textContent="Reading the repo…";
+      try{
+        const r=await fetch("api/analyze-zip",{method:"POST",headers:{"Content-Type":"application/zip"},body:f});
+        if(r.status===404){note.innerHTML="This server is an older build without the analyzer. Update <b>app.py</b> and run <b>docker compose up --build</b>, then try again.";return;}
+        const d=await r.json();
+        if(!r.ok){note.textContent="Couldn't read the ZIP: "+((d&&d.error)||"error");return;}
+        facts=d;readme=d.readme||"";
+      }catch(_){note.textContent="Couldn't reach the server to analyze the ZIP.";return;}
+    }
+    const nm=facts.name||urlName(url);
+    setv("f_name",nm);if(facts.sub)setv("f_sub",facts.sub);
+    let install=facts.install||"";
+    if(url){let clone=url.replace(/\/$/,"");if(!/\.git$/.test(clone))clone+=".git";install="git clone "+clone+(install?"\n"+install:"");}
+    if(install)setv("f_install",install);
+    if(facts.usage)setv("f_usage",facts.usage);
+    note.textContent="Drafting the security sections…";qaAiDrafted=false;
+    let banner="",isAi=false;
+    try{
+      const ar=await fetch("api/ai-draft",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:nm,what:what,cat:v("f_cat"),repoUrl:url,lang:facts.lang||"",readme:readme})});
+      const ad=await ar.json();
+      if(ad&&ad.available&&ad.draft){
+        const d=ad.draft;qaAiDrafted=true;isAi=true;
+        if(d.tag)setv("f_tag",d.tag);
+        if(d.flow)setv("f_flow",d.flow);
+        if(d.cwe&&d.cwe.length){const el=document.getElementById("f_cwe");if(el)el.value=d.cwe.join(", ");}
+        if(d.check&&d.check.length){const el=document.getElementById("f_check");if(el)el.value=d.check.join("\n");}
+        if(d.findings&&d.findings.length){const el=document.getElementById("f_find");if(el)el.value=d.findings.map(function(r){return r.join(" | ");}).join("\n");}
+        if(d.validate)setv("f_validate",d.validate);
+        if(d.example){const e=d.example;setv("f_ex_t",e.t);setv("f_ex_a",e.a);setv("f_ex_e",e.e);setv("f_ex_i",e.i);setv("f_ex_r",e.r);const s=document.getElementById("f_ex_s");if(s&&e.s)s.value=e.s;}
+        banner="<b>⚠ AI-drafted security sections — not verified.</b> Read every line and correct the classifications, validation and example before saving. Install and usage came from the README, not the AI.";
+      }else if(ad&&ad.available===false){
+        banner="Facts filled from the repo. <b>AI drafting isn't set up on this server</b> — complete the security sections (what to check, finding classification, manual validation) yourself.";
+      }else{
+        banner="Facts filled from the repo. The AI draft didn't come through"+((ad&&ad.error)?(" ("+ad.error+")"):"")+", so complete the security sections yourself.";
+      }
+    }catch(_){banner="Facts filled from the repo. Couldn't reach the AI drafter — complete the security sections yourself.";}
+    if(!v("f_tag"))setv("f_tag",what.split(/[.!?]/)[0].slice(0,90));
+    note.textContent="";
+    reveal(banner,isAi);
+  });
+})();
 </script>
 </body>
 </html>

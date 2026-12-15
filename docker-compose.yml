@@ -13,6 +13,12 @@ services:
       # Set a long random string to enable tool removal (Admin mode in the UI).
       # Leave as-is / blank and removals stay disabled.
       MTO_ADMIN_TOKEN: "change-me-to-a-long-random-string"
+      # --- Optional AI drafting for "Add tool" (fills the security sections for review) ---
+      # Leave MTO_AI_KEY blank and the app just fills the factual fields from the repo.
+      # Set your API key to enable AI drafting. Default provider is Anthropic (Claude).
+      MTO_AI_KEY: ""
+      # MTO_AI_PROVIDER: "anthropic"   # or "openai"
+      # MTO_AI_MODEL: ""               # override the default model if needed
     volumes:
       - ./data:/data
     restart: unless-stopped

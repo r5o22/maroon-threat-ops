@@ -1,5 +1,45 @@
 # Maroon Threat Ops // Toolkit
 
+**Version `v0.9.0`** · See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the plan. Three modes, switched from the header:
+
+- **Toolkit** — the 46-tool reference (what/why, install, usage, finding classification, validation, references).
+- **Engagement Scoper** — paste the client's **VAPT Request Form / ROE**, or **upload it as a file**
+  (PDF / CSV / TSV / TXT / Markdown, 5 MB max — PDFs are read locally via a vendored, offline pdf.js).
+  It extracts the scope fields (tab-separated spreadsheet rows, Markdown tables, the generated
+  authorization PDF, and `Field: value` lines all parse), lets you review and correct them,
+  then produces a **scope-authorization analysis** (authorized / not-authorized / prohibited / needs-clarification /
+  N-A), a **shunning** operational-restriction notice, and a **scoped, phase-ordered testing plan** — one primary
+  tool per phase (with swappable alternatives), each with *why / objective / order / authorization note / Toolkit
+  link* and a per-tool status (Not Started / In Progress / Completed / Skipped / Blocked). It recommends and plans
+  only — it never runs anything, never expands an authorized target, and never treats missing info as permission.
+- **Output Analyzer** — paste raw tool output for **any** tool in the library (the picker lists all of them
+  and updates as the team adds more). Nmap / Nuclei / FFUF / Gobuster / Katana get dedicated structured
+  parsers; every other tool gets a **generic indicator analysis** (secrets, severities, URLs, ports, hosts).
+  Either way you get items flagged for a closer look (why it matters, how to validate, false-positive checks,
+  evidence to collect), a **heuristic FP-likelihood hint** per row (Prioritise / Validate / Likely noise),
+  and **manual TP / FP / NV marking** you can export to CSV or Markdown. Parsing is entirely in-browser.
+
+**Adding a tool is now a short 4-field form** — Category, Repo/URL, Upload ZIP, What it does. Click
+**Analyze & auto-fill** and the rest is filled for you to review before saving:
+- **Factual fields** (name, install, usage, language) come from the repo README via Python's stdlib
+  `zipfile` — nothing is executed, and credentials are never captured.
+- **Security sections** (what to check, finding classification, manual validation, example finding) are
+  **AI-drafted** when an API key is configured, grounded in the README. They land in an editable review
+  panel with an **"AI-drafted — verify"** banner, and the saved tool carries an **"AI-drafted · verify"**
+  badge so nobody mistakes it for the hand-curated 46. **You review and edit before saving.** With no AI
+  key, the security sections are simply left blank for you to complete.
+
+### Optional: enable AI drafting
+Set an API key as a server environment variable (the key never touches the browser — the call runs from
+`app.py`):
+- `MTO_AI_KEY` — your API key (blank = AI off, factual-only).
+- `MTO_AI_PROVIDER` — `anthropic` (default) or `openai`.
+- `MTO_AI_MODEL` — optional model override.
+
+In Docker, set `MTO_AI_KEY` in `docker-compose.yml` and `docker compose up --build`.
+
+Human validation is always the final call — the app never labels anything a confirmed vulnerability.
+
 A self-hosted, **internal-use** reference of OSINT / reconnaissance / penetration-testing
 tools for an authorized security team. Browse 46 built-in tools (what they do, install,
 usage, what to check, how to classify a finding, manual validation, a sample finding),

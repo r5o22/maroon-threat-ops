@@ -3,6 +3,7 @@ FROM python:3.12-slim
 
 WORKDIR /app
 COPY app.py index.html ./
+COPY vendor/ ./vendor/
 
 # SQLite data lives in a mounted volume so team-added tools survive restarts
 ENV MTO_HOST=0.0.0.0 \

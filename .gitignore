@@ -1,7 +1,12 @@
+# Runtime data (team-added tools live here — keep it local, back it up separately)
 data/
 toolkit.db
+
+# Python
 __pycache__/
 *.pyc
+
+# Packaging / OS
 *.zip
 .venv/
 venv/
