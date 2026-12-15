@@ -24,6 +24,9 @@ import sqlite3
 import secrets
 import threading
 import datetime
+import time
+import hmac
+import hashlib
 import urllib.request
 import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -34,6 +37,10 @@ DB_PATH = os.environ.get("MTO_DB", os.path.join(BASE, "toolkit.db"))
 HOST = os.environ.get("MTO_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MTO_PORT", "9400"))
 ADMIN_TOKEN = os.environ.get("MTO_ADMIN_TOKEN", "")
+# Optional shared-password login. Unset/empty -> no login required (open on your network).
+ACCESS_PASSWORD = os.environ.get("MTO_ACCESS_PASSWORD", "")
+_SESS_KEY = hashlib.sha256(("mto-sess-v1:" + ACCESS_PASSWORD).encode("utf-8")).digest()
+SESS_TTL = 30 * 86400
 
 CATS = {"osint", "easm", "recon"}
 CLS = {"TP", "FP", "NV", "INFO"}
@@ -474,6 +481,61 @@ def clean_finding(raw):
     }
 
 
+# ---- Optional shared-password login (stateless HMAC-signed session cookie) -----
+
+def _sess_make():
+    exp = str(int(time.time()) + SESS_TTL)
+    sig = hmac.new(_SESS_KEY, exp.encode("utf-8"), hashlib.sha256).hexdigest()
+    return exp + "." + sig
+
+
+def _sess_valid(cookie):
+    if not cookie or "." not in cookie:
+        return False
+    exp, sig = cookie.rsplit(".", 1)
+    try:
+        if int(exp) < int(time.time()):
+            return False
+    except ValueError:
+        return False
+    good = hmac.new(_SESS_KEY, exp.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, good)
+
+
+def _login_page():
+    return (
+        "<!doctype html><html><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+        "<title>Maroon Threat Ops - Sign in</title><style>"
+        "html,body{height:100%;margin:0;background:#0b0b0f;color:#ece6ea;"
+        "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}"
+        ".wrap{min-height:100%;display:flex;align-items:center;justify-content:center}"
+        ".card{background:#17121a;border:1px solid #2f1f28;border-radius:14px;padding:30px;width:320px;box-shadow:0 10px 40px rgba(0,0,0,.45)}"
+        ".brand{font-size:16px;font-weight:700;margin-bottom:2px}.dot{color:#c62845}"
+        ".sub{color:#a2949c;font-size:12.5px;margin:6px 0 18px}"
+        "label{display:block;font-size:12px;color:#a2949c;margin-bottom:6px}"
+        "input{width:100%;box-sizing:border-box;background:#120d12;border:1px solid #432b36;border-radius:9px;color:#ece6ea;padding:10px 12px;font-size:14px;outline:none}"
+        "input:focus{border-color:#c62845}"
+        "button{width:100%;margin-top:14px;background:#c62845;color:#2a0710;border:none;border-radius:9px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}"
+        ".err{color:#ff8a9a;font-size:12.5px;margin-top:10px;min-height:16px}</style></head>"
+        "<body><div class=\"wrap\"><form class=\"card\" id=\"f\">"
+        "<div class=\"brand\">Maroon Threat Ops <span class=\"dot\">//</span> "
+        "<span style=\"color:#a2949c;font-weight:400\">Toolkit</span></div>"
+        "<div class=\"sub\">Internal access - enter the team password to continue.</div>"
+        "<label>Password</label>"
+        "<input id=\"p\" type=\"password\" autofocus autocomplete=\"current-password\">"
+        "<button type=\"submit\">Sign in</button><div class=\"err\" id=\"e\"></div></form>"
+        "<script>var f=document.getElementById('f');"
+        "f.addEventListener('submit',function(ev){ev.preventDefault();"
+        "var p=document.getElementById('p').value;var e=document.getElementById('e');e.textContent='';"
+        "fetch('api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p})})"
+        ".then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})"
+        ".then(function(x){if(x.ok){location.reload();}else{e.textContent=(x.d&&x.d.error)||'Sign-in failed.';}})"
+        ".catch(function(){e.textContent='Could not reach the server.';});});</script>"
+        "</div></body></html>"
+    )
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "MaroonThreatOps/1.0"
 
@@ -502,6 +564,58 @@ class Handler(BaseHTTPRequestHandler):
             return json.loads(self.rfile.read(length).decode("utf-8")), None
         except Exception:
             return None, "invalid JSON"
+
+    # ---- shared-password login ----
+    def _get_cookie(self, name):
+        raw = self.headers.get("Cookie", "")
+        for part in raw.split(";"):
+            part = part.strip()
+            if part.startswith(name + "="):
+                return part[len(name) + 1:]
+        return ""
+
+    def _authed(self):
+        if not ACCESS_PASSWORD:
+            return True
+        return _sess_valid(self._get_cookie("mto_session"))
+
+    def _gate(self):
+        """True if the request may proceed; otherwise writes a response and returns False."""
+        if self._authed():
+            return True
+        path = self.path.split("?", 1)[0]
+        if self.command == "POST" and path == "/api/login":
+            return True
+        if self.command == "GET" and path in ("/", "/index.html", "/api/logout"):
+            self._send(200, _login_page().encode("utf-8"), "text/html; charset=utf-8")
+            return False
+        self._json(401, {"error": "authentication required"})
+        return False
+
+    def _login(self):
+        body, err = self._read_json(4096)
+        pw = str(body.get("password", "")) if isinstance(body, dict) else ""
+        if ACCESS_PASSWORD and hmac.compare_digest(pw, ACCESS_PASSWORD):
+            payload = json.dumps({"ok": True}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Set-Cookie", "mto_session=" + _sess_make()
+                             + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=" + str(SESS_TTL))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(payload)
+        else:
+            self._json(401, {"error": "Incorrect password."})
+
+    def _logout(self):
+        page = _login_page().encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(page)))
+        self.send_header("Set-Cookie", "mto_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0")
+        self.end_headers()
+        self.wfile.write(page)
 
     # ---- engagement workspace endpoints ----
     def _eng_row(self, row, findings_count=None):
@@ -729,7 +843,12 @@ class Handler(BaseHTTPRequestHandler):
         pass  # keep the console clean
 
     def do_GET(self):
+        if not self._gate():
+            return
         path = self.path.split("?", 1)[0]
+        if path == "/api/logout":
+            self._logout()
+            return
         if path in ("/", "/index.html"):
             try:
                 with open(INDEX, "rb") as f:
@@ -818,6 +937,11 @@ class Handler(BaseHTTPRequestHandler):
         self._json(200, {"available": True, "draft": draft})
 
     def do_POST(self):
+        if not self._gate():
+            return
+        if self.path == "/api/login":
+            self._login()
+            return
         if self.path == "/api/analyze-zip":
             self._analyze_zip()
             return
@@ -866,6 +990,8 @@ class Handler(BaseHTTPRequestHandler):
         self._json(201, {"id": tid})
 
     def do_PUT(self):
+        if not self._gate():
+            return
         me = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)$", self.path)
         if me:
             self._eng_update(me.group(1))
@@ -908,6 +1034,8 @@ class Handler(BaseHTTPRequestHandler):
         self._json(200, {"ok": True, "id": tid})
 
     def do_DELETE(self):
+        if not self._gate():
+            return
         me = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)$", self.path)
         if me:
             self._eng_delete(me.group(1))
@@ -953,6 +1081,11 @@ def main():
         "admin token SET (removals enabled)"
         if ADMIN_TOKEN else
         "NO admin token — removals DISABLED (set MTO_ADMIN_TOKEN)"
+    ))
+    print("  Login:      " + (
+        "shared password SET (sign-in required)"
+        if ACCESS_PASSWORD else
+        "OPEN — no login (set MTO_ACCESS_PASSWORD to require one)"
     ))
     print("  Database:   %s" % DB_PATH)
     print(line)
