@@ -295,7 +295,11 @@ AI_TIMEOUT = 60
 def _ai_model():
     if AI_MODEL:
         return AI_MODEL
-    return "gpt-4o-mini" if AI_PROVIDER == "openai" else "claude-3-5-sonnet-latest"
+    if AI_PROVIDER == "openai":
+        return "gpt-4o-mini"
+    if AI_PROVIDER in ("gemini", "google"):
+        return "gemini-2.0-flash"
+    return "claude-3-5-sonnet-latest"
 
 
 def _ai_call(prompt):
@@ -307,6 +311,14 @@ def _ai_call(prompt):
             "messages": [{"role": "user", "content": prompt}],
         }).encode("utf-8")
         headers = {"Content-Type": "application/json", "Authorization": "Bearer " + AI_KEY}
+    elif AI_PROVIDER in ("gemini", "google"):
+        url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+               + model + ":generateContent")
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2000},
+        }).encode("utf-8")
+        headers = {"Content-Type": "application/json", "x-goog-api-key": AI_KEY}
     else:
         url = "https://api.anthropic.com/v1/messages"
         body = json.dumps({
@@ -320,6 +332,8 @@ def _ai_call(prompt):
         data = json.loads(r.read().decode("utf-8"))
     if AI_PROVIDER == "openai":
         return data["choices"][0]["message"]["content"]
+    if AI_PROVIDER in ("gemini", "google"):
+        return data["candidates"][0]["content"]["parts"][0]["text"]
     return data["content"][0]["text"]
 
 
