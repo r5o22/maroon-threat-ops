@@ -42,7 +42,8 @@ ACCESS_PASSWORD = os.environ.get("MTO_ACCESS_PASSWORD", "")
 _SESS_KEY = hashlib.sha256(("mto-sess-v1:" + ACCESS_PASSWORD).encode("utf-8")).digest()
 SESS_TTL = 30 * 86400
 
-CATS = {"osint", "easm", "recon"}
+CATS = {"osint", "easm", "recon", "intel", "fingerprint", "mobile",
+        "webapp", "exploit", "creds", "cloud", "ext"}
 CLS = {"TP", "FP", "NV", "INFO"}
 SEV = {"C", "H", "M", "L"}
 MAX_FIELD = 6000

