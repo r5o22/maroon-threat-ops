@@ -26,6 +26,7 @@ import threading
 import datetime
 import time
 import hmac
+import base64
 import hashlib
 import urllib.request
 import urllib.error
@@ -41,6 +42,11 @@ ADMIN_TOKEN = os.environ.get("MTO_ADMIN_TOKEN", "")
 ACCESS_PASSWORD = os.environ.get("MTO_ACCESS_PASSWORD", "")
 _SESS_KEY = hashlib.sha256(("mto-sess-v1:" + ACCESS_PASSWORD).encode("utf-8")).digest()
 SESS_TTL = 30 * 86400
+# Evidence attachments on findings (stored on disk in the data volume)
+ATTACH_DIR = os.path.join(os.path.dirname(os.path.abspath(DB_PATH)), "attachments")
+MAX_ATTACH = 6 * 1024 * 1024  # 6 MB per file
+ATTACH_MIME = {"image/png": "png", "image/jpeg": "jpg", "image/gif": "gif",
+               "image/webp": "webp", "application/pdf": "pdf", "text/plain": "txt"}
 
 CATS = {"osint", "easm", "recon", "intel", "fingerprint", "mobile",
         "webapp", "exploit", "creds", "cloud", "ext"}
@@ -75,6 +81,12 @@ def _db():
         " author TEXT, created_at TEXT)"
     )
     con.execute("CREATE INDEX IF NOT EXISTS idx_find_eng ON findings(engagement_id)")
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS attachments "
+        "(id TEXT PRIMARY KEY, finding_id TEXT NOT NULL, filename TEXT, "
+        " mime TEXT, size INTEGER, author TEXT, created_at TEXT)"
+    )
+    con.execute("CREATE INDEX IF NOT EXISTS idx_att_find ON attachments(finding_id)")
     return con
 
 
@@ -461,6 +473,18 @@ def clean_plan(raw):
     return out
 
 
+def derive_stage(stored, plan):
+    """Engagement stage is computed from real progress, not set by hand.
+    'done' is the one deliberate human state (the engagement was closed); every
+    other stored value is ignored and the stage follows the testing plan."""
+    if stored == "done":
+        return "done"
+    if not plan:
+        return "scoping"
+    open_items = any((it.get("status") in ("todo", "doing")) for it in plan)
+    return "testing" if open_items else "reporting"
+
+
 def clean_engagement(raw):
     if not isinstance(raw, dict):
         raise ValueError("body must be a JSON object")
@@ -644,7 +668,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             plan = []
         o = {"id": eid, "name": name or "", "client": client or "",
-             "status": status or "scoping", "scope": scope, "plan": plan,
+             "status": derive_stage(status, plan), "scope": scope, "plan": plan,
              "author": author or "", "createdAt": created, "updatedAt": updated}
         if findings_count is not None:
             o["findingsCount"] = findings_count
@@ -676,11 +700,20 @@ class Handler(BaseHTTPRequestHandler):
                 "SELECT id,data,author,created_at FROM findings "
                 "WHERE engagement_id=? ORDER BY created_at", (eid,)
             ).fetchall()
+            arows = con.execute(
+                "SELECT a.id,a.finding_id,a.filename,a.mime,a.size FROM attachments a "
+                "JOIN findings f ON a.finding_id=f.id WHERE f.engagement_id=? "
+                "ORDER BY a.created_at", (eid,)
+            ).fetchall()
         finally:
             con.close()
         if not row:
             self._json(404, {"error": "no such engagement"})
             return
+        att = {}
+        for aid, afid, afn, amime, asize in arows:
+            att.setdefault(afid, []).append(
+                {"id": aid, "filename": afn or "", "mime": amime or "", "size": asize or 0})
         obj = self._eng_row(row)
         findings = []
         for fid, data_, fauthor, fcreated in frows:
@@ -691,6 +724,7 @@ class Handler(BaseHTTPRequestHandler):
             f["id"] = fid
             f["author"] = fauthor or ""
             f["createdAt"] = fcreated
+            f["attachments"] = att.get(fid, [])
             findings.append(f)
         obj["findings"] = findings
         self._json(200, obj)
@@ -822,10 +856,96 @@ class Handler(BaseHTTPRequestHandler):
         with _lock:
             con = _db()
             try:
+                arows = con.execute("SELECT id FROM attachments WHERE finding_id=?", (fid,)).fetchall()
+                con.execute("DELETE FROM attachments WHERE finding_id=?", (fid,))
                 con.execute("DELETE FROM findings WHERE id=?", (fid,))
                 con.commit()
             finally:
                 con.close()
+        for (aid,) in arows:
+            self._rm_attach_file(aid)
+        self._send(204)
+
+    # ---- evidence attachments ----
+    def _attach_path(self, aid):
+        return os.path.join(ATTACH_DIR, aid)
+
+    def _rm_attach_file(self, aid):
+        try:
+            p = self._attach_path(aid)
+            if os.path.isfile(p):
+                os.remove(p)
+        except Exception:
+            pass
+
+    def _attach_add(self, fid):
+        body, err = self._read_json(MAX_ATTACH * 2)
+        if err:
+            self._json(400, {"error": err}); return
+        if not isinstance(body, dict):
+            self._json(400, {"error": "invalid body"}); return
+        mime = _s(body.get("mime"), 80).strip().lower()
+        if mime not in ATTACH_MIME:
+            self._json(400, {"error": "unsupported file type"}); return
+        filename = _s(body.get("filename"), 160).strip() or ("evidence." + ATTACH_MIME[mime])
+        filename = re.sub(r"[^A-Za-z0-9 ._()\-]", "_", filename)[:160]
+        data_ = body.get("data") or ""
+        if data_[:5] == "data:" and "," in data_:
+            data_ = data_.split(",", 1)[1]
+        try:
+            raw = base64.b64decode(data_, validate=False)
+        except Exception:
+            self._json(400, {"error": "invalid file data"}); return
+        if not raw or len(raw) > MAX_ATTACH:
+            self._json(400, {"error": "file missing or too large (max 6 MB)"}); return
+        author = _s(body.get("author"), 80).strip() or "Team member"
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        with _lock:
+            con = _db()
+            try:
+                if not con.execute("SELECT 1 FROM findings WHERE id=?", (fid,)).fetchone():
+                    self._json(404, {"error": "no such finding"}); return
+                aid = secrets.token_hex(8)
+                try:
+                    os.makedirs(ATTACH_DIR, exist_ok=True)
+                    with open(self._attach_path(aid), "wb") as fh:
+                        fh.write(raw)
+                except Exception:
+                    self._json(500, {"error": "could not store file"}); return
+                con.execute(
+                    "INSERT INTO attachments (id,finding_id,filename,mime,size,author,created_at) "
+                    "VALUES (?,?,?,?,?,?,?)",
+                    (aid, fid, filename, mime, len(raw), author, now))
+                con.commit()
+            finally:
+                con.close()
+        self._json(201, {"id": aid, "filename": filename, "mime": mime, "size": len(raw)})
+
+    def _attach_get(self, aid):
+        con = _db()
+        try:
+            row = con.execute("SELECT mime FROM attachments WHERE id=?", (aid,)).fetchone()
+        finally:
+            con.close()
+        p = self._attach_path(aid)
+        if not row or not os.path.isfile(p):
+            self._send(404, b"not found", "text/plain"); return
+        try:
+            with open(p, "rb") as fh:
+                blob = fh.read()
+        except Exception:
+            self._send(404, b"not found", "text/plain"); return
+        self._send(200, blob, row[0] or "application/octet-stream")
+
+    def _attach_delete(self, aid):
+        with _lock:
+            con = _db()
+            try:
+                con.execute("DELETE FROM attachments WHERE id=?", (aid,))
+                con.commit()
+            finally:
+                con.close()
+        self._rm_attach_file(aid)
         self._send(204)
 
     _STATIC_CT = {
@@ -904,6 +1024,10 @@ class Handler(BaseHTTPRequestHandler):
         if m:
             self._eng_get(m.group(1))
             return
+        ma = re.match(r"^/api/attachments/([a-f0-9]+)$", path)
+        if ma:
+            self._attach_get(ma.group(1))
+            return
         self._send(404, b"not found", "text/plain")
 
     def _analyze_zip(self):
@@ -969,6 +1093,10 @@ class Handler(BaseHTTPRequestHandler):
         mfa = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)/findings$", self.path)
         if mfa:
             self._finding_add(mfa.group(1))
+            return
+        maa = re.match(r"^/api/findings/([a-f0-9]+)/attachments$", self.path)
+        if maa:
+            self._attach_add(maa.group(1))
             return
         if self.path != "/api/tools":
             self._send(404, b"not found", "text/plain")
@@ -1058,6 +1186,10 @@ class Handler(BaseHTTPRequestHandler):
         mf = re.match(r"^/api/findings/([a-f0-9]+)$", self.path)
         if mf:
             self._finding_delete(mf.group(1))
+            return
+        ma = re.match(r"^/api/attachments/([a-f0-9]+)$", self.path)
+        if ma:
+            self._attach_delete(ma.group(1))
             return
         m = re.match(r"^/api/tools/([A-Za-z0-9_-]+)$", self.path)
         if not m:

@@ -113,6 +113,13 @@ body.oa .side,body.sc .side,body.ws .side{display:none}
   .body{padding:2px 14px 16px}
   table.f{font-size:12px}
   table.f th,table.f td{padding:6px 7px}
+  .ws-ff{grid-template-columns:1fr}
+  .ws-ff .full{grid-column:1/2}
+  .ws-plan .pt{min-width:0}
+  .ws-plan input.pn{flex-basis:100%}
+  .ws-dh h2{font-size:17px}
+  #ws_report .rpt-scroll{padding:14px 8px 60px}
+  .ws-fd .attchip.attimg img{width:54px;height:54px}
 }
 .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--nv);border-radius:9px;padding:12px 15px;color:var(--mut);font-size:13px;margin-bottom:18px}
 .note b{color:var(--tx)}
@@ -235,6 +242,7 @@ body.ws .controls{display:none}
 .ws-eng .espacer{flex:1}
 .st-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
 .st-scoping{background:#1c2733;color:#8fb6e8}.st-testing{background:#2a1c10;color:#e9c89a}.st-reporting{background:#2c2342;color:#c3a4ff}.st-done{background:#14322c;color:#5fe8c9}
+.ws-dh .st-auto{font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);cursor:help;border:1px solid var(--line2);border-radius:5px;padding:2px 5px}
 .ws-fcount{font-size:12px;color:var(--mut)}
 .ws-back{background:none;border:none;color:var(--accent2);font:inherit;font-size:13px;cursor:pointer;padding:0;margin-bottom:10px}
 .ws-dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
@@ -246,7 +254,7 @@ body.ws .controls{display:none}
 .ws-scope-row:last-child{border-bottom:none}
 .ws-scope-row .k{color:var(--mut);min-width:150px;text-transform:capitalize}
 .ws-scope-row .vv{color:var(--tx);min-width:0;word-break:break-word}
-.ws-plan{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ws-plan{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
 .ws-plan:last-child{border-bottom:none}
 .ws-plan .pt{font-weight:600;min-width:150px}
 .ws-plan .pph{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
@@ -262,6 +270,16 @@ body.ws .controls{display:none}
 .ws-fd .fdact{margin-top:7px;display:flex;gap:8px}
 .ws-fd .fdact button{font:inherit;font-size:11px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);padding:3px 9px;cursor:pointer}
 .ws-fd .fdact button:hover{border-color:var(--accent);color:var(--tx)}
+.ws-fd .fdatt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ws-fd .attchip{position:relative;display:inline-flex;align-items:center}
+.ws-fd .attchip.attimg a{display:block;line-height:0}
+.ws-fd .attchip.attimg img{width:62px;height:62px;object-fit:cover;border-radius:7px;border:1px solid var(--line2);background:var(--panel)}
+.ws-fd .attchip.attfile a{font-size:11.5px;color:var(--mut);text-decoration:none;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:4px 9px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws-fd .attchip.attfile a:hover{border-color:var(--accent);color:var(--tx)}
+.ws-fd .attchip .adel{position:absolute;top:-6px;right:-6px;width:18px;height:18px;line-height:1;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--mut);font-size:13px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.ws-fd .attchip .adel:hover{border-color:#ff5c6c;color:#ff5c6c}
+.ws-fd .attadd{font-size:11px;font-weight:600;color:var(--mut);border:1px dashed var(--line2);border-radius:6px;padding:4px 10px;cursor:pointer}
+.ws-fd .attadd:hover{border-color:var(--accent);color:var(--tx)}
 .ws-add-btn{background:var(--accent);color:#2a0710;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .ws-empty{color:var(--mut);font-size:13px;padding:8px 0}
 .ws-ff{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
@@ -270,7 +288,7 @@ body.ws .controls{display:none}
 .ws-ff input,.ws-ff select,.ws-ff textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:7px 10px}
 .ws-ff textarea{min-height:60px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
 #ws_report{display:none;position:fixed;inset:0;z-index:1000;background:#2a2a2e;overflow:auto}
-#ws_report .rpt-bar{position:sticky;top:0;display:flex;gap:9px;align-items:center;padding:12px 18px;background:#17121a;border-bottom:1px solid #2f1f28}
+#ws_report .rpt-bar{position:sticky;top:0;display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#17121a;border-bottom:1px solid #2f1f28}
 #ws_report .rpt-scroll{padding:22px 12px 70px}
 @media print{
   body.rpt-open>*{display:none!important}
@@ -499,7 +517,7 @@ nav.side a .st{color:var(--accent);font-weight:800}
 </div>
 
 <footer>
-  Maroon Threat Ops // Toolkit · 46 core tools + team additions · OSINT · Attack Surface · Recon · a living, shared reference.
+  Maroon Threat Ops // Toolkit · <span id="toolcount">core</span> tools + team additions · OSINT · Attack Surface · Recon · a living, shared reference.
 </footer>
 
 <script>
@@ -2048,6 +2066,7 @@ function allTools(){
 }
 
 function renderAll(){
+  const tc=document.getElementById('toolcount');if(tc)tc.textContent=TOOLS.length+' core';
   const openIds=new Set([...document.querySelectorAll('.card.open')].map(c=>c.id));
   listEl.innerHTML=allTools().map(card).join("");
   openIds.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('open');});
@@ -2974,7 +2993,40 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     return String(v==null?"":v);
   }
   function findById(fid){return ((wsEng&&wsEng.findings)||[]).filter(function(x){return x.id===fid;})[0]||null;}
+  const ATT_OK={"image/png":1,"image/jpeg":1,"image/gif":1,"image/webp":1,"application/pdf":1,"text/plain":1};
+  const ATT_MAX=6*1024*1024;
+  function readDataURL(file){return new Promise(function(res,rej){const r=new FileReader();r.onload=function(){res(r.result);};r.onerror=function(){rej(r.error);};r.readAsDataURL(file);});}
+  async function wsUploadFiles(fid,files){
+    let uploaded=0;
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+      if(!ATT_OK[file.type]){alert('"'+file.name+'": unsupported type. Use PNG, JPG, GIF, WebP, PDF or TXT.');continue;}
+      if(file.size>ATT_MAX){alert('"'+file.name+'" is larger than 6 MB.');continue;}
+      try{
+        const durl=await readDataURL(file);
+        const r=await apiSend("findings/"+encodeURIComponent(fid)+"/attachments","POST",{filename:file.name,mime:file.type,data:durl});
+        if(r.ok)uploaded++;
+        else{let m="upload failed";try{m=(await r.json()).error||m;}catch(_){}alert('"'+file.name+'": '+m);}
+      }catch(_){alert('"'+file.name+'": could not read file.');}
+    }
+    if(uploaded)renderDetail();
+  }
 
+  function isImg(m){return /^image\//.test(m||"");}
+  function attStrip(f){
+    const as=f.attachments||[];
+    let h='<div class="fdatt">';
+    as.forEach(function(a){
+      const u='api/attachments/'+encodeURIComponent(a.id);
+      if(isImg(a.mime)){
+        h+='<span class="attchip attimg"><a href="'+u+'" target="_blank" rel="noopener" title="'+esc(a.filename)+'"><img src="'+u+'" alt="'+esc(a.filename)+'" loading="lazy"></a><button class="adel" data-adel="'+esc(a.id)+'" title="remove">\u00d7</button></span>';
+      }else{
+        h+='<span class="attchip attfile"><a href="'+u+'" target="_blank" rel="noopener">\ud83d\udcce '+esc(a.filename)+'</a><button class="adel" data-adel="'+esc(a.id)+'" title="remove">\u00d7</button></span>';
+      }
+    });
+    h+='<label class="attadd" title="Attach screenshot or file (max 6 MB)">+ evidence<input type="file" data-aadd="'+esc(f.id)+'" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain" multiple hidden></label>';
+    return h+'</div>';
+  }
   function findingCard(f){
     const sev=f.severity||"M",vd=f.verdict||"NV";
     return '<div class="ws-fd sev-'+esc(sev)+'"><div class="fdt">'+esc(f.title)+'</div>'
@@ -2982,6 +3034,7 @@ document.getElementById("saveTool").addEventListener("click",async function(){
       +(f.source?'<span class="fpill">'+esc(f.source)+'</span>':'')+(f.affected?'<span class="fpill">'+esc(f.affected)+'</span>':'')+'</div>'
       +(f.evidence?'<div class="fdbody"><code>'+esc(f.evidence)+'</code></div>':'')
       +(f.notes?'<div class="fdbody">'+esc(f.notes)+'</div>':'')
+      +attStrip(f)
       +'<div class="fdact"><button data-fedit="'+esc(f.id)+'">edit</button><button data-fdel="'+esc(f.id)+'">delete</button></div></div>';
   }
   function findingForm(f){
@@ -3003,9 +3056,14 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     catch(_){el.innerHTML='<button class="ws-back" data-back="1">← All engagements</button><div class="ws-empty">Couldn\'t load that engagement.</div>';return;}
     const e=wsEng,st=e.status||"scoping";
     let h='<button class="ws-back" data-back="1">← All engagements</button>';
+    const stageTip='Stage is set automatically from the testing plan — no plan: scoping · work still open: testing · all plan items done or skipped: reporting. "Done" is set only when you close the engagement.';
     h+='<div class="ws-dh"><h2>'+esc(e.name)+'</h2><span class="eid2">'+esc(e.id)+'</span>'
       +(e.client?'<span class="ecl">'+esc(e.client)+'</span>':'')+'<span style="flex:1"></span>'
-      +'<select id="ws_status">'+STATUSES.map(function(s){return '<option value="'+s+'"'+(s===st?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
+      +'<span class="st-badge st-'+esc(st)+'" title="'+esc(stageTip)+'">'+esc(st)+'</span>'
+      +'<span class="st-auto" title="'+esc(stageTip)+'">auto</span>'
+      +(st==="done"
+        ? '<button class="ws-back" data-reopen="1">Reopen</button>'
+        : '<button class="ws-add-btn" data-done="1" style="padding:6px 12px;font-size:12px">Mark as done</button>')
       +'<button class="ws-add-btn" data-report="1" style="padding:6px 12px;font-size:12px">Generate report</button>'
       +'<button class="ws-back" data-engdel="1" style="color:var(--tp)">delete</button></div>';
     h+='<div class="ws-sec"><h4>Scope</h4>';
@@ -3027,6 +3085,17 @@ document.getElementById("saveTool").addEventListener("click",async function(){
   }
 
   async function saveEng(){if(!wsEng)return;await apiSend("engagements/"+encodeURIComponent(wsEng.id),"PUT",{name:wsEng.name,client:wsEng.client,status:wsEng.status,scope:wsEng.scope,plan:wsEng.plan});}
+  function liveStage(){
+    if(!wsEng)return "scoping";
+    if(wsEng.status==="done")return "done";
+    const plan=wsEng.plan||[];
+    if(!plan.length)return "scoping";
+    return plan.some(function(p){return p.status==="todo"||p.status==="doing";})?"testing":"reporting";
+  }
+  function updateStageBadge(){
+    const b=document.querySelector(".ws-dh .st-badge");if(!b)return;
+    const s=liveStage();b.className="st-badge st-"+s;b.textContent=s;
+  }
 
   async function onClick(ev){
     const t=ev.target;
@@ -3043,10 +3112,13 @@ document.getElementById("saveTool").addEventListener("click",async function(){
         await apiSend("engagements/"+encodeURIComponent(wsEng.id),"DELETE");wsCurrent=null;wsEng=null;wsRender();
       }return;
     }
+    if(t.closest("[data-done]")){if(wsEng){wsEng.status="done";await saveEng();await renderDetail();}return;}
+    if(t.closest("[data-reopen]")){if(wsEng){wsEng.status="scoping";await saveEng();await renderDetail();}return;}
     if(t.closest("[data-report]")){openReport();return;}
     if(t.closest("[data-fadd]")){wsAddingFinding=true;wsEditFid="";renderDetail();return;}
     if(t.closest("[data-fcancel]")){wsAddingFinding=false;wsEditFid="";renderDetail();return;}
     const fe=t.closest("[data-fedit]");if(fe){wsEditFid=fe.getAttribute("data-fedit");wsAddingFinding=true;renderDetail();return;}
+    const ad=t.closest("[data-adel]");if(ad){ev.preventDefault();if(confirm("Remove this evidence file?")){await apiSend("attachments/"+encodeURIComponent(ad.getAttribute("data-adel")),"DELETE");renderDetail();}return;}
     const fd=t.closest("[data-fdel]");if(fd){if(confirm("Delete this finding?")){await apiSend("findings/"+encodeURIComponent(fd.getAttribute("data-fdel")),"DELETE");renderDetail();}return;}
     if(t.id==="wf_save"){
       function val(id){const e=document.getElementById(id);return e?e.value:"";}
@@ -3059,8 +3131,8 @@ document.getElementById("saveTool").addEventListener("click",async function(){
   }
   async function onChange(ev){
     const t=ev.target;if(!wsEng)return;
-    if(t.id==="ws_status"){wsEng.status=t.value;saveEng();return;}
-    const ps=t.getAttribute&&t.getAttribute("data-pstat");if(ps!=null&&t.tagName==="SELECT"){const i=+ps;if(wsEng.plan[i]){wsEng.plan[i].status=t.value;saveEng();}return;}
+    if(t.type==="file"&&t.getAttribute&&t.getAttribute("data-aadd")!=null){const fid=t.getAttribute("data-aadd");if(t.files&&t.files.length)wsUploadFiles(fid,t.files);t.value="";return;}
+    const ps=t.getAttribute&&t.getAttribute("data-pstat");if(ps!=null&&t.tagName==="SELECT"){const i=+ps;if(wsEng.plan[i]){wsEng.plan[i].status=t.value;saveEng();updateStageBadge();}return;}
     const pn=t.getAttribute&&t.getAttribute("data-pnote");if(pn!=null){const i=+pn;if(wsEng.plan[i]){wsEng.plan[i].notes=t.value;saveEng();}return;}
   }
   (function bind(){const el=bodyEl();if(!el)return;el.addEventListener("click",onClick);el.addEventListener("change",onChange);})();
@@ -3081,10 +3153,22 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     +'.rpt-tbl th{background:#faf3f5;color:#333;font-weight:600}.rpt-total td{font-weight:700;background:#faf3f5}'
     +'.rpt-find{margin:14px 0;page-break-inside:avoid}.rpt-find-tbl th{width:170px;white-space:nowrap}'
     +'.rpt-find code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f4eef0;padding:1px 4px;border-radius:3px;word-break:break-word}'
+    +'.rpt-evid{margin:8px 0 2px}.rpt-fig{margin:10px 0;page-break-inside:avoid}'
+    +'.rpt-fig img{max-width:100%;border:1px solid #ddd;border-radius:4px;display:block}'
+    +'.rpt-fig figcaption{font-size:11px;color:#777;margin-top:3px}.rpt-files{font-size:12.5px;color:#444;margin:6px 0}'
     +'.rpt-sev{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;color:#fff}'
     +'.rpt-sev.sev-C{background:#b4232f}.rpt-sev.sev-H{background:#d9663a}.rpt-sev.sev-M{background:#c9962a}.rpt-sev.sev-L{background:#3a78c2}.rpt-sev.sev-INFO{background:#6b7685}'
-    +'.rpt-footer{margin-top:30px;padding-top:12px;border-top:1px solid #e3d7da;font-size:11px;color:#888}';
-  function reportInner(e){
+    +'.rpt-footer{margin-top:30px;padding-top:12px;border-top:1px solid #e3d7da;font-size:11px;color:#888}'
+    +'@media(max-width:620px){.rpt-wrap{padding:22px 16px}.rpt-find-tbl th{width:auto;white-space:normal}.rpt-meta{gap:8px}}';
+  function evidenceBlock(f,imgMap){
+    const as=f.attachments||[];if(!as.length)return '';
+    let h='';
+    as.forEach(function(a){if(isImg(a.mime)){const src=imgMap&&imgMap[a.id];if(src)h+='<figure class="rpt-fig"><img src="'+src+'" alt="'+esc(a.filename)+'"><figcaption>'+esc(a.filename)+'</figcaption></figure>';}});
+    const files=as.filter(function(a){return !isImg(a.mime);});
+    if(files.length)h+='<p class="rpt-files"><b>Attached files:</b> '+files.map(function(a){return esc(a.filename);}).join(', ')+'</p>';
+    return h?'<div class="rpt-evid">'+h+'</div>':'';
+  }
+  function reportInner(e,imgMap){
     const fs=e.findings||[],counts={C:0,H:0,M:0,L:0,INFO:0};
     fs.forEach(function(f){var s=f.severity||"M";if(counts[s]!=null)counts[s]++;});
     const day=new Date().toISOString().slice(0,10),total=fs.length;
@@ -3116,18 +3200,26 @@ document.getElementById("saveTool").addEventListener("click",async function(){
           +(f.source?'<tr><th>Source</th><td>'+esc(f.source)+'</td></tr>':'')
           +(f.evidence?'<tr><th>Evidence</th><td><code>'+esc(f.evidence)+'</code></td></tr>':'')
           +(f.notes?'<tr><th>Notes / remediation</th><td>'+esc(f.notes)+'</td></tr>':'')
-          +'</tbody></table></div>';
+          +'</tbody></table>'+evidenceBlock(f,imgMap)+'</div>';
       });
     });
     h+='<div class="rpt-footer">Generated by Maroon Threat Ops // Toolkit — internal use, authorized testing only · '+day
       +'. Findings marked "Not validated" are leads requiring manual confirmation before reporting to the client.</div>';
     return h;
   }
-  function openReport(){
+  function fetchDataURL(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return new Promise(function(res,rej){const fr=new FileReader();fr.onload=function(){res(fr.result);};fr.onerror=function(){rej(0);};fr.readAsDataURL(b);});});}
+  async function openReport(){
     if(!wsEng)return;
     let ov=document.getElementById("ws_report");
     if(!ov){ov=document.createElement("div");ov.id="ws_report";document.body.appendChild(ov);}
-    const inner=reportInner(wsEng);
+    const imgMap={},tasks=[];
+    (wsEng.findings||[]).forEach(function(f){(f.attachments||[]).forEach(function(a){if(isImg(a.mime))tasks.push(fetchDataURL('api/attachments/'+encodeURIComponent(a.id)).then(function(d){imgMap[a.id]=d;}).catch(function(){}));});});
+    if(tasks.length){
+      ov.innerHTML='<div class="rpt-bar"><span style="padding:8px 4px;color:var(--muted)">Preparing report… embedding '+tasks.length+' evidence image'+(tasks.length===1?'':'s')+'</span></div>';
+      ov.style.display="block";document.body.classList.add("rpt-open");
+      await Promise.all(tasks);
+    }
+    const inner=reportInner(wsEng,imgMap);
     ov.innerHTML='<div class="rpt-bar"><button id="rpt_print" class="ws-add-btn">Print / Save as PDF</button>'
       +'<button id="rpt_doc" class="ws-add-btn">Download Word (.doc)</button>'
       +'<button id="rpt_close" class="ws-back" style="margin-left:auto">Close</button></div>'
