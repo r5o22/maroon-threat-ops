@@ -181,6 +181,57 @@ body.oa .controls{display:none}
 .oa-head{font-size:19px;font-weight:650;margin:2px 0 2px}
 .oa-sub{color:var(--mut);font-size:13px;margin-bottom:13px}
 .oa-warn{background:#2a1c10;border:1px solid #4a3414;border-left:3px solid var(--arch);border-radius:9px;padding:11px 14px;color:#e9c89a;font-size:12.7px;margin-bottom:16px}
+.oa-ctx{background:var(--panel2);border:1px solid var(--accent);border-left:3px solid var(--accent);border-radius:9px;padding:9px 13px;margin-bottom:12px;font-size:12.5px;color:var(--mut)}
+.oa-ctx .oa-ctx-b{font-weight:700;color:var(--accent);text-transform:uppercase;font-size:10.5px;letter-spacing:.5px;margin-right:4px}
+.oa-ctx b{color:var(--tx)}
+.oa-ctx .oa-ctx-x{margin-left:8px;color:var(--accent2);cursor:pointer}
+.oa-ctx .oa-ctx-x:hover{text-decoration:underline}
+.fhint{font-weight:400;color:var(--dim);font-size:10.5px;margin-left:6px}
+.pg-analyze{font:inherit;font-size:11px;border:1px solid var(--line2);background:var(--panel);color:var(--accent2);border-radius:6px;padding:3px 9px;cursor:pointer}
+.pg-analyze:hover{border-color:var(--accent2);color:var(--tx)}
+.cp-sub{font-size:11px;font-weight:400;color:var(--dim);text-transform:none;letter-spacing:0;margin-left:6px}
+.cp-item{border:1px solid var(--line);border-left:3px solid var(--arch);border-radius:9px;padding:11px 14px;margin:9px 0;background:var(--panel2)}
+.cp-q{font-size:13px;color:var(--tx);line-height:1.5}
+.cp-ph{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--accent);margin-right:6px}
+.cp-row{margin-top:8px}
+.cp-reveal{font:inherit;font-size:11.5px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:6px;padding:4px 11px;cursor:pointer}
+.cp-reveal:hover{border-color:var(--accent);color:var(--tx)}
+.cp-a{margin-top:9px;font-size:12.5px;color:var(--mut);line-height:1.55;border-top:1px dashed var(--line2);padding-top:9px}
+.cp-a.cp-hidden{display:none}
+.nt-item{border:1px solid var(--line);border-radius:9px;padding:10px 13px;margin:8px 0;background:var(--panel2)}
+.nt-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.nt-kind{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 8px;border-radius:5px;background:var(--panel);border:1px solid var(--line2);color:var(--accent2)}
+.nt-ph{font-size:10.5px;color:var(--mut);background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:2px 7px}
+.nt-by{font-size:11px;color:var(--dim)}
+.nt-del{margin-left:auto;font:inherit;font-size:11px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:6px;padding:2px 9px;cursor:pointer}
+.nt-del:hover{border-color:#ff5c6c;color:#ff5c6c}
+.nt-body{font-size:12.5px;color:var(--tx);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.nt-add{display:flex;gap:8px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.nt-add select{font:inherit;font-size:12.5px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:8px 10px}
+.nt-add textarea{flex:1;min-width:200px;font:inherit;font-size:12.5px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:8px 10px;min-height:38px;resize:vertical}
+.ws-mode{font:inherit;font-size:11.5px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:7px;padding:5px 11px;cursor:pointer}
+.ws-mode:hover{border-color:var(--accent);color:var(--tx)}
+.rv-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding:2px 8px;border-radius:5px}
+.rv-draft{background:var(--panel);border:1px solid var(--line2);color:var(--mut)}
+.rv-needs-review{background:#2a1c10;color:#e9c89a;border:1px solid #4a3414}
+.rv-approved{background:#14322c;color:#5fe8c9;border:1px solid #1d4a40}
+.rv-returned{background:#331418;color:#ff9b9b;border:1px solid #4a1d24}
+.fdreview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.rv-cmt{font-size:12px;color:var(--mut);font-style:italic}
+.rv-sel{font:inherit;font-size:11.5px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:4px 7px}
+.rv-in{flex:1;min-width:140px;font:inherit;font-size:12px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);padding:5px 9px}
+.rv-save{font:inherit;font-size:11px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:6px;padding:4px 10px;cursor:pointer}
+.rv-save:hover{border-color:var(--accent);color:var(--tx)}
+.ff-bar{display:inline-flex;gap:5px;margin-left:10px;flex-wrap:wrap}
+.ff{font:inherit;font-size:11px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:14px;padding:3px 11px;cursor:pointer}
+.ff.on{border-color:var(--accent);color:var(--tx);background:var(--panel2)}
+#mto_gloss{display:none;position:fixed;inset:0;z-index:1000;background:rgba(10,8,12,.72);overflow:auto;padding:28px 14px}
+#mto_gloss .gl-wrap{max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#mto_gloss .gl-bar{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+#mto_gloss .gl-body{padding:8px 18px 20px}
+#mto_gloss .gl-item{padding:12px 0;border-bottom:1px solid var(--line)}
+#mto_gloss .gl-t{font-weight:650;font-size:13.5px;color:var(--accent2);margin-bottom:3px}
+#mto_gloss .gl-d{font-size:12.8px;color:var(--mut);line-height:1.55}
 .oa-warn b{color:#ffdca8}
 .oa-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .oa-ctl select,.oa-ctl button{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:8px 12px;cursor:pointer}
@@ -254,7 +305,20 @@ body.ws .controls{display:none}
 .ws-scope-row:last-child{border-bottom:none}
 .ws-scope-row .k{color:var(--mut);min-width:150px;text-transform:capitalize}
 .ws-scope-row .vv{color:var(--tx);min-width:0;word-break:break-word}
-.ws-plan{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.ws-plan{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ws-plan-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pg-toggle{font:inherit;font-size:11px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:6px;padding:3px 9px;cursor:pointer}
+.pg-toggle:hover{border-color:var(--accent);color:var(--tx)}
+.pg-wrap{margin:9px 0 2px}.pg-wrap.pg-collapsed{display:none}
+.pg-body{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 14px}
+.pg-row{display:flex;gap:12px;font-size:12.5px;margin:6px 0;line-height:1.55}
+.pg-k{flex:0 0 120px;color:var(--accent);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}
+.pg-v{flex:1;min-width:0;color:var(--mut);overflow-wrap:anywhere}
+.pg-v code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;color:var(--codetx)}
+.pg-row.pg-warn .pg-k{color:var(--arch)}.pg-row.pg-warn .pg-v{color:#e9c89a}
+.pg-ul{margin:0;padding-left:16px}.pg-ul li{margin:1px 0}.pg-v b{color:var(--tx)}.pg-v>div{margin:2px 0}
+.pg-open{color:var(--accent2);cursor:pointer;text-decoration:none}.pg-open:hover{text-decoration:underline}
+@media(max-width:620px){.pg-row{flex-direction:column;gap:2px}.pg-k{flex-basis:auto}}
 .ws-plan:last-child{border-bottom:none}
 .ws-plan .pt{font-weight:600;min-width:150px}
 .ws-plan .pph{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
@@ -348,6 +412,42 @@ body.ws .controls{display:none}
 .sc-st{font:inherit;font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;color:var(--tx);padding:4px 7px;align-self:center}
 .sc-ptool.st-Completed{opacity:.68}.sc-ptool.st-Skipped{opacity:.55}.sc-ptool.st-Blocked{border-color:#5a2a2a}
 .sc-shun{background:#2a0d0d;border:1px solid #6b1a1a;border-left:3px solid #ff7b7b;border-radius:10px;padding:12px 15px;margin:12px 0;color:#ffc9c9;font-size:12.8px;line-height:1.55}
+.sc-clar{background:var(--panel2);border:1px solid var(--line);border-left:3px solid #e7b98a;border-radius:9px;padding:10px 14px;margin-top:6px}
+.sc-exec{background:var(--panel2);border:1px solid var(--line);border-left:3px solid #d79a3a;border-radius:9px;padding:10px 14px;margin-top:6px}
+.sc-area{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;padding:11px 14px;margin:9px 0}
+.sc-area-held{border-left-color:#ff9b9b}
+.sc-area-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sc-area-name{font-size:13.6px;font-weight:650;color:var(--tx)}
+.sc-owasp{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent2);background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:2px 9px;white-space:nowrap}
+.sc-area-ch{margin-top:6px;font-size:12.6px;color:var(--mut)}.sc-area-ch b{color:var(--tx);font-size:11.5px}.sc-area-ch ul{margin:3px 0 0;padding-left:18px}.sc-area-ch li{margin:1px 0}
+.sc-area-t{margin-top:7px;font-size:12.4px;color:var(--mut)}.sc-area-t b{color:var(--tx);font-size:11.5px}
+.sc-area-note{margin-top:6px;font-size:11.8px;color:#e7b98a;line-height:1.45}
+.sc-area-auth{margin-top:6px;font-size:11.5px;color:#8fd19e;line-height:1.45}
+.sc-approach{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:9px;padding:10px 14px;margin:10px 0;font-size:12.8px;color:var(--mut);line-height:1.55}.sc-approach b{color:var(--tx)}
+.sc-authsum{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:4px 0 10px}
+details.sc-area-g{padding:0}details.sc-area-g>summary{list-style:none;cursor:pointer;padding:11px 14px}details.sc-area-g>summary::-webkit-details-marker{display:none}
+details.sc-area-g>summary .sc-area-h{margin:0}details.sc-area-g[open]>summary{border-bottom:1px solid var(--line)}
+.sc-g-body{padding:11px 14px}
+.sc-g-line{font-size:12.8px;color:var(--mut);margin:6px 0;line-height:1.5}.sc-g-line b{color:var(--tx)}
+.sc-g-why{color:#cdb4bd}.sc-g-next{color:#9fc7b0}
+.sc-steps{margin:9px 0 4px}.sc-steps-h{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--acc2);margin-bottom:5px}
+.sc-tier{border-radius:8px;padding:7px 11px;margin:5px 0;font-size:12.4px;border-left:3px solid var(--line2)}
+.sc-tier-h{font-weight:650;font-size:12px;margin-bottom:2px}.sc-tier ul{margin:2px 0 0;padding-left:18px;color:var(--mut)}.sc-tier li{margin:1px 0}
+.sc-tier.t-id{background:rgba(91,141,239,.08);border-left-color:#5b8def}.sc-tier.t-id .sc-tier-h{color:#8fb3f5}
+.sc-tier.t-val{background:rgba(47,158,95,.09);border-left-color:#2f9e5f}.sc-tier.t-val .sc-tier-h{color:#6cc292}
+.sc-tier.t-exp{background:rgba(215,154,58,.09);border-left-color:#d79a3a}.sc-tier.t-exp .sc-tier-h{color:#e8b04a}
+.sc-tier-cv{margin-top:5px;font-size:11.6px;color:#d8b48a;line-height:1.45}
+.sc-authbox{margin-top:9px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.sc-authbox-h{font-size:11.5px;font-weight:650;color:var(--tx);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.sc-al{font-size:11.8px;color:var(--mut);line-height:1.5;margin:3px 0;display:flex;gap:7px;align-items:baseline}
+.al{flex:none;font-size:9.5px;letter-spacing:.3px;text-transform:uppercase;font-weight:700;padding:1.5px 7px;border-radius:5px;white-space:nowrap}
+.al-roe{background:rgba(47,158,95,.16);color:#6cc292;border:1px solid #2f9e5f55}
+.al-cond{background:rgba(91,141,239,.16);color:#8fb3f5;border:1px solid #5b8def55}
+.al-rec{background:rgba(215,154,58,.16);color:#e8b04a;border:1px solid #d79a3a55}
+.al-clar{background:rgba(224,86,111,.16);color:#f090a0;border:1px solid #e0566f55}
+.al-safe{background:rgba(120,180,200,.14);color:#9fcfdd;border:1px solid #5aa6b955}
+.tcl{font-size:9px;letter-spacing:.2px;text-transform:uppercase;padding:0 5px;border-radius:4px;font-weight:700;vertical-align:middle}
+.tcl-passive{background:rgba(47,158,95,.14);color:#6cc292}.tcl-active{background:rgba(215,154,58,.14);color:#e8b04a}.tcl-aggressive{background:rgba(224,86,111,.16);color:#f090a0}
 .sc-shun b{color:#fff}
 .sc-upload{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);padding:8px 12px;cursor:pointer}
 .sc-upload:hover{border-color:var(--accent)}
@@ -422,6 +522,7 @@ nav.side a .st{color:var(--accent);font-weight:800}
       <div class="oa-head">Output Analyzer</div>
       <div class="oa-sub">Paste raw tool output — it's parsed <b>in your browser</b>, nothing is uploaded or stored. The analyzer points you at what's worth a closer look and how to confirm it.</div>
       <div class="oa-warn">⚠ <b>You are the final validator.</b> This flags leads and shows you how to verify them — it never decides that something is a real vulnerability. Always reproduce a finding by hand and judge its impact before reporting.</div>
+      <div id="oa_ctx" class="oa-ctx" style="display:none"></div>
       <div class="oa-ctl">
         <select id="oa_tool" aria-label="Tool"><option value="auto">Auto-detect</option></select>
         <button class="primary" id="oa_run" type="button">Analyze</button>
@@ -434,7 +535,7 @@ nav.side a .st{color:var(--accent);font-weight:800}
 
     <section id="scoper">
       <div class="oa-head">Engagement Scoper</div>
-      <div class="oa-sub">Paste the client's VAPT Request Form / ROE. The Scoper extracts the scope, flags what is and isn't authorized, and recommends a <b>scoped, ordered</b> toolset from the 46-tool library. It recommends and plans only — it never runs anything, and it never treats missing information as permission.</div>
+      <div class="oa-sub">Paste the client's VAPT Request Form / ROE. The Scoper extracts the scope, flags what is and isn't authorized, and recommends a <b>scoped, ordered</b> toolset from the toolkit library. It recommends and plans only — it never runs anything, and it never treats missing information as permission.</div>
       <div class="oa-warn">⚠ A plan is not permission. Every recommendation must be confirmed against the <b>signed ROE</b>, and testing must stay on the explicitly authorized targets. When anything is unclear, ask the engagement lead.</div>
       <div class="sc-box">
         <h4>1 · Paste the VAPT Request Form / ROE</h4>
@@ -467,6 +568,7 @@ nav.side a .st{color:var(--accent);font-weight:800}
     <div id="qa_primary">
       <div class="fgrid">
         <div class="frow"><label><b>*</b> Category</label><select id="f_cat"><option value="osint">OSINT &amp; Intel</option><option value="intel">Internet Intel</option><option value="fingerprint">Tech Fingerprinting</option><option value="easm">Attack Surface</option><option value="recon">Recon &amp; Enum</option><option value="webapp">Web App</option><option value="mobile">Mobile Security</option><option value="exploit">Exploitation</option><option value="creds">Passwords &amp; Creds</option><option value="cloud">Cloud</option><option value="ext">Browser &amp; Ext</option></select></div>
+        <div class="frow"><label>Output format <span class="fhint">how the Analyzer reads its output</span></label><select id="f_ofmt"><option value="">Auto / none</option><option value="host-list">Host / subdomain list</option><option value="url-list">URL list</option><option value="port-scan">Port / service scan</option><option value="http-probe">HTTP probe</option><option value="vuln-scan">Vuln scanner</option><option value="banner-osint">Banner OSINT</option><option value="secrets">Secret / dork finder</option><option value="generic">Generic (no structure)</option></select></div>
         <div class="frow"><label>Repo / URL</label><input id="f_repo" type="text" placeholder="https://github.com/owner/repo"></div>
       </div>
       <div class="frow"><label>Upload repo ZIP</label>
@@ -2261,16 +2363,211 @@ function oaKatana(text){
     note:'A crawl is an inventory of reachable endpoints. It tells you where to test, not what is broken.'};
 }
 
+function oaLooksLikeUrlList(text){
+  // Katana emits bare URLs, one per line (or JSON with an endpoint). Require a
+  // confident "mostly bare URLs" shape — a stray URL inside a log line is NOT Katana.
+  var lines=text.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+  if(lines.length<2)return false;
+  var urlLines=0;
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i];
+    if(/^https?:\/\/\S+$/i.test(l)){urlLines++;continue;}
+    if(l.charAt(0)==='{'&&/"(?:endpoint|url)"\s*:/.test(l)){urlLines++;continue;}
+  }
+  return urlLines>=3 && urlLines>=lines.length*0.7;
+}
 function oaDetect(text){
-  if(/Nmap scan report|PORT\s+STATE\s+SERVICE|^\s*\d+\/(tcp|udp)\s+open/mi.test(text))return 'nmap';
-  if(/"template-id"|\[(critical|high|medium|low|info)\]\s*\S*:?\/?\/?/i.test(text)&&!/\[Status:/i.test(text))return 'nuclei';
-  if(/\[Status:\s*\d+,\s*Size:/i.test(text))return 'ffuf';
+  // Conservative: match only strong, specific signatures; fall through to the
+  // generic scan when unsure. Never infer a parser from a stray URL (that mislabels
+  // OSINT/log output as a crawl). Order: most-specific signatures first.
+  // GUI/framework tools (Burp, Maltego, Frida, Metasploit) are never returned here.
+  if(/theHarvester|Coded by Christian Martorella|Edge-Security Research|\[!\]\s*Missing API key for|^\s*\[\*\]\s*Searching\s+\w+\.?\s*$|\[\*\]\s*No\s+(?:hosts|emails|IPs|people|LinkedIn)\s+(?:found|users found|links found)/mi.test(text))return 'theharvester';
+  if(/Nmap scan report|PORT\s+STATE\s+SERVICE|^\s*\d+\/(?:tcp|udp)\s+(?:open|filtered|closed)\b/mi.test(text))return 'nmap';
+  if(/\[Status:\s*\d+,\s*Size:\s*\d+,\s*Words:/i.test(text))return 'ffuf';
   if(/\(Status:\s*\d+\)|^Found:\s/mi.test(text))return 'gobuster';
-  if(/https?:\/\//i.test(text))return 'katana';
+  if(/^https?:\/\/\S+\s+\[\d{3}\]/mi.test(text))return 'http-probe';
+  if(/Discovered open port \d+\/(?:tcp|udp)\s+on|^Host:\s+\S+\s+\(\)\s+Ports:/mi.test(text))return 'port-scan';
+  if(/Detector Type\s*[:=]|RuleID\s*[:=]|Found (?:verified|unverified) result/i.test(text))return 'secrets';
+  if(/Nikto v|^\+\s+(?:OSVDB|Server:|Retrieved|Allowed HTTP|Target IP)|\[\+\]\s+WordPress|WPScan/mi.test(text))return 'vuln-scan';
+  if(/"template-id"|\]\s*\[(?:critical|high|medium|low|info)\]\s+https?:\/\//i.test(text))return 'nuclei';
+  if(oaLooksLikePortList(text))return 'port-scan';
+  if(oaLooksLikeUrlList(text))return 'katana';
+  if(oaLooksLikeHostList(text))return 'host-list';
   return '';
 }
+function oaPickParser(sel,text){
+  var key=sel==='auto'?oaDetect(text):sel;
+  if(OA.fns[key])return {fn:OA.fns[key]};
+  if(OA.familyFns[key])return {fn:OA.familyFns[key]};
+  if(sel!=='auto'){
+    if(OA.noStructured[sel]){var t0=oaAnyTool(sel);return {fn:function(t){return oaGeneric(t,(t0&&t0.name)||sel);},gui:true};}
+    var tool=oaAnyTool(sel);
+    var fam=(tool&&tool.ofmt&&OA.familyFns[tool.ofmt])?tool.ofmt:OA.toolFamily[sel];
+    if(fam&&OA.familyFns[fam])return {fn:OA.familyFns[fam]};
+    var nm=(tool&&tool.name)||sel;
+    return {fn:function(t){return oaGeneric(t,nm);}};
+  }
+  return {fn:function(t){return oaGeneric(t,'Output');}};
+}
 
-OA.fns={nmap:oaNmap,nuclei:oaNuclei,ffuf:oaFfuf,gobuster:oaGobuster,katana:oaKatana};
+/* Shared list of tool-infrastructure / data-source / search-engine domains.
+   These are services tools QUERY — never target assets. Reused by the theHarvester
+   parser now, and by engagement scope-validation (Phase 2) later. */
+OA.infraDomains=['projectdiscovery.io','robtex.com','crt.sh','virustotal.com','shodan.io','censys.io','edge-security.com','thc.org','leak-lookup.com','threatcrowd.org','hackertarget.com','certspotter.com','commoncrawl.org','alienvault.com','rapiddns.io','duckduckgo.com','baidu.com','yahoo.com','mojeek.com','gitlab.com','github.com','bing.com','google.com','fofa.info','zoomeye.org','netlas.io','fullhunt.io','securitytrails.com','dnsdumpster.com','hunter.io','intelx.io','onyphe.io','subdomain.center','waybackarchive.org','archive.org','bufferover.run','criminalip.io','dehashed.com','sherlockeye.io','hudsonrock.com','rocketreach.co','securityscorecard.com','builtwith.com','whoisxmlapi.com','tomba.io','venacus.com','windvane.io','pentest-tools.com','dns.projectdiscovery.io','freeapi.robtex.com'];
+function oaIsInfra(host){
+  host=String(host||'').toLowerCase().replace(/^www\./,'').split(':')[0];
+  for(var i=0;i<OA.infraDomains.length;i++){var d=OA.infraDomains[i];if(host===d||host.endsWith('.'+d))return true;}
+  return false;
+}
+function oaTheHarvester(text){
+  var lines=text.split(/\r?\n/);
+  var target='',missing=0,searched=0;
+  var buckets={hosts:[],ips:[],emails:[],people:[]};
+  var collecting=null;
+  for(var i=0;i<lines.length;i++){
+    var ln=lines[i].trim();
+    if(!ln){collecting=null;continue;}
+    var mt=ln.match(/\[\*\]\s*Target:\s*(\S+)/i); if(mt){target=mt[1];collecting=null;continue;}
+    if(/\[!\]\s*Missing API key for/i.test(ln)){missing++;collecting=null;continue;}
+    if(/\[\*\]\s*Searching\s+\w+/i.test(ln)){searched++;collecting=null;continue;}
+    if(/\[\*\]\s*No\s+[A-Za-z]/i.test(ln)&&/found/i.test(ln)){collecting=null;continue;}
+    var mfd=ln.match(/\[\*\]\s*([A-Za-z ]+?)\s+found:\s*\d*/i);
+    if(mfd){var nm=mfd[1].toLowerCase();collecting=nm.indexOf('host')>=0?'hosts':(nm.indexOf('ip')>=0?'ips':(nm.indexOf('email')>=0?'emails':((nm.indexOf('people')>=0||nm.indexOf('user')>=0)?'people':null)));continue;}
+    if(/^[-=]{3,}$/.test(ln)){continue;}
+    if(ln.charAt(0)==='['){collecting=null;continue;}
+    if(collecting){buckets[collecting].push(ln);continue;}
+  }
+  function uniq(a){var s={},o=[];a.forEach(function(x){x=String(x).trim();if(x&&!s[x]){s[x]=1;o.push(x);}});return o;}
+  var hosts=uniq(buckets.hosts.map(function(v){return String(v).split(/[\s:]/)[0];})).filter(function(h){return /\./.test(h)&&!oaIsInfra(h);});
+  var ips=uniq(buckets.ips).filter(function(p){return /^\d{1,3}(\.\d{1,3}){3}$/.test(p);});
+  var emails=uniq(buckets.emails).filter(function(e){return /@/.test(e)&&!oaIsInfra(e.split('@')[1]||'');});
+  var people=uniq(buckets.people);
+  var rows=[];
+  hosts.forEach(function(h){rows.push({cells:['host',h,'Discovered host — confirm it resolves and is in scope'],level:'med'});});
+  ips.forEach(function(p){rows.push({cells:['ip',p,'Discovered IP — confirm in authorized scope'],level:'med'});});
+  emails.forEach(function(e){rows.push({cells:['email',e,'Exposed email — user-enum / phishing context (if authorized)'],level:'lo'});});
+  people.forEach(function(p){rows.push({cells:['person',p,'Name/handle tied to the target'],level:'lo'});});
+  var found=hosts.length+ips.length+emails.length+people.length;
+  if(!found)rows.push({cells:['result','No hosts, IPs, emails or people returned','Likely a data-source/coverage gap — see the note below, not proof the target is clean'],level:'info'});
+  var flagged=[];
+  if(hosts.length||ips.length)flagged.push({level:'med',label:(hosts.length+ips.length)+' discovered host/IP asset(s)',
+    why:'theHarvester aggregated these from passive OSINT sources — they map the target footprint.',
+    validate:'Confirm each resolves and is explicitly inside the authorized scope before any active testing, then feed confirmed hosts to subdomain/DNS/port tooling.',
+    fp:'OSINT returns third-party, CDN, parked and out-of-scope hosts — a returned host is not automatically in scope.',
+    evidence:'List each asset with its in-scope status and how you confirmed it.'});
+  if(emails.length)flagged.push({level:'lo',label:emails.length+' exposed email address(es)',
+    why:'Emails support user-enumeration and social-engineering context, where authorized.',
+    validate:'Confirm each belongs to the target organization, not a data source or unrelated third party.',
+    fp:'Vendor/tool and mailing-list addresses commonly appear in OSINT output.',
+    evidence:'Record each address and where it was sourced.'});
+  if(missing>0)flagged.push({level:(found?'lo':'med'),label:'Coverage gap: '+missing+' source(s) skipped for missing API keys',
+    why:'theHarvester only queried the sources it had keys for. With '+missing+' skipped'+(found?'':' and nothing returned')+', "no results" here is a coverage limitation — not evidence the target has no exposed footprint.',
+    validate:'Add API keys for high-value sources (Shodan, VirusTotal, SecurityTrails, Censys, Hunter) and re-run before concluding the footprint is clean; cross-check with subfinder/amass and crt.sh.',
+    fp:'Reading an under-configured run as "nothing found" is a classic beginner mistake — absence of evidence here is not evidence of absence.',
+    evidence:'Note which sources ran versus were skipped, and re-run once keys are set.'});
+  var stats=[{k:'Target',v:target||'—'},{k:'Sources searched',v:searched},{k:'Sources skipped (no key)',v:missing},{k:'Hosts',v:hosts.length},{k:'IPs',v:ips.length},{k:'Emails',v:emails.length}];
+  return {tool:'theHarvester',headers:['Type','Value','Note'],rows:rows,flagged:flagged,stats:stats,
+    note:'theHarvester aggregates passive OSINT from many sources. Missing API keys reduce coverage — confirm every discovered asset is in the authorized scope, and never treat a key-limited run as proof that nothing is exposed. The projectdiscovery.io / robtex.com-style URLs in the log are theHarvester\u2019s own data sources, not target assets.'};
+}
+/* ---------- P5: deterministic format-family parsers ---------- */
+function oaLooksLikeHostList(text){
+  var lines=text.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+  if(lines.length<3)return false;var n=0;
+  for(var i=0;i<lines.length;i++){if(/^[a-z0-9_-]+(?:\.[a-z0-9_-]+)+\.[a-z]{2,}$/i.test(lines[i]))n++;}
+  return n>=3&&n>=lines.length*0.7;
+}
+function oaLooksLikePortList(text){
+  var lines=text.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+  if(lines.length<3)return false;var n=0;
+  for(var i=0;i<lines.length;i++){if(/^(?:(?:\d{1,3}\.){3}\d{1,3}|[a-z0-9.-]+\.[a-z]{2,}):\d{1,5}$/i.test(lines[i]))n++;}
+  return n>=3&&n>=lines.length*0.7;
+}
+function oaHostList(text){
+  var lines=text.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean),seen={},hosts=[];
+  lines.forEach(function(l){if(/^https?:/i.test(l))return;var m=l.match(/^([a-z0-9_-]+(?:\.[a-z0-9_-]+)+\.[a-z]{2,})/i);if(!m)return;var h=m[1].toLowerCase();if(seen[h])return;seen[h]=1;hosts.push(h);});
+  var rows=hosts.map(function(h){return {cells:[h,'Discovered host — confirm it resolves and is in scope'],level:'lo'};});
+  var flagged=hosts.length?[{level:'med',label:hosts.length+' discovered hostname(s)',
+    why:'A hostname list maps the target\u2019s surface, but each entry is a lead — not a live target and not necessarily in scope.',
+    validate:'Resolve each (DNS), confirm it is live (HTTP), and confirm it is inside the authorized scope before any testing. Watch for dev/staging and third-party hosts.',
+    fp:'Lists include wildcard artifacts, dead records, and shared/third-party infrastructure.',
+    evidence:'Record which hosts resolved, which were live, and each one\u2019s scope status.'}]:[];
+  return {tool:'Host list',headers:['Hostname','Note'],rows:rows,flagged:flagged,stats:[{k:'Unique hosts',v:hosts.length}],
+    note:'A subdomain/host list is a set of candidates. Confirm scope and liveness before testing — discovery is not authorization.'};
+}
+function oaUrlList(text){var r=oaKatana(text);r.tool='URL list';return r;}
+function oaPortList(text){
+  var lines=text.split(/\r?\n/),rows=[],seen={};
+  var risky={21:'FTP',23:'Telnet',25:'SMTP',110:'POP3',135:'MSRPC',139:'NetBIOS',445:'SMB',389:'LDAP',1433:'MSSQL',1521:'Oracle',2049:'NFS',2375:'Docker',3306:'MySQL',3389:'RDP',5432:'PostgreSQL',5900:'VNC',5985:'WinRM',6379:'Redis',9200:'Elasticsearch',11211:'Memcached',27017:'MongoDB'};
+  lines.forEach(function(ln){
+    ln=ln.trim();var host='',port='',m;
+    if((m=ln.match(/Discovered open port (\d+)\/(?:tcp|udp) on (\S+)/i))){port=m[1];host=m[2];}
+    else if((m=ln.match(/^Host:\s+(\S+).*Ports:\s+(\d+)/i))){host=m[1];port=m[2];}
+    else if((m=ln.match(/^(?:Open\s+)?((?:\d{1,3}\.){3}\d{1,3}|[a-z0-9.-]+\.[a-z]{2,})[:\s]+(\d{1,5})\b/i))){host=m[1];port=m[2];}
+    if(!host||!port)return;var k=host+':'+port;if(seen[k])return;seen[k]=1;
+    var r=risky[+port];rows.push({cells:[host,port,r||''],level:r?'hi':'lo'});
+  });
+  var hi=rows.filter(function(r){return r.level==='hi';});
+  var flagged=hi.length?[{level:'hi',label:hi.length+' sensitive service port(s) open',
+    why:'Ports like '+hi.slice(0,6).map(function(r){return r.cells[1]+' ('+r.cells[2]+')';}).join(', ')+' commonly expose management, database or legacy services.',
+    validate:'Connect to each by hand, grab the real banner/version, and confirm the service and its auth state before reporting.',
+    fp:'A port can be open yet gated at the app layer, honeypotted, or already hardened.',
+    evidence:'Save the host:port, the service banner, and the exact version string.'}]:[];
+  return {tool:'Port scan',headers:['Host','Port','Service'],rows:rows,flagged:flagged,stats:[{k:'Open ports',v:rows.length},{k:'Sensitive',v:hi.length}],
+    note:'Open \u2260 vulnerable. Each open port is a service to enumerate and confirm by hand.'};
+}
+function oaHttpLevel(st){if(st>=200&&st<300)return 'med';if(st===401||st===403)return 'med';return 'lo';}
+function oaHttpx(text){
+  var lines=text.split(/\r?\n/),rows=[];
+  lines.forEach(function(ln){
+    ln=ln.trim();if(!ln)return;var m=ln.match(/^(https?:\/\/\S+)\s+\[(\d{3})\](.*)$/);
+    if(!m){if(ln.charAt(0)==='{'){try{var j=JSON.parse(ln);if(j.url){rows.push({cells:[j.url,String(j.status_code||j.status||''),j.title||'',Array.isArray(j.tech)?j.tech.join(', '):(j.webserver||'')],level:oaHttpLevel(+j.status_code||0)});return;}}catch(e){}}return;}
+    var url=m[1],st=+m[2],tags=((m[3]||'').match(/\[([^\]]*)\]/g)||[]).map(function(x){return x.slice(1,-1);});
+    rows.push({cells:[url,String(st),tags[0]||'',tags.slice(1).join(', ')],level:oaHttpLevel(st)});
+  });
+  var interesting=rows.filter(function(r){return /admin|login|dashboard|jenkins|grafana|api|\.git|actuator|phpmyadmin|portal|swagger/i.test(r.cells[0]+' '+r.cells[2]);});
+  var gated=rows.filter(function(r){return r.cells[1]==='401'||r.cells[1]==='403';});
+  var flagged=[];
+  if(interesting.length)flagged.push({level:'med',label:interesting.length+' interesting live surface(s)',why:'Admin/API/VCS/dashboard endpoints are the high-value surface to test first.',validate:'Open each, check whether it requires auth, and whether it exposes data or actions it should not.',fp:'A link to /admin that returns a login page is expected — the finding would be unauthenticated access.',evidence:'Record the URL, status, title, and what was reachable.'});
+  if(gated.length)flagged.push({level:'lo',label:gated.length+' gated endpoint(s) (401/403)',why:'Access-controlled endpoints are candidates for auth-bypass and forced-browsing tests.',validate:'Test for auth bypass / IDOR only within scope; 401/403 alone is the control working.',fp:'403 on a known path is expected behaviour, not a finding.',evidence:'Record the URL and the exact response.'});
+  return {tool:'httpx',headers:['URL','Status','Title','Tech'],rows:rows,flagged:flagged,stats:[{k:'Live hosts',v:rows.length},{k:'Interesting',v:interesting.length},{k:'Gated',v:gated.length}],
+    note:'A live host is attack surface, not a vulnerability. Prioritise admin/API surfaces; confirm issues by hand.'};
+}
+function oaVuln(text){
+  var lines=text.split(/\r?\n/),rows=[];
+  lines.forEach(function(ln){var s=ln.trim();if(!s)return;var m=s.match(/^\+\s+(.*)$/)||s.match(/^\[[+!]\]\s+(.*)$/);if(!m)return;var msg=m[1];
+    var hi=/vulnerab|cve-\d{4}-\d+|exploit|outdated|default (file|account|cred)|exposed|disclosure|injection|traversal/i.test(msg);
+    rows.push({cells:[msg.length>180?msg.slice(0,177)+'\u2026':msg],level:hi?'hi':'lo'});});
+  var hi=rows.filter(function(r){return r.level==='hi';});
+  var flagged=hi.length?[{level:'hi',label:hi.length+' noteworthy scanner line(s)',why:'These lines mention vulnerabilities, CVEs, outdated software or exposures — candidate findings.',validate:'Reproduce each condition by hand against the authorized target and judge real impact; scanner text is a lead, not proof.',fp:'Signature scanners flag version banners, default pages and generic notes that are not exploitable here.',evidence:'Save the exact line, the request/response behind it, and the target URL.'}]:[];
+  return {tool:'Vuln scan',headers:['Scanner line'],rows:rows,flagged:flagged,stats:[{k:'Lines',v:rows.length},{k:'Noteworthy',v:hi.length}],
+    note:'A signature match is a lead. Reproduce and judge impact by hand before reporting.'};
+}
+function oaBanner(text){
+  var toks=text.match(/https?:\/\/[^\s"'<>]+|\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b|\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b|\b\d{1,3}(?:\.\d{1,3}){3}\b/ig)||[];
+  var hosts={},emails={},ips={};
+  toks.forEach(function(t){t=t.toLowerCase();if(/@/.test(t)){if(!oaIsInfra(t.split('@')[1]))emails[t]=1;return;}if(/^\d{1,3}(\.\d{1,3}){3}$/.test(t)){ips[t]=1;return;}var h=oaScopeHost(t);if(h&&/\./.test(h)&&!oaIsInfra(h))hosts[h]=1;});
+  var H=Object.keys(hosts),E=Object.keys(emails),I=Object.keys(ips),rows=[];
+  H.forEach(function(h){rows.push({cells:['host',h,'Confirm in scope'],level:'lo'});});
+  E.forEach(function(e){rows.push({cells:['email',e,'User-enum / phishing context'],level:'lo'});});
+  I.forEach(function(p){rows.push({cells:['ip',p,'Confirm in scope'],level:'lo'});});
+  if(!rows.length)rows.push({cells:['result','No target assets extracted','Review the raw output yourself'],level:'info'});
+  var flagged=(H.length+E.length+I.length)?[{level:'lo',label:(H.length+E.length+I.length)+' discovered asset(s)',why:'Banner OSINT aggregates hosts, emails and IPs tied to the target.',validate:'Confirm each belongs to the target and is in scope before any testing.',fp:'Aggregators return third-party, data-source and unrelated assets.',evidence:'List assets with scope status.'}]:[];
+  return {tool:'OSINT',headers:['Type','Value','Note'],rows:rows,flagged:flagged,stats:[{k:'Hosts',v:H.length},{k:'Emails',v:E.length},{k:'IPs',v:I.length}],
+    note:'Aggregated OSINT — confirm every discovered asset is in the authorized scope; data-source/tool hosts are filtered out, not target assets.'};
+}
+function oaSecrets(text){
+  var lines=text.split(/\r?\n/),rows=[],n=0,rules=/(Detector Type|RuleID|Rule|Description)\s*[:=]\s*(.+)/i;
+  lines.forEach(function(ln){var s=ln.trim();if(!s)return;var m=s.match(rules);
+    if(m){n++;rows.push({cells:[(m[2]||'').slice(0,120),'[secret value redacted \u2014 verify liveness]'],level:'hi'});return;}
+    if(/Found (verified|unverified) result|secret detected|potential secret/i.test(s)){n++;rows.push({cells:[s.slice(0,120),'[secret value redacted]'],level:'hi'});}});
+  var flagged=n?[{level:'hi',label:n+' potential secret(s) flagged',why:'The scanner matched patterns for credentials, keys or tokens.',validate:'Confirm each is a real, live, non-revoked secret before treating it as a finding. NEVER paste the secret into notes or a report — record only that it was confirmed, redacted.',fp:'Scanners flag example/dummy keys, rotated values and test fixtures.',evidence:'Record where it appeared, the rule that fired, and how you confirmed it is live — redacted.'}]:[];
+  return {tool:'Secret scan',headers:['Rule / match','Value'],rows:rows,flagged:flagged,stats:[{k:'Potential secrets',v:n}],
+    note:'Secret matches are leads. Verify liveness by hand and never store the secret value.'};
+}
+OA.familyFns={'host-list':oaHostList,'url-list':oaUrlList,'port-scan':oaPortList,'http-probe':oaHttpx,'vuln-scan':oaVuln,'banner-osint':oaBanner,'secrets':oaSecrets};
+OA.toolFamily={subfinder:'host-list',assetfinder:'host-list',findomain:'host-list',amass:'host-list',puredns:'host-list',shuffledns:'host-list',ctfr:'host-list',dnsx:'host-list',gau:'url-list',waybackurls:'url-list',hakrawler:'url-list',gospider:'url-list',gauplus:'url-list',naabu:'port-scan',masscan:'port-scan',rustscan:'port-scan',httpx:'http-probe',httprobe:'http-probe',nikto:'vuln-scan',wpscan:'vuln-scan',spiderfoot:'banner-osint','recon-ng':'banner-osint',reconng:'banner-osint',trufflehog:'secrets',gitleaks:'secrets',gitdorker:'secrets'};
+OA.noStructured={burpsuite:1,burp:1,maltego:1,frida:1,objection:1,metasploit:1,msfconsole:1,beef:1,mobsf:1};
+OA.fns={nmap:oaNmap,nuclei:oaNuclei,ffuf:oaFfuf,gobuster:oaGobuster,katana:oaKatana,theharvester:oaTheHarvester};
 OA.samples={
   nmap:'Nmap scan report for scanme.example.com (10.10.10.5)\nHost is up (0.012s latency).\nPORT     STATE SERVICE      VERSION\n21/tcp   open  ftp          vsftpd 2.3.4\n22/tcp   open  ssh          OpenSSH 8.2p1 Ubuntu\n80/tcp   open  http         nginx 1.18.0\n445/tcp  open  microsoft-ds Samba smbd 4.6.2\n3306/tcp open  mysql        MySQL 5.7.33\n8080/tcp open  http-proxy   Apache Tomcat 9.0.30',
   nuclei:'[tech-detect:nginx] [http] [info] https://target.example.com\n[http-missing-security-headers] [http] [info] https://target.example.com\n[CVE-2021-41773] [http] [critical] https://target.example.com/cgi-bin/\n[apache-version] [http] [low] https://target.example.com\n[git-config] [http] [medium] https://target.example.com/.git/config',
@@ -2408,27 +2705,85 @@ function oaRender(res,auto){
   h+='<div class="oa-warn" style="margin-top:16px">Reminder: the heuristic is a <b>hint</b>, not a decision. Nothing here is a confirmed true or false positive until you reproduce it by hand and judge the impact. <b>You make the call.</b></div>';
   return h;
 }
+/* ---------- P2: engagement context + deterministic scope validation ---------- */
+OA.ctx=null;
+function oaScopeParse(scope){
+  scope=scope||{};
+  var pd=scope['primary domain']||'';
+  var url=scope['target url']||scope['url']||'';
+  var ip=scope['ip address/range']||scope['ip']||'';
+  if(!pd&&url){try{pd=new URL(/^https?:\/\//.test(url)?url:'https://'+url).hostname;}catch(e){var m=String(url).match(/[a-z0-9.-]+\.[a-z]{2,}/i);pd=m?m[0]:'';}}
+  pd=String(pd).toLowerCase().replace(/^www\./,'').split('/')[0];
+  var urlHost='';if(url){try{urlHost=new URL(/^https?:\/\//.test(url)?url:'https://'+url).hostname.toLowerCase();}catch(e){}}
+  return {domain:pd,urlHost:urlHost.replace(/^www\./,''),ip:String(ip).trim().split('/')[0]};
+}
+function oaScopeHost(asset){
+  var h=String(asset||'').toLowerCase().trim();
+  if(/^https?:\/\//.test(h)){try{h=new URL(h).hostname;}catch(e){h=h.replace(/^https?:\/\//,'').split(/[\/:?#]/)[0];}}
+  return h.replace(/^www\./,'').split(':')[0];
+}
+function oaScopeCheck(asset,sc){
+  var host=oaScopeHost(asset);if(!host)return 'unknown';
+  var isIp=/^\d{1,3}(\.\d{1,3}){3}$/.test(host);
+  if(isIp){if(sc.ip&&host===sc.ip)return 'in';if(typeof oaIsInfra==='function'&&oaIsInfra(host))return 'infra';return sc.ip?'out':'unknown';}
+  if(sc.domain&&(host===sc.domain||host.endsWith('.'+sc.domain)))return 'in';
+  if(sc.urlHost&&host===sc.urlHost)return 'in';
+  if(typeof oaIsInfra==='function'&&oaIsInfra(host))return 'infra';
+  return (sc.domain||sc.urlHost||sc.ip)?'out':'unknown';
+}
+function oaScopeAudit(res,scope){
+  var sc=oaScopeParse(scope);
+  if(!sc.domain&&!sc.urlHost&&!sc.ip)return null;
+  var out={},infra={};
+  (res.rows||[]).forEach(function(r){(r.cells||[]).forEach(function(c){
+    var toks=String(c||'').match(/https?:\/\/[^\s"'<>]+|\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b|\b\d{1,3}(?:\.\d{1,3}){3}\b/ig)||[];
+    toks.forEach(function(tok){var v=oaScopeCheck(tok,sc);var host=oaScopeHost(tok);if(v==='out')out[host]=1;else if(v==='infra')infra[host]=1;});
+  });});
+  return {out:Object.keys(out),infra:Object.keys(infra),sc:sc};
+}
+function oaCtxBanner(){
+  var el=document.getElementById('oa_ctx');if(!el)return;
+  if(!OA.ctx){el.style.display='none';el.innerHTML='';return;}
+  var c=OA.ctx,sc=oaScopeParse(c.scope);
+  el.style.display='block';
+  el.innerHTML='<span class="oa-ctx-b">Engagement</span> '+oaEsc(c.eid)+(c.engName?' · '+oaEsc(c.engName):'')
+    +(sc.domain?' · scope <b>'+oaEsc(sc.domain)+'</b>':'')+(c.phase?' · phase <b>'+oaEsc(c.phase)+'</b>':'')
+    +(c.tool?' · tool <b>'+oaEsc(c.tool)+'</b>':'')+' <a class="oa-ctx-x" id="oa_ctx_clear">use standalone ✕</a>';
+  var x=document.getElementById('oa_ctx_clear');if(x)x.onclick=function(){OA.ctx=null;oaCtxBanner();};
+}
 function oaRun(){
   const sel=document.getElementById('oa_tool').value;
   const text=document.getElementById('oa_in').value;
   const out=document.getElementById('oa_out');
   if(!text.trim()){out.innerHTML='<p style="color:var(--dim)">Paste some output first.</p>';return;}
-  const key=sel==='auto'?oaDetect(text):sel;
-  let res;try{
-    if(OA.fns[key]){res=OA.fns[key](text);}
-    else{res=oaGeneric(text,sel==='auto'?'Output':(oaAnyTool(sel).name||sel));}
-  }catch(e){out.innerHTML='<div class="oa-warn">Parse error: '+oaEsc(e.message)+'. Check the format or pick the tool manually.</div>';return;}
-  if(!res.rows.length){out.innerHTML='<div class="oa-warn">No parseable or noteworthy lines found'+(res.generic?'':(' for <b>'+oaEsc(res.tool)+'</b>'))+'. Paste the raw tool output, or pick a different tool.</div>';return;}
+  const pick=oaPickParser(sel,text);
+  let res;try{res=pick.fn(text);}catch(e){out.innerHTML='<div class="oa-warn">Parse error: '+oaEsc(e.message)+'. Check the format or pick the tool manually.</div>';return;}
+  if(pick.gui&&res){res.note=(res.note?res.note+' ':'')+'This is an interactive/GUI tool with no single text output — generic scan only; review every line yourself.';}
+  if(!res.rows.length){out.innerHTML='<div class="oa-warn">No parseable or noteworthy lines found'+(res.generic?'':(' for <b>'+oaEsc(res.tool)+'</b>'))+'. Paste the raw tool output, or pick a different tool.</div>';oaCtxBanner();return;}
+  // P2: scope audit when launched inside an engagement (deterministic; flags only, never auto-expands)
+  if(OA.ctx&&OA.ctx.scope){
+    var audit=oaScopeAudit(res,OA.ctx.scope);res._audit=audit;
+    if(audit&&audit.out.length){res.flagged.unshift({level:'hi',label:audit.out.length+' asset(s) OUTSIDE the authorized scope',
+      why:'These appeared in the output but are not within the engagement scope ('+(audit.sc.domain||audit.sc.ip||'the authorized target')+'). Testing them is not authorized.',
+      validate:'Do NOT test these. Confirm scope with the engagement lead — only assets explicitly in the signed ROE are in bounds.',
+      fp:'Tools legitimately contact out-of-scope hosts (redirects, CDNs, analytics). Appearing in output is never authorization.',
+      evidence:'Out of scope: '+audit.out.slice(0,20).join(', ')});}
+    if(audit&&audit.infra.length){res.flagged.push({level:'info',label:audit.infra.length+' tool-infrastructure / data-source host(s)',
+      why:'Hosts like '+audit.infra.slice(0,6).join(', ')+' are services the tool itself queries — not assets of your target.',
+      validate:'Ignore these as target assets.',fp:'Expected in OSINT/recon output.',evidence:'No action needed.'});}
+  }
+  res._ctx=OA.ctx;
   res.rows.forEach(function(r){r._v=oaVerdict(res.tool,r);});
   OA.current=res;OA.marks={};
   out.innerHTML=oaRender(res,sel==='auto');
+  oaCtxBanner();
   oaFillEngPicker();
 }
 function oaFillEngPicker(){
   var sel=document.getElementById('oa_eng');if(!sel||!window.wsGetEngagements)return;
   window.wsGetEngagements().then(function(list){
     var s=document.getElementById('oa_eng');if(!s)return;
-    var cur=s.value;
+    var cur=s.value||(OA.ctx&&OA.ctx.eid)||'';
     s.innerHTML='<option value="">— pick an engagement —</option>'+(list||[]).map(function(e){return '<option value="'+oaEsc(e.id)+'">'+oaEsc(e.id+' · '+e.name)+'</option>';}).join('');
     if(cur)s.value=cur;
     if(!list||!list.length){var n=document.getElementById('oa_save_fnote');if(n)n.textContent='No engagements yet — create one in the Engagements tab first.';}
@@ -2436,18 +2791,20 @@ function oaFillEngPicker(){
 }
 function oaSaveFlags(btn){
   var res=OA.current;if(!res||!res.flagged||!res.flagged.length)return;
-  var sel=document.getElementById('oa_eng');var eid=sel?sel.value:'';
+  var sel=document.getElementById('oa_eng');var eid=(sel&&sel.value)||(OA.ctx&&OA.ctx.eid)||'';
   var note=document.getElementById('oa_save_fnote');
   if(!eid){if(note)note.textContent='Pick an engagement first.';return;}
   if(!window.wsAddFinding)return;
   var sevMap={hi:'H',med:'M',lo:'L',info:'INFO'};
+  var ph=(OA.ctx&&OA.ctx.phase)||'';var tool=(OA.ctx&&OA.ctx.tool)||res.tool||'';
+  var saveable=res.flagged.filter(function(fl){return fl.level!=='info';}); // info notes aren't findings
   btn.disabled=true;btn.textContent='Saving…';
-  var tasks=res.flagged.map(function(fl){return window.wsAddFinding(eid,{
-    title:fl.label,source:res.tool,severity:sevMap[fl.level]||'M',verdict:'NV',affected:'',
-    evidence:fl.label,notes:'Why: '+fl.why+'  |  Validate: '+fl.validate+'  |  FP check: '+fl.fp});});
+  var tasks=saveable.map(function(fl){return window.wsAddFinding(eid,{
+    title:fl.label,source:res.tool,severity:sevMap[fl.level]||'M',verdict:'NV',affected:'',phase:ph,tool:tool,
+    evidence:fl.label,notes:'Why: '+fl.why+'  |  Validate: '+fl.validate+(fl.fp?'  |  FP check: '+fl.fp:'')});});
   Promise.all(tasks).then(function(rs){
     var ok=rs.filter(Boolean).length;
-    btn.disabled=false;btn.textContent='Save '+res.flagged.length+' as findings';
+    btn.disabled=false;btn.textContent='Save '+saveable.length+' as findings';
     if(note)note.textContent=ok+' finding'+(ok===1?'':'s')+' saved to '+eid+' — open the Engagements tab to triage.';
   });
 }
@@ -2474,6 +2831,25 @@ OA.phaseObjective={recon:'Map the public footprint and gather OSINT on the autho
 OA.phaseAuthNote={subenum:'Discovery only — do not test any discovered subdomain until it is confirmed in the authorized scope.',crawl:'Stay on the authorized host; a discovered path is not authorization to attack it.',portscan:'Scan only the authorized host/IP — do not expand to the surrounding subnet.',dns:'Query only the authorized domain.',content:'Active content discovery is high-volume — confirm it is authorized and agree rate limits/timing with the engagement lead.'};
 OA.phaseValidation={portscan:'Open ports/versions are leads, not findings — confirm the service and version by hand before reporting.',httpprobe:'A live host is a surface, not a vuln.',content:'A 200/403 is a discovered path, not a confirmed issue — verify it is real content, not a soft-404.',crawl:'A crawled parameter is a test candidate, not a finding until you prove the behaviour.',subenum:'Confirm each host resolves and is in scope before any testing.'};
 OA.primary={recon:'theharvester',person:'sherlock',metadata:'exiftool',secrets:'gitdorker',subenum:'subfinder',dns:'dnsx',portscan:'nmap',httpprobe:'httpx',screenshot:'gowitness',crawl:'katana',content:'ffuf',cloud:'cloud_enum'};
+/* P1: the three teaching fields the guided card still needed (deterministic methodology notes) */
+OA.phaseLook={recon:'Names, emails, subdomains, technologies and leaked references tied to the target — and anything unexpectedly public.',person:'Account handles, reused usernames, breach exposure and role/contact details for named individuals in scope.',metadata:'Usernames, software versions, internal paths and emails embedded in document metadata.',secrets:'Exposed credentials, API keys, internal URLs and source code in public repos or dork results.',subenum:'Hostnames under the authorized domain — note which are live, which are dev/staging, and which look forgotten.',dns:'Record types, CNAME chains (takeover candidates), mail/SPF records and anything pointing to third-party infra.',portscan:'Unexpected open ports, service versions (CVE leads), management interfaces and end-of-life software.',httpprobe:'Which hosts serve live apps, their status codes, titles and detected technologies.',screenshot:'Login panels, default/placeholder pages, dashboards and visibly forgotten or broken apps.',crawl:'Reachable paths, parameters (injection candidates), API endpoints and JS files worth reviewing.',content:'Unlinked directories/files, backups, VCS folders and admin paths the site did not link to.',cloud:'Public buckets, blobs and cloud endpoints — and whether any expose data or are writable.'};
+OA.phaseExpect={recon:'A list of domains, hosts, emails and tech — mostly leads to confirm, not findings.',person:'A set of handles/emails and any breach hits — context for later phases, not vulnerabilities.',metadata:'A handful of metadata fields; often nothing sensitive — absence is normal.',secrets:'Repo/dork hits to verify by hand; most are stale or false matches.',subenum:'A deduplicated hostname list; many will not resolve or will be out of scope.',dns:'Resolved records and CNAMEs; takeover candidates are leads, not confirmed issues.',portscan:'An open-port/service inventory per host — the attack surface, not findings in themselves.',httpprobe:'A live-host list with status/title/tech — a surface map.',screenshot:'A gallery of page screenshots to triage visually.',crawl:'A URL/parameter inventory — test candidates, not vulnerabilities.',content:'A list of discovered paths with status codes — verify each is real content, not a soft-404.',cloud:'A list of cloud assets and their access state.'};
+/* P3: one short knowledge check per phase — reinforce judgment, never block testing */
+OA.checkpoints={
+  recon:{q:'Why is a domain or email found during OSINT not automatically "in scope" to test?',a:'OSINT surfaces assets that may belong to third parties, other business units, or sit outside the authorized boundary. Only assets explicitly listed in the signed ROE may be tested — discovery is never authorization.'},
+  person:{q:'Why handle breach / OSINT data about a named person with extra care?',a:'It is personal data. Use it only within the ROE and privacy constraints, never store raw credentials, and act on it only where social or authentication testing is explicitly authorized.'},
+  metadata:{q:'Document metadata reveals an internal username and software version. Is that a vulnerability?',a:'By itself, no — it is information disclosure that aids later phases (user enumeration, CVE research). Report it in context, not as a standalone critical issue.'},
+  secrets:{q:'A dork hit shows what looks like an API key in a public repo. What must you do before reporting it?',a:'Confirm it is a real, live, non-revoked credential (not a placeholder, example or rotated value) — and never paste the secret itself into notes or reports; record that it was confirmed, redacted.'},
+  subenum:{q:'You discovered 40 subdomains. Why can you not start testing them immediately?',a:'A discovered subdomain is a lead, not a target. Each must be confirmed to resolve, be live, and be within the authorized scope before any active testing — and some may be shared or third-party infrastructure.'},
+  dns:{q:'A subdomain CNAMEs to an unclaimed cloud service. Why validate before reporting a takeover?',a:'A dangling CNAME is a strong lead, but you must confirm the target is actually registrable and that claiming it would serve content for that subdomain — DNS records alone can mislead.'},
+  portscan:{q:'Why does an open port not automatically mean the service is vulnerable?',a:'An open port only means a service is listening. Whether it is vulnerable depends on the version, configuration, authentication and patch level — all of which must be confirmed by hand before reporting.'},
+  httpprobe:{q:'A host returns HTTP 200. Is that a finding?',a:'No. A live host is attack surface, not a vulnerability. The finding would be something specific it exposes or mishandles, confirmed manually.'},
+  screenshot:{q:'A screenshot shows a login panel. What is the right next step?',a:'Note it as surface, then move to authorized testing (default credentials, auth flaws) only if it is in scope. The panel itself is not a finding.'},
+  crawl:{q:'The crawler found a parameter like ?id=5. Why is that not yet a SQL-injection finding?',a:'A parameter is a test candidate. You must deliberately test it (only if authorized) and reproduce an actual injection before it is a finding — its presence alone proves nothing.'},
+  content:{q:'Content discovery returned /admin with status 403. What have you actually found?',a:'That a path exists and is access-controlled. 403 is the control working. A finding would be unauthenticated access or a bypass — not the existence of the path.'},
+  cloud:{q:'A storage bucket is listed. Why not immediately download its contents?',a:'Listing is reconnaissance; downloading or exfiltrating data may exceed authorization and harm the client. Confirm the access state passively and act only within the ROE.'}
+};
+OA.phaseNext={recon:'Feed confirmed domains/hosts into subdomain enumeration and DNS.',person:'Use confirmed handles/emails only where the ROE authorizes social or auth testing.',metadata:'Carry any usernames/versions into credential and CVE research.',secrets:'Validate each hit by hand; report only confirmed, live exposure.',subenum:'Resolve the list (DNS), then probe which are live (HTTP).',dns:'Probe resolved hosts with HTTP and flag takeover candidates for manual checks.',portscan:'Enumerate each interesting service by hand and research versions for CVEs.',httpprobe:'Screenshot and crawl the live hosts; prioritise admin/API surfaces.',screenshot:'Open the interesting apps and start manual testing within scope.',crawl:'Pick parameters/endpoints and test them deliberately (SQLi/XSS/IDOR/SSRF) only if authorized.',content:'Open each discovered path and judge whether it exposes something it should not.',cloud:'Confirm access on each asset by hand; never write to or exfiltrate from it without authorization.'};
 function oaCleanVal(v){if(v==null)return '';v=String(v).replace(/\[([^\]]*)\]\(([^)]+)\)/g,'$2').replace(/<\/?[^>]+>/g,'').replace(/\*\*/g,'').trim();if(/^(n\/?a|tbd|none|-|–|—|\.|)$/i.test(v))return '';return v;}
 function oaLabelKey(cell){const c=String(cell).toLowerCase();for(const k in OA.LABELS){if(OA.LABELS[k].some(function(v){return c.indexOf(v)>=0;}))return k;}return null;}
 function oaSplitRow(line){return line.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(function(c){return c.trim();});}
@@ -2533,7 +2909,15 @@ function oaRoeExtractUI(){
   h+=oaFieldHtml('Shunning concludes test?',oaSel('shunning',OA.YNU,oaMatchOpt(f.shunning,OA.YNU)));
   h+=oaFieldHtml('Security app deployed',oaTxt('secApp',f.secApp));
   h+='</div>';
+  var _cls=oaClassifyApp(f,'');OA.eng.appWhy=_cls.why;
+  h+='<div class="sc-field"><label>Application type(s) — tick all that apply</label><div class="sc-allow">';
+  OA.APPTYPES.forEach(function(o){var on=_cls.domains.indexOf(o)>=0;h+='<label class="sc-opt"><input type="checkbox" class="f_domain" value="'+oaEsc(o)+'"'+(on?' checked':'')+'> '+oaEsc(o)+'</label>';});
+  h+='</div><div class="sc-h" style="margin-top:3px">Auto-detected ('+oaEsc(_cls.why)+') — <b>confirm or correct</b>. Multi-component apps (e.g. Web + API) can tick more than one. This drives the whole methodology.</div></div>';
+  h+='<div class="sc-field"><label>Application functionality (inferred — confirm)</label><div class="sc-allow">';
+  OA.FUNCTAGS.forEach(function(t){var on=_cls.tags.indexOf(t.id)>=0;h+='<label class="sc-opt"><input type="checkbox" class="f_func" value="'+oaEsc(t.id)+'"'+(on?' checked':'')+'> '+oaEsc(t.label)+'</label>';});
+  h+='</div><div class="sc-h" style="margin-top:3px">Functionality tailors the testing foci (e.g. student records, payments, file upload). Tick what the app actually does.</div></div>';
   h+='<div class="sc-field"><label>Website description</label><textarea data-ek="desc" class="sc-ta">'+oaEsc(f.desc||'')+'</textarea></div>';
+  h+='<div class="sc-field"><label>Scope exclusions / prohibited activities (from the ROE)</label><textarea data-ek="exclusions" class="sc-ta" placeholder="e.g. no denial of service, no social engineering, payment gateway excluded…">'+oaEsc(f.exclusions||'')+'</textarea></div>';
   h+='<div class="sc-field"><label>Allowed during penetration testing</label><div class="sc-allow">';
   OA.ALLOW.forEach(function(o){h+='<label class="sc-opt"><input type="checkbox" class="f_allow" value="'+oaEsc(o)+'"'+(ag[o]?' checked':'')+'> '+oaEsc(o)+'</label>';});
   h+='</div><div class="sc-h">Only what the ROE explicitly permits. Anything not ticked is treated as <b>not authorized</b>.</div></div>';
@@ -2543,7 +2927,7 @@ function oaRoeExtractUI(){
   box.innerHTML=h;box.style.display='block';
   if(note)note.textContent=text.trim()?'Extracted from the pasted ROE — correct anything the parser misread, then generate the plan.':'No ROE pasted — fill the fields in manually, then generate the plan.';
 }
-function oaReadFields(){const f={};document.querySelectorAll('#roe_fields [data-ek]').forEach(function(el){f[el.dataset.ek]=(el.value||'').trim();});const a={};document.querySelectorAll('#roe_fields .f_allow:checked').forEach(function(cb){a[cb.value]=1;});f.allowedSet=a;return f;}
+function oaReadFields(){const f={};document.querySelectorAll('#roe_fields [data-ek]').forEach(function(el){f[el.dataset.ek]=(el.value||'').trim();});const a={};document.querySelectorAll('#roe_fields .f_allow:checked').forEach(function(cb){a[cb.value]=1;});f.allowedSet=a;f.appDomains=Array.prototype.map.call(document.querySelectorAll('#roe_fields .f_domain:checked'),function(cb){return cb.value;});f.funcTags=Array.prototype.map.call(document.querySelectorAll('#roe_fields .f_func:checked'),function(cb){return cb.value;});return f;}
 function oaLoadPdfjs(){return new Promise(function(res,rej){if(window.pdfjsLib){res(window.pdfjsLib);return;}const s=document.createElement('script');s.src='vendor/pdfjs/pdf.min.js';s.onload=function(){if(window.pdfjsLib){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js';}catch(e){}res(window.pdfjsLib);}else rej('PDF reader unavailable');};s.onerror=function(){rej('PDF reader could not load (offline build missing)');};document.head.appendChild(s);});}
 function oaReadPdf(file){return oaLoadPdfjs().then(function(lib){return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise.then(function(pdf){const tasks=[];for(let p=1;p<=pdf.numPages;p++){tasks.push(pdf.getPage(p).then(function(pg){return pg.getTextContent().then(function(tc){let t='';tc.items.forEach(function(it){t+=it.str;t+=it.hasEOL?'\n':' ';});return t;});}));}return Promise.all(tasks).then(function(a){return a.join('\n');});});});});}
 function oaRoeFile(e){
@@ -2560,6 +2944,424 @@ function oaRoeFile(e){
   e.target.value='';
 }
 function oaAz(status){const m={ok:'az-ok',no:'az-no',prohib:'az-prohib',clar:'az-clar',na:'az-na'};const n={ok:'Authorized',no:'Not authorized',prohib:'Prohibited',clar:'Needs clarification',na:'N/A'};return '<span class="az '+m[status]+'">'+n[status]+'</span>';}
+// ============ Scoper v2: engagement-specific VAPT plan ============
+OA.APPTYPES=['Web','API','Mobile','Infrastructure'];
+// Functionality tags — deterministic keyword rules; shown as inferred chips the tester confirms.
+OA.FUNCTAGS=[
+  {id:'auth',label:'Authentication / login',kw:/\b(login|logon|sign[-\s]?in|authenticat|sso|oauth|saml|account|register)\b/,note:'Login present — emphasise authentication & session testing.'},
+  {id:'rbac',label:'User roles / RBAC',kw:/\b(role|rbac|permission|admin panel|privileg|multi-tenant|access level|administrator)\b/,note:'Multiple roles — test horizontal / vertical access control across roles.'},
+  {id:'academic',label:'Student records / academic',kw:/\b(student|enrol|enroll|grade|academic|faculty|registrar|transcript|lms|school|university|campus|course)\b/,note:'Academic records — test record IDOR, role separation, enrollment-workflow logic, academic-PII handling.'},
+  {id:'ecommerce',label:'E-commerce / payments',kw:/\b(cart|checkout|payment|price|pricing|order|invoice|coupon|discount|transaction|billing|e-?commerce|shop|store|product)\b/,note:'Transactions — test price / quantity tampering, order manipulation, payment-workflow logic.'},
+  {id:'upload',label:'File upload / documents',kw:/\b(upload|attachment|document|file manager|import|avatar|image upload|cv|resume)\b/,note:'File handling — test upload validation, path traversal, stored XSS, SSRF via parsers.'},
+  {id:'search',label:'Search',kw:/\b(search|query|filter|lookup|report builder)\b/,note:'Search surface — test injection and data exposure via filters.'},
+  {id:'messaging',label:'Messaging / social',kw:/\b(message|messaging|chat|comment|post|feed|notification|forum|inbox)\b/,note:'User content — test stored XSS and message IDOR.'},
+  {id:'health',label:'Health / FHIR',kw:/\b(fhir|hl7|patient|medical|health|ehr|emr|clinical|smart-on-fhir)\b/,note:'Health data — test resource-level access control, patient-data isolation, SMART-on-FHIR auth.'}
+];
+// Deterministic MULTI-domain classifier (keyword rules; human-confirmed as checkboxes in the review step).
+function oaClassifyApp(f,host){
+  var hay=((f.siteName||'')+' '+(f.desc||'')+' '+(f.url||'')+' '+(f.secApp||'')).toLowerCase();
+  var d={};
+  if(/\b(android|ios|apk|ipa|mobile app|mobile application|play store|app store|react native|flutter|xamarin|mobile client)\b/.test(hay))d.Mobile=1;
+  if(/\b(api|rest|restful|graphql|soap|grpc|swagger|openapi|microservice|fhir|hl7|web service|json endpoint)\b/.test(hay)||/\/api(\/|\b|$)/.test((f.url||'').toLowerCase()))d.API=1;
+  if(f.ip&&/\b(server|host|infrastructure|network|vpn|rdp|ssh|smb|firewall|exposed service|port)\b/.test(hay))d.Infrastructure=1;
+  if((f.url||host)&&!d.Mobile)d.Web=1;                 // an HTTP target is a web app unless purely mobile
+  var domains=Object.keys(d);
+  if(!domains.length&&(f.url||host))domains=['Web'];
+  var tags=OA.FUNCTAGS.filter(function(t){return t.kw.test(hay);}).map(function(t){return t.id;});
+  return {domains:domains, why:(domains.length?('signals: '+domains.join(' + ')):'could not be determined from the ROE — confirm manually'), tags:tags};
+}
+// Testing-area taxonomy. t: 'web' | 'api' | 'mobile' | 'wa' (web+api).
+// dyn: needs a dynamic app. pii: only if PII stored. creds: benefits from test credentials.
+// gate: 'fuzz' | 'dos' | 'sens' -> held unless that activity is authorized. vec: ['priv'|'lat'] -> held unless an authorized vector covers it. wbox: deeper under white-box.
+OA.testAreas=[
+  {id:'fingerprint',t:'wa',name:'Technology & configuration fingerprinting',owasp:'WSTG-INFO',checks:['Identify server, framework, language and versions','Map HTTP methods and response headers','Spot exposed files, default pages and verbose banners'],tools:['whatweb','wappalyzer','webanalyze','fingerprintx','nmap']},
+  {id:'tls_headers',t:'wa',name:'TLS & security headers',owasp:'WSTG-CONF',checks:['Check TLS version, ciphers and certificate validity','Verify HSTS, CSP, X-Frame-Options and referrer policy','Review cookie flags (HttpOnly, Secure, SameSite)'],tools:['securityheaders','observatory']},
+  {id:'errcfg',t:'wa',name:'Error handling & misconfiguration',owasp:'WSTG-ERRH / WSTG-CONF',wbox:true,checks:['Trigger and read error messages / stack traces','Look for debug endpoints, directory listing and backup files','Review exposed configuration'],tools:['burpsuite','nikto']},
+  {id:'auth',t:'web',name:'Authentication testing',owasp:'WSTG-ATHN',creds:true,checks:['Weak / default credentials','Username enumeration and password policy','Account lockout & anti-automation (mind shunning / DoS)','MFA and credential transport over HTTPS'],tools:['burpsuite','hydra','medusa','cewl']},
+  {id:'session',t:'web',name:'Session management',owasp:'WSTG-SESS',creds:true,checks:['Session-token entropy and cookie attributes','Session fixation and timeout','Logout and token invalidation','JWT weaknesses (if used)'],tools:['burpsuite','jwttool','cookieeditor']},
+  {id:'authz',t:'web',name:'Authorization & access control',owasp:'WSTG-ATHZ',creds:true,vec:['priv','lat'],checks:['IDOR / object-reference tampering','Horizontal and vertical privilege escalation','Forced browsing to restricted functions','Path traversal / LFI'],tools:['burpsuite','arjun','ffuf']},
+  {id:'input',t:'web',name:'Input validation',owasp:'WSTG-INPV',dyn:true,checks:['SQL injection','Cross-site scripting (reflected / stored / DOM)','Command injection, SSRF, XXE','Template injection and open redirect'],tools:['burpsuite','sqlmap','dalfox','commix','arjun']},
+  {id:'business',t:'web',name:'Business-logic testing',owasp:'WSTG-BUSL',dyn:true,checks:['Workflow / step bypass','Parameter and price / quantity tampering','Race conditions and request replay'],tools:['burpsuite']},
+  {id:'client',t:'web',name:'Client-side testing',owasp:'WSTG-CLNT',dyn:true,checks:['DOM-based XSS','CORS misconfiguration and postMessage','Clickjacking','Secrets / endpoints exposed in client JS'],tools:['burpsuite','dalfox','retirejs','findsomething']},
+  {id:'dataexp',t:'web',name:'Sensitive-data exposure',owasp:'WSTG-ATHZ / WSTG-CRYP',pii:true,gate:'sens',note:'Review exposure only; do not access or use real PII unless “Sensitive-data evaluation” is authorized.',checks:['PII in responses, URLs, logs or caches','Data in transit and at rest','Excessive data returned to the client'],tools:['burpsuite']},
+  {id:'content',t:'wa',name:'Content & endpoint discovery',owasp:'WSTG-CONF',gate:'fuzz',checks:['Brute-force directories, files and parameters','Find admin panels, backups and VCS folders'],tools:['ffuf','feroxbuster','gobuster','dirsearch','dotgit','gitdumper']},
+  {id:'api_disc',t:'api',name:'API discovery & documentation',owasp:'OWASP API',checks:['Enumerate endpoints and versions','Find Swagger / OpenAPI / GraphQL introspection','Map parameters and content types'],tools:['burpsuite','ffuf','arjun']},
+  {id:'api_authz',t:'api',name:'Broken object & function-level authorization (BOLA / BFLA)',owasp:'API1 / API5',creds:true,vec:['priv','lat'],checks:['Tamper object IDs to reach other users’ data (BOLA)','Reach admin / privileged functions (BFLA)','Horizontal and vertical escalation'],tools:['burpsuite','arjun']},
+  {id:'api_auth',t:'api',name:'Broken authentication',owasp:'API2',creds:true,checks:['Token handling, expiry and revocation','JWT weaknesses (algorithm, signature, secret)','Credential-stuffing resistance'],tools:['burpsuite','jwttool','hydra']},
+  {id:'api_data',t:'api',name:'Excessive data exposure & mass assignment',owasp:'API3 / API6',checks:['Endpoints returning more fields than the client needs','Mass assignment of protected / internal fields'],tools:['burpsuite']},
+  {id:'api_inj',t:'api',name:'Injection',owasp:'API8',dyn:true,checks:['SQL / NoSQL injection on API parameters','Command injection and SSRF'],tools:['burpsuite','sqlmap']},
+  {id:'api_rate',t:'api',name:'Rate limiting & resource consumption',owasp:'API4',gate:'dos',checks:['Missing throttling / rate limits','Oversized payloads and pagination abuse'],tools:['burpsuite','ffuf']},
+  {id:'api_cfg',t:'api',name:'Security misconfiguration',owasp:'API8',checks:['Verbose errors and debug data','CORS policy and allowed HTTP methods','Missing security headers'],tools:['burpsuite','securityheaders']},
+  {id:'m_static',t:'mobile',name:'Static analysis',owasp:'MASTG',checks:['Decompile and review the manifest and permissions','Hardcoded secrets, keys and endpoints','Exported components and the debuggable flag'],tools:['mobsf','apktool','jadx']},
+  {id:'m_storage',t:'mobile',name:'Local data storage',owasp:'MASVS-STORAGE',checks:['Insecure storage (prefs, SQLite, files)','Sensitive data written to logs','Keychain / Keystore use and backup exposure'],tools:['mobsf','objection','frida']},
+  {id:'m_network',t:'mobile',name:'Network communication',owasp:'MASVS-NETWORK',checks:['TLS usage and cleartext traffic','Certificate pinning (and bypass)','MITM resistance'],tools:['burpsuite','frida','objection']},
+  {id:'m_auth',t:'mobile',name:'Authentication & session (mobile)',owasp:'MASVS-AUTH',creds:true,checks:['On-device and biometric auth','Session and token storage','Backend session handling'],tools:['frida','objection','burpsuite']},
+  {id:'m_platform',t:'mobile',name:'Platform interaction',owasp:'MASVS-PLATFORM',checks:['Exported activities / services and IPC','Deep links and WebView configuration','Clipboard and inter-app data'],tools:['mobsf','objection','frida']},
+  {id:'m_resil',t:'mobile',name:'Reverse engineering & anti-tampering',owasp:'MASVS-RESILIENCE',checks:['Root / jailbreak detection','Obfuscation and anti-debugging','Runtime manipulation'],tools:['frida','objection','apktool']},
+  {id:'m_backend',t:'mobile',name:'Backend API testing',owasp:'OWASP API',note:'The app’s server API is itself an assessment target — scope it as an API engagement (auth, BOLA, injection).',checks:['Auth, BOLA and injection on the app’s server API','Treat the backend as an API assessment'],tools:['burpsuite']}
+];
+// ---- v3: professional 12-phase methodology engine (deterministic, 4-state authorization) ----
+OA.SEQ=['Engagement preparation & scope confirmation','Reconnaissance & attack-surface discovery','Application & technology mapping','Authentication & session management','Authorization & access control','Input validation & injection','API / application-specific testing','Business logic & workflow','Privilege escalation & authorized advanced testing','Configuration & infrastructure','Vulnerability chaining & impact validation','Final manual verification & evidence collection'];
+// per-area: sequence phase (0-11) + elevated-activity class (null | privesc | lateral | dos | sensitive)
+OA.areaMeta={
+  fingerprint:{seq:2},tls_headers:{seq:2},errcfg:{seq:9},
+  auth:{seq:3},session:{seq:3},authz:{seq:4},input:{seq:5},business:{seq:7},client:{seq:5},dataexp:{seq:4,elevated:'sensitive'},content:{seq:1},
+  api_disc:{seq:1},api_authz:{seq:4},api_auth:{seq:3},api_data:{seq:6},api_inj:{seq:5},api_rate:{seq:8,elevated:'dos'},api_cfg:{seq:9},
+  m_static:{seq:2},m_storage:{seq:5},m_network:{seq:5},m_auth:{seq:3},m_platform:{seq:5},m_resil:{seq:8},m_backend:{seq:6}
+};
+// new v3 areas (skeleton — full 10-field guidance arrives in Phase B+)
+OA.testAreas.push(
+  {id:'file_upload',t:'web',name:'File upload & file handling',owasp:'WSTG-BUSL / WSTG-INPV',dyn:true,func:'upload',checks:['Type / content-type validation bypass','Path traversal via filename','Stored XSS / malicious content','SSRF via file parsers'],tools:['burpsuite','ffuf']},
+  {id:'dos_web',t:'web',name:'DoS & resource-consumption checks',owasp:'WSTG-BUSL',checks:['Resource-intensive endpoints','Large / unbounded payloads','Account-lockout abuse'],tools:['burpsuite','ffuf']},
+  {id:'adv_privesc',t:'wa',name:'Privilege escalation (horizontal & vertical)',owasp:'WSTG-ATHZ / API5',checks:['Escalate from low-privilege to high-privilege role','Access functions / data of other users','Role / claim tampering'],tools:['burpsuite','arjun']},
+  {id:'adv_lateral',t:'wa',name:'Lateral movement & post-authentication pivoting',owasp:'PTES',checks:['Reuse of tokens / sessions across components','Pivot to adjacent in-scope functions / hosts','Trust-relationship abuse'],tools:['burpsuite','netexec','impacket']},
+  {id:'infra_exposed',t:'infra',name:'Exposed-service assessment',owasp:'PTES',checks:['Enumerate services on authorized hosts','Service version & configuration','Dangerous / default-exposed services'],tools:['nmap','netexec','fingerprintx']},
+  {id:'infra_creds',t:'infra',name:'Default / weak credentials on exposed services',owasp:'PTES',checks:['Default vendor credentials','Weak / reused credentials (within limits)'],tools:['netexec','hydra','medusa']},
+  {id:'infra_cve',t:'infra',name:'Known-CVE validation (version-based)',owasp:'PTES',checks:['Map identified versions to known CVEs','Manually confirm exploitability (no destructive exploitation)'],tools:['searchsploit','nmap']},
+  {id:'chain',t:'wa',name:'Vulnerability chaining & impact validation',owasp:'PTES',checks:['Combine confirmed findings into an attack path','Demonstrate realistic impact — within scope only'],tools:['burpsuite']},
+  {id:'verify',t:'wa',name:'Final manual verification & evidence collection',owasp:'PTES',checks:['Re-verify every finding','Collect clean request / response + screenshot evidence','Confirm no residual test artefacts left behind'],tools:['burpsuite','cyberchef']}
+);
+Object.assign(OA.areaMeta,{file_upload:{seq:5},dos_web:{seq:8,elevated:'dos'},adv_privesc:{seq:8,elevated:'privesc'},adv_lateral:{seq:8,elevated:'lateral'},infra_exposed:{seq:9},infra_creds:{seq:9},infra_cve:{seq:9},chain:{seq:10},verify:{seq:11}});
+OA.areaDomains=function(a){return a.t==='wa'?['web','api']:(a.t==='infra'?['infra']:[a.t]);};
+// ---- Phase B: web config area + explicit recon (R-series) areas ----
+OA.testAreas.push(
+  {id:'config',t:'web',name:'Configuration & deployment management',owasp:'WSTG-CONF',checks:['HTTP methods (OPTIONS/PUT/DELETE/TRACE)','Exposed admin consoles, status pages, default installs','Directory listing, backup files, source exposure'],tools:['whatweb','nikto','nmap']},
+  {id:'r_osint',t:'wa',name:'Passive reconnaissance & OSINT',owasp:'WSTG-INFO',checks:['Domains, subdomains, emails and names from public sources','Leaked credentials / keys in breaches, pastes and repos','Metadata and internal paths in public documents'],tools:['theharvester','spiderfoot','recon-ng']},
+  {id:'r_subdomain',t:'wa',name:'Subdomain & asset discovery',owasp:'WSTG-INFO',checks:['Passive + active subdomain enumeration','Certificate-transparency names','Which names resolve live'],tools:['subfinder','amass','assetfinder']},
+  {id:'r_dns',t:'wa',name:'DNS & network mapping',owasp:'WSTG-INFO',checks:['A/AAAA/MX/TXT/NS/CNAME records','Zone transfer (authorized name servers only)','IP ranges mapped back to the organization'],tools:['dnsx','dnsrecon']},
+  {id:'r_ports',t:'wa',name:'Port & service discovery',owasp:'WSTG-INFO',checks:['Open TCP (and key UDP) ports on authorized hosts','Service banners and versions','Unexpected admin / management services'],tools:['nmap','naabu','masscan']},
+  {id:'r_visual',t:'wa',name:'Visual reconnaissance',owasp:'WSTG-INFO',checks:['Screenshot every live in-scope host / URL','Group by application; flag login / admin panels'],tools:['gowitness','eyewitness']}
+);
+Object.assign(OA.areaMeta,{config:{seq:9},r_osint:{seq:1},r_subdomain:{seq:1},r_dns:{seq:1},r_ports:{seq:1},r_visual:{seq:2}});
+// Phase C: API business-logic area
+OA.testAreas.push({id:'api_bizlogic',t:'api',name:'API business logic & workflow',owasp:'API6 / WSTG-BUSL',checks:['Workflow / step-order bypass','Quantity / price / status tampering','Replay and race conditions'],tools:['burpsuite','caido','arjun']});
+Object.assign(OA.areaMeta,{api_bizlogic:{seq:7}});
+// ---- Phase B: full junior field guide per area. Steps split into three tiers:
+//   identify  = vulnerability identification (safe, non-destructive)
+//   validate  = safe manual validation (confirm true positive, rule out false positive)
+//   exploit   = elevated / active exploitation (null where N/A; always follows the area's 4-state authorization)
+OA.guide={
+ r_osint:{obj:'Build a picture of the target’s public footprint without touching it.',why:'Exposed emails, hosts, documents and leaked credentials widen the attack surface before any active test.',
+   identify:['Collect domains, subdomains, emails and names from public sources','Search breach / paste sites and code repos for leaked credentials or keys','Review public documents for metadata and internal paths'],
+   validate:['Confirm every discovered asset actually belongs to the client and is in scope before any active use'],exploit:null,
+   expected:'A list of in-scope hosts, emails, technologies and any exposed secrets — all from public data.',
+   evidence:['Source + timestamp for each finding','Screenshots of exposed data (redact secrets)'],next:'Feed confirmed hosts into subdomain & asset discovery.'},
+ r_subdomain:{obj:'Enumerate the target’s subdomains and internet-facing assets.',why:'Forgotten or staging subdomains are common weak points.',
+   identify:['Run passive + active subdomain enumeration','Pull names from certificate-transparency logs','Resolve which names are live'],
+   validate:['Confirm each subdomain is inside the authorized scope — never test anything outside the ROE','Discard wildcard / parked hosts to avoid false assets'],exploit:null,
+   expected:'A de-duplicated list of live, in-scope subdomains.',evidence:['The resolved host list with source','Note of any out-of-scope hosts excluded'],next:'Map DNS/IP (R3) and probe for live HTTP services.'},
+ r_dns:{obj:'Map the target’s DNS and network layout.',why:'DNS records reveal mail, cloud and infrastructure relationships and occasionally zone data.',
+   identify:['Enumerate A/AAAA/MX/TXT/NS/CNAME records for in-scope domains','Attempt a zone transfer only against authorized name servers','Map IP ranges back to the organization (confirm ownership)'],
+   validate:['Confirm any IP / range is in scope before treating it as a target — one host is not its subnet'],exploit:null,
+   expected:'A DNS / IP map of in-scope assets; most zone transfers are refused (expected).',evidence:['Record dumps','Any successful zone-transfer output'],next:'Port & service discovery on confirmed in-scope hosts.'},
+ r_ports:{obj:'Identify open ports and running services on authorized hosts.',why:'Every exposed service is a potential entry point and tells you what to test next.',
+   identify:['Scan the authorized host / IP for open TCP (and key UDP) ports','Grab service banners and versions','Note unexpected admin / management services'],
+   validate:['Scan only the authorized host / IP — never expand to the surrounding subnet','Re-check surprising results by hand; a banner can mislead'],exploit:null,
+   expected:'A port / service / version inventory for each authorized host.',evidence:['Scan output (e.g. Nmap) with timestamps'],next:'Fingerprint the web stack and probe live HTTP services.'},
+ fingerprint:{obj:'Identify the technologies, frameworks and versions behind the app.',why:'Knowing the stack points you at the right vulnerability classes and known CVEs.',
+   identify:['Fingerprint server, framework, language and CMS','Map HTTP methods and response headers','Spot exposed files, default pages and version strings'],
+   validate:['Confirm a detected version against a second signal before trusting it'],exploit:null,
+   expected:'A technology profile (server, framework, CMS, versions).',evidence:['Tool output + the relevant response headers'],next:'Use the stack to focus configuration, content discovery and input testing.'},
+ content:{obj:'Discover hidden directories, files, endpoints and parameters.',why:'Admin panels, backups and forgotten endpoints are frequent high-impact findings.',
+   identify:['Brute-force directories and files with a sensible wordlist','Crawl the app for links, forms and parameters','Look for backups, VCS folders and config files'],
+   validate:['Confirm a discovered path is in scope and genuinely sensitive before reporting','Avoid destructive paths (delete / admin actions) during discovery'],exploit:null,
+   expected:'A map of reachable paths, parameters and any exposed sensitive files.',evidence:['The discovered-path list with status codes','Screenshots of exposed files (redact secrets)'],next:'Feed endpoints / parameters into auth, access-control and input testing.'},
+ r_visual:{obj:'Capture how each in-scope web surface looks at a glance.',why:'Screenshots quickly surface login panels, default installs and interesting apps across many hosts.',
+   identify:['Screenshot every live in-scope host / URL','Group by application and flag login / admin panels'],
+   validate:['Confirm each captured host is in scope'],exploit:null,
+   expected:'A visual index of in-scope web surfaces.',evidence:['The screenshot set'],next:'Prioritise interesting apps for deeper testing.'},
+ config:{obj:'Check how the application and its platform are configured and deployed.',why:'Misconfigurations (debug on, exposed admin, risky methods) hand attackers easy wins.',
+   identify:['Review enabled HTTP methods (OPTIONS / PUT / DELETE / TRACE)','Look for exposed admin consoles, status pages and default installs','Check for directory listing, backup files and source exposure'],
+   validate:['Confirm a risky method / console is actually usable, not merely present','White-box: cross-check against the supplied configuration / source'],exploit:null,
+   expected:'A list of configuration weaknesses and where each was found.',evidence:['Requests / responses showing each misconfiguration'],next:'Pair with error-handling and headers; feed exposed endpoints into access-control tests.'},
+ tls_headers:{obj:'Assess transport security and HTTP security headers.',why:'Weak TLS or missing headers enable interception, XSS and clickjacking.',
+   identify:['Check TLS version / ciphers and certificate validity','Verify HSTS, CSP, X-Frame-Options, X-Content-Type-Options and referrer-policy','Inspect cookie flags (HttpOnly, Secure, SameSite)'],
+   validate:['Confirm a missing header has real impact in context (e.g. no CSP + reflected input)'],exploit:null,
+   expected:'A header / TLS gap list with the risk each creates.',evidence:['Raw response headers','TLS scan output'],next:'Missing CSP / cookie flags feed client-side and session testing.'},
+ auth:{obj:'Test how the application proves user identity.',why:'Weak authentication leads directly to account takeover.',
+   identify:['Check for weak / default credentials and username enumeration','Review password policy and account-lockout behaviour','Inspect MFA and credential transport over HTTPS'],
+   validate:['Reproduce an issue with a test account you control','Confirm enumeration via consistent response / timing differences, not a single request'],
+   exploit:['Credential brute-force / password-spraying — a distinct intrusive activity, separate from the enumeration / policy checks above; can trigger lockout, shunning or a DoS condition. Only within the ROE and documented rate limits.'],exElev:['bruteforce'],
+   expected:'Clear pass / fail on enumeration, lockout, policy and transport.',evidence:['Request / response pairs for each issue (redact real passwords)'],next:'Carry a valid session into session management and access control.'},
+ session:{obj:'Test how sessions and tokens are issued and managed.',why:'Broken sessions let attackers hijack or extend access.',
+   identify:['Inspect token entropy and cookie attributes','Test session fixation, timeout and logout invalidation','Review JWT structure and claims if used'],
+   validate:['Confirm a token is reusable / forgeable using two controlled sessions','For JWT, verify the server actually rejects a tampered signature'],
+   exploit:['Demonstrate session hijack / fixation only against test accounts you control — never a real user’s session'],exElev:['controlled'],
+   expected:'Evidence of weak tokens, fixation or missing invalidation — or confirmation these are sound.',evidence:['Captured tokens (from test accounts) and the requests showing reuse / forgery'],next:'Use valid sessions to probe access control.'},
+ authz:{obj:'Verify users can only access the data and functions their role allows.',why:'Broken access control (IDOR, privilege bypass) is the most common high-impact web flaw.',
+   identify:['Enumerate object references and functions per role','Swap an object ID between accounts you control (IDOR) — use seeded test accounts, do not pull real users’ data','Try to reach admin / privileged functions directly (forced browsing)','Test path traversal / LFI on file parameters'],
+   validate:['Reproduce with two test accounts of different privilege; confirm data that should be denied is returned (prefer seeded records over real user data)','Rule out decoy / placeholder data'],
+   exploit:['Actively escalating privilege or pivoting to another user’s data is elevated — follows privilege-escalation / lateral-movement authorization; map first, exploit only when authorized'],exElev:['privesc','lateral'],
+   expected:'Data that should be denied is returned, or an admin function is reachable by a low-privilege account = finding.',evidence:['Both requests / responses showing the ID swap and the denied-but-returned data / function'],next:'Confirmed gaps feed privilege-escalation and chaining.'},
+ input:{obj:'Test how the app handles untrusted input across injection classes.',why:'Injection (SQLi, XSS, command, SSRF, XXE) can mean full data or server compromise.',
+   identify:['Map every input: parameters, headers, cookies, JSON / XML bodies, file names','Probe for SQLi, XSS (reflected / stored / DOM), command injection, SSRF, XXE, template injection, open redirect','Observe how the app reflects / stores / acts on crafted input'],
+   validate:['Confirm with a non-destructive proof — note this is still active testing (a benign SQLi boolean / time test; a unique string reflected unencoded for XSS)','Use read-only proofs; never run payloads that modify, delete or exfiltrate data','For SSRF, point only at a controlled target you own (e.g. your own listener) with a low-impact, non-destructive request — do not probe arbitrary internal hosts during validation'],
+   exploit:['Deeper exploitation (data extraction via SQLi, or SSRF reaching internal services) — data extraction needs sensitive-data authorization; SSRF to internal hosts is lateral movement. Do not exfiltrate real data.'],exElev:['sensitive','lateral'],
+   expected:'A reproducible injection proof, or confirmation inputs are safely handled.',evidence:['The exact payload, request and response proving the issue'],next:'Chain confirmed injection into impact validation; escalate only within authorization.'},
+ file_upload:{obj:'Test file-upload and file-handling features.',why:'Weak upload handling can lead to stored XSS, SSRF or remote code execution.',
+   identify:['Test type / extension / content-type validation bypass','Try path traversal in the filename','Upload content that triggers stored XSS or is processed unsafely (SSRF via parsers)'],
+   validate:['Confirm the uploaded file is retrievable / executed, using a harmless marker file first','Never upload real malware or a functional web-shell — a marker (e.g. a file echoing a unique string) proves execution safely'],
+   exploit:['Demonstrating code execution is high-impact and intrusive — use the least-invasive proof (a marker, not a functional web-shell), and confirm with the engagement lead before proceeding'],exElev:['intrusive'],
+   expected:'Evidence of a validation bypass and where the file lands / executes.',evidence:['The upload request, the stored-file URL and the triggered behaviour'],next:'A code-execution upload feeds chaining and impact validation.'},
+ business:{obj:'Test the application’s workflows for logic abuse.',why:'Logic flaws (skipped steps, tampered prices, replays) bypass controls that individually "work".',
+   identify:['Map multi-step workflows and their assumptions','Tamper with parameters, quantities, prices and step order','Test replay and race conditions on sensitive actions'],
+   validate:['Reproduce end-to-end on test accounts you control; confirm a real state change (e.g. order at the wrong price)','Isolate transactions — never affect other users’ data or real / production transactions','For race conditions, run controlled parallel requests on a test account and bound the attempts','Clean up afterwards: cancel / reverse any test orders or state changes you create'],exploit:null,
+   expected:'A workflow that completes in an unintended, advantageous way.',evidence:['The step-by-step requests showing the bypass and the resulting state'],next:'Combine with access-control findings for chaining.'},
+ client:{obj:'Test security issues that execute in the user’s browser.',why:'DOM XSS, CORS and clickjacking attack the user directly.',
+   identify:['Test DOM-based XSS via client-side sinks','Review CORS policy and postMessage handlers','Check clickjacking (framing) and client-side storage of secrets','Review JS for exposed endpoints / keys'],
+   validate:['Prove DOM XSS with a unique, benign marker, not a disruptive payload','Confirm a permissive CORS policy actually returns credentialed data cross-origin'],exploit:null,
+   expected:'A reproducible client-side issue (e.g. DOM XSS firing a benign marker).',evidence:['The URL / payload and a screenshot or DOM capture of the proof'],next:'Pair with session testing for impact (e.g. token theft) — within scope.'},
+ dataexp:{obj:'Find where sensitive data is exposed or weakly protected.',why:'Leaked PII / secrets is a direct, reportable impact — especially with academic or health data.',
+   identify:['Look for PII / secrets in responses, URLs, logs, caches and client storage','Check data in transit (TLS) and any at-rest exposure visible to the tester','Spot excessive data returned to the client'],
+   validate:['Confirm the data is real and sensitive — review the exposure without extracting or retaining real records'],
+   exploit:['Accessing or using real sensitive data is elevated — follows sensitive-data authorization; evaluate exposure only unless explicitly authorized, and never exfiltrate'],exElev:['sensitive'],
+   expected:'Specific instances of exposed sensitive data and where each leaks.',evidence:['Redacted screenshots / responses showing the exposure (mask the real values)'],next:'Feed into impact validation; handle any real PII per the ROE and data-handling rules.'},
+ errcfg:{obj:'Check what the application leaks through errors and responses.',why:'Stack traces, debug info and verbose errors hand attackers internal detail.',
+   identify:['Trigger errors with malformed input and unexpected methods','Read stack traces, debug pages and verbose messages','Look for internal paths, framework versions and SQL errors'],
+   validate:['Confirm the leak is reproducible and reveals genuinely useful internal detail'],exploit:null,
+   expected:'A list of information-disclosure points and what each reveals.',evidence:['The request that triggers each error and the leaked response'],next:'Use leaked detail (versions, paths) to sharpen configuration and injection testing.'},
+ // ===== Phase C: API field guides (OWASP API Security Top 10) =====
+ api_disc:{obj:'Enumerate the API’s endpoints, versions and documentation.',why:'You cannot test what you cannot see; shadow / deprecated endpoints are common weak points (API9).',
+   identify:['Capture traffic from the app / client to list endpoints and methods','Look for Swagger / OpenAPI / GraphQL introspection and API docs','Enumerate versions (v1, v2…) and undocumented / deprecated routes'],
+   validate:['Confirm each discovered endpoint is in the authorized scope before testing it','Note auth requirements and content types per endpoint'],exploit:null,
+   expected:'An inventory of endpoints, methods, parameters and versions.',evidence:['The endpoint list with source (proxy log / spec)','Any exposed API documentation'],next:'Feed the endpoint map into authentication, authorization and input testing.'},
+ api_auth:{obj:'Test how the API authenticates callers (OWASP API2).',why:'Broken API authentication leads straight to account or data takeover.',
+   identify:['Review token issuance, type (JWT / opaque), expiry and revocation','Inspect JWT header/claims — algorithm, signature, sensitive data','Check for tokens in URLs, logs or weak secrets'],
+   validate:['Confirm a tampered JWT (alg=none / wrong signature) is actually rejected, using a token you control','Reproduce token reuse / non-expiry with your own test tokens'],
+   exploit:['Credential / token brute-force or stuffing against the token endpoint — intrusive, can cause lockout or a DoS condition; only within the ROE and rate limits'],exElev:['bruteforce'],
+   expected:'A clear verdict on token integrity, expiry and brute-force resistance.',evidence:['Request/response pairs (redact real tokens) showing each issue'],next:'Carry a valid token into object-level authorization testing.'},
+ api_authz:{obj:'Test object- and function-level authorization — BOLA (API1) and BFLA (API5).',why:'Broken object-level authorization is the #1 API risk: one user reaching another user’s objects.',
+   identify:['Enumerate object identifiers (IDs, UUIDs) returned per account','Replay a request swapping an ID from one test account to another (BOLA)','Call privileged / admin functions with a low-privilege token (BFLA)'],
+   validate:['Reproduce with two test accounts you control; confirm an object that should be denied is returned (prefer seeded records)','Rule out decoy data; confirm the server, not the client, enforces access'],
+   exploit:['Actively reaching other users’ objects or admin functions is elevated — follows privilege-escalation / lateral-movement authorization; map first, exploit only when authorized'],exElev:['privesc','lateral'],
+   expected:'A request returning another account’s object, or an admin function reachable by a low-privilege token = finding.',evidence:['Both requests/responses showing the ID swap and the denied-but-returned object'],next:'Confirmed BOLA/BFLA feeds privilege-escalation and chaining.'},
+ api_data:{obj:'Test for excessive data exposure and mass assignment (OWASP API3 / API6).',why:'APIs often return more than the client needs, or accept fields the client should not set.',
+   identify:['Inspect responses for fields the UI never shows (PII, internal flags, hashes)','Test mass assignment: add protected fields (role, isAdmin, balance) to requests','Compare returned objects across roles'],
+   validate:['Confirm the extra data is real and sensitive — review exposure without extracting real records','Confirm a mass-assignment change actually persists server-side, using a test account'],
+   exploit:['Setting a privileged field via mass assignment is privilege escalation; accessing excessive real data follows sensitive-data authorization — confirm before either'],exElev:['privesc','sensitive'],
+   expected:'Responses leaking excess fields, or a protected field the client can set.',evidence:['Redacted responses showing the excess fields; the request that sets a protected field'],next:'Mass-assignment to a role field feeds privilege-escalation; excess PII feeds data-exposure.'},
+ api_inj:{obj:'Test API parameters for injection (OWASP API8).',why:'SQL / NoSQL / command injection through API inputs can mean full data or server compromise.',
+   identify:['Map every parameter: path, query, headers, JSON / XML bodies','Probe for SQL / NoSQL injection, command injection and SSRF','Observe how the API parses and acts on crafted input'],
+   validate:['Confirm with a non-destructive proof (benign boolean / time test) — still active testing','Use read-only proofs; never run payloads that modify, delete or exfiltrate data','For SSRF, point only at a controlled target you own with a low-impact request'],
+   exploit:['Data extraction via injection needs sensitive-data authorization; SSRF reaching internal services is lateral movement — do not exfiltrate real data'],exElev:['sensitive','lateral'],
+   expected:'A reproducible injection proof on an API parameter, or confirmation inputs are safe.',evidence:['The exact payload, request and response proving the issue'],next:'Chain confirmed injection into impact validation; escalate only within authorization.'},
+ api_bizlogic:{obj:'Test the API’s business workflows for logic abuse.',why:'Logic flaws (skipped steps, tampered amounts, replay) bypass controls that individually "work".',
+   identify:['Map multi-step API workflows and their assumptions','Tamper with quantities, prices, status fields and step order','Test replay and race conditions on sensitive operations'],
+   validate:['Reproduce end-to-end on test accounts you control; confirm a real state change','Isolate transactions — never affect other users or real/production data','For race conditions, run bounded parallel requests on a test account','Clean up any test state you create'],exploit:null,
+   expected:'An API workflow that completes in an unintended, advantageous way.',evidence:['The ordered requests showing the bypass and the resulting state'],next:'Combine with BOLA/BFLA findings for chaining.'},
+ api_rate:{obj:'Test rate limiting and resource consumption (OWASP API4).',why:'Missing limits enable brute-force, scraping and denial of service.',
+   identify:['Check for throttling / rate limits on sensitive and expensive endpoints','Look for unbounded pagination, large payloads and costly queries'],
+   validate:['Observe whether limits exist using a small, bounded number of requests — do not flood','Confirm the absence of a limit with a controlled, low-volume sample'],
+   exploit:['Actively stress-testing limits / resource consumption is a DoS activity — only within the ROE and documented operational limits'],exElev:['dos'],
+   expected:'Evidence that limits are present or absent on each tested endpoint.',evidence:['Response headers / status showing throttling or its absence'],next:'Absent limits strengthen the brute-force and resource-exhaustion findings.'},
+ api_cfg:{obj:'Test the API for security misconfiguration (OWASP API8).',why:'Verbose errors, permissive CORS and wrong methods expose the API.',
+   identify:['Trigger errors and read verbose / debug output','Check CORS policy and allowed HTTP methods','Verify security headers and TLS on API hosts'],
+   validate:['Confirm a misconfiguration is real and exploitable in context (e.g. permissive CORS returning credentialed data)'],exploit:null,
+   expected:'A list of API misconfigurations with where each was found.',evidence:['Requests/responses showing each misconfiguration'],next:'Pair with authentication and data-exposure findings.'},
+ m_backend:{obj:'Assess the mobile app’s backend API as its own target.',why:'Most mobile risk lives in the server API — treat it as a full API assessment.',
+   identify:['Capture the app’s API traffic (with a proxy) and enumerate endpoints','Map authentication, object references and sensitive operations'],
+   validate:['Confirm each backend endpoint is in scope before testing','Route findings through the API areas (auth, BOLA, injection)'],exploit:null,
+   expected:'A backend API surface mapped and ready for the API-series tests.',evidence:['The captured endpoint list and auth model'],next:'Run the API authentication, authorization, input and rate-limit areas against it.'}
+};
+// web functionality-specific testing guidance (shown when the tester confirms the functionality tag)
+OA.funcGuide={
+ academic:{label:'Student records / academic',checks:['Test IDOR on student / grade / enrollment record IDs','Verify role separation: student vs faculty vs registrar / admin','Test enrollment and grade-change workflows for logic abuse','Check academic-PII exposure (records, transcripts)']},
+ ecommerce:{label:'E-commerce / payments',checks:['Test price / quantity / discount tampering at checkout','Test the order and payment workflow for logic bypass','Check account takeover and order IDOR','Verify payment data is never exposed client-side']},
+ upload:{label:'File upload / documents',checks:['Exercise every upload with the file-upload (W7) techniques','Check where uploaded files are stored and served']},
+ search:{label:'Search',checks:['Test search / filter inputs for injection','Check for data exposure via overly-broad filters']},
+ messaging:{label:'Messaging / social',checks:['Test stored XSS in messages / comments','Test IDOR on message / thread IDs']},
+ health:{label:'Health / FHIR',checks:['Test resource-level access control (patient-data isolation)','Verify SMART-on-FHIR / OAuth scopes are enforced','Treat all patient data as sensitive — evaluate exposure, never exfiltrate']},
+ auth:{label:'Authentication / login',checks:['Prioritise authentication (W3) and session (W4) testing']},
+ rbac:{label:'User roles / RBAC',checks:['Test horizontal and vertical access control (W5) across every role provided']}
+};
+// 4-state authorization for one area in this engagement: Authorized / Restricted / Not specified / Prohibited.
+// A 4-category authorization object. The reason text is assembled from the labelled parts so a
+// recommendation is never presented as a client-imposed restriction.
+//   roeAuth = explicit ROE authorization  · roeCond = ROE-documented condition/limit
+//   execReady = recommended operational execution safeguard (NOT an ROE condition) · clarify = missing info
+// ===== Centralised elevated-activity authorization (F-01/F-02/F-04) =====
+// One source of truth for every elevated technique class. `src` is the ROE checkbox it derives from
+// ('always' = standard controlled technique, 'pending' = high-impact, not itemised). `excl` is the ROE
+// exclusion pattern that ALWAYS overrides an allowed checkbox (area- and technique-level). `aState` is
+// the authorized state. `safeguard` is a METHODOLOGY testing safeguard (NOT an ROE condition, F-04).
+OA.ELEV={
+  privesc:{src:'privOK',aState:'Authorized',excl:/privilege[-\s]?escalation/,
+    auth:{roeAuth:'Privilege escalation is explicitly permitted in the ROE.',roeCond:'Keep within the authorized scope and any boundaries the ROE sets.'},
+    unauth:{roeAuth:'Active privilege-escalation is not addressed in the ROE.',clarify:'Map the weakness, but confirm authorization with the engagement lead before active exploitation.'}},
+  lateral:{src:'latOK',aState:'Authorized',excl:/lateral[-\s]?movement|pivot/,
+    auth:{roeAuth:'Lateral movement is explicitly permitted in the ROE.',roeCond:'Stay within the authorized boundaries only.'},
+    unauth:{roeAuth:'Lateral movement is not addressed in the ROE.',clarify:'Confirm authorization before pivoting beyond the initial target.'}},
+  dos:{src:'dosOK',aState:'Restricted',excl:/denial[-\s]?of[-\s]?service|\bdos\b|resource[-\s]?exhaustion/,
+    auth:{roeAuth:'DoS / resource-consumption checks are permitted in the ROE.',roeCond:'Stay within the operational limits documented in the ROE.'},
+    unauth:{roeAuth:'DoS / resource-exhaustion is not addressed in the ROE.',clarify:'Confirm scope and limits before any resource-stress or lockout-triggering testing.'}},
+  sensitive:{src:'sensOK',aState:'Restricted',excl:/sensitive[-\s]?data|sensitive[-\s]?information|exfiltrat|data[-\s]?extraction|access[-\s]?real/,
+    auth:{roeAuth:'Sensitive-data evaluation is permitted in the ROE.',roeCond:'Evaluate exposure only — do not exfiltrate or misuse real data.'},
+    unauth:{roeAuth:'Sensitive-data access is not addressed in the ROE.',clarify:'Identify exposure only; confirm before accessing or using real sensitive data.'}},
+  bruteforce:{src:'dosOK',aState:'Restricted',excl:/brute[-\s]?force|password[-\s]?spray|credential[-\s]?stuff|denial[-\s]?of[-\s]?service|\bdos\b/,
+    auth:{roeAuth:'Credential brute-force / password-spraying derives from the permitted DoS / anti-automation authorization.',roeCond:'Stay within the documented rate limits; mind account lockout and shunning.'},
+    unauth:{roeAuth:'Credential brute-force / password-spraying is not covered — no DoS / anti-automation authorization in the ROE.',clarify:'Confirm before any brute-force or spraying — it can trigger lockout, shunning or a DoS condition.'}},
+  controlled:{src:'always',aState:'Authorized',excl:/session[-\s]?hijack|session[-\s]?fixation/,
+    auth:{roeAuth:'Part of the authorized session-testing mandate.'},safeguard:'Demonstrate only against test accounts you control — never a real user’s session.'},
+  intrusive:{src:'pending',excl:/code[-\s]?execution|web[-\s]?shell|\brce\b|remote[-\s]?code/,
+    pend:{roeAuth:'Demonstrating code execution is high-impact and is not an itemised ROE activity.',clarify:'Confirm explicitly with the engagement lead before proceeding, and use the least-invasive proof (a marker, not a functional web-shell).'}}
+};
+function oaStObj(state,roeAuth,roeCond,clarify){return {state:state,roeAuth:roeAuth||'',roeCond:roeCond||'',safeguard:'',clarify:clarify||'',execReady:''};}
+function oaReason(r){r.reason=[r.roeAuth,r.roeCond,(r.safeguard?('Testing safeguard — '+r.safeguard):''),r.clarify,(r.execReady?('Execution readiness — '+r.execReady):'')].filter(Boolean).join(' ');return r;}
+function oaApplyProd(r,ctx){
+  // Production is OPERATIONAL EXECUTION READINESS, separate from authorization. It NEVER changes the
+  // authorization state; 'Restricted' comes only from an ROE-documented condition.
+  if(ctx.prod&&r.state!=='Prohibited'&&r.state!=='Not specified'){
+    r.execReady='Recommended (production): agree a test window, rate limits and a rollback contact; confirm any specific limits in the ROE.';
+  }
+  return r;
+}
+// Authorization for ONE elevated class. Exclusion is checked first (F-01). Unknown class fails CLOSED
+// to Not specified (F-01). Returns a raw object (no production/reason applied).
+function oaElevAuth(cls,ctx){
+  var E=OA.ELEV[cls];
+  if(!E)return oaStObj('Not specified','Unrecognised technique classification ("'+String(cls)+'").','','Fail-closed: confirm authorization with the engagement lead before any such technique.');
+  if(ctx.exclText&&E.excl&&E.excl.test(ctx.exclText))return oaStObj('Prohibited','Explicitly excluded / prohibited by the ROE — overrides any allowed-activity checkbox.','');
+  if(E.src==='pending')return oaStObj('Not specified',E.pend.roeAuth,'',E.pend.clarify);
+  if(E.src==='always'){var ra=oaStObj(E.aState,E.auth.roeAuth,'');ra.safeguard=E.safeguard||'';return ra;}
+  if(ctx[E.src]){var rb=oaStObj(E.aState,E.auth.roeAuth,E.auth.roeCond||'');rb.safeguard=E.safeguard||'';return rb;}
+  return oaStObj('Not specified',E.unauth.roeAuth,'',E.unauth.clarify);
+}
+// Combine several required classes -> WORST-CASE state (preserved) with ALL reasons/conditions/
+// safeguards/clarifications AGGREGATED (F-02).
+function oaCombineAuth(classes,ctx){
+  var order={'Prohibited':3,'Not specified':2,'Restricted':1,'Authorized':0};
+  var parts=(classes||[]).map(function(c){return oaElevAuth(c,ctx);}).filter(Boolean);
+  if(!parts.length)return null;
+  var state=parts.reduce(function(s,x){return order[x.state]>order[s]?x.state:s;},'Authorized');
+  function agg(key){var seen={},out=[];parts.forEach(function(x){var v=x[key];if(v&&!seen[v]){seen[v]=1;out.push(v);}});return out.join(' ');}
+  var r={state:state,roeAuth:agg('roeAuth'),roeCond:agg('roeCond'),safeguard:agg('safeguard'),clarify:agg('clarify'),execReady:''};
+  return oaReason(oaApplyProd(r,ctx));
+}
+function oaAuthStatus(a,ctx){
+  var el=(OA.areaMeta[a.id]||{}).elevated;
+  if(el)return oaReason(oaApplyProd(oaElevAuth(el,ctx),ctx));   // elevated area: class handles exclusion
+  if(ctx.isExcluded&&ctx.isExcluded(a))return oaReason(oaStObj('Prohibited','Explicitly excluded / prohibited by the ROE.',''));
+  return oaReason(oaApplyProd(oaStObj('Authorized','Part of the standard, non-destructive VAPT mandate for the in-scope target under the agreed testing type.',''),ctx));
+}
+// Build the full engagement-specific methodology. Pure rules; same input -> same plan.
+function oaMethodology(f){
+  var domains=(f.appDomains||[]).map(function(x){return x.toLowerCase()==='infrastructure'?'infra':x.toLowerCase();});
+  var isStatic=/static/i.test(f.complexity||''),isDyn=/dynamic/i.test(f.complexity||''),cpxKnown=isStatic||isDyn;
+  var pii=/^yes/i.test(f.pii||''),creds=/provided/i.test(f.testCreds||'')||/^yes/i.test(f.testCreds||'');
+  var tt=(f.testType||'').toLowerCase(),isWhite=/white/.test(tt),isBlack=/black/.test(tt),isGrey=/grey|gray/.test(tt);
+  var A=f.allowedSet||{};
+  var ctx={privOK:!!A['Privilege escalation'],latOK:!!A['Lateral movement'],dosOK:!!A['Denial of service checks'],sensOK:!!A['Sensitive-data evaluation'],prod:/production/i.test(f.env||'')};
+  var excl=(f.exclusions||'').toLowerCase();
+  ctx.exclText=excl;   // single source: oaElevAuth (and OA.ELEV[cls].excl) enforce class exclusions
+  // area-level exclusions that are NOT a single elevated class (functionality / infra areas):
+  ctx.isExcluded=function(a){
+    if(!excl)return false;var el=(OA.areaMeta[a.id]||{}).elevated;
+    if(el&&OA.ELEV[el]&&OA.ELEV[el].excl.test(excl))return true;
+    if(a.func==='upload'&&/file[-\s]?upload/.test(excl))return true;
+    if(a.id==='infra_creds'&&OA.ELEV.bruteforce.excl.test(excl))return true;
+    return false;
+  };
+  var funcs=f.funcTags||[];
+  var selected=[],prohibited=[],clarify=[];
+  domains.forEach(function(){});
+  OA.testAreas.forEach(function(a){
+    var dom=OA.areaDomains(a);
+    if(!dom.some(function(d){return domains.indexOf(d)>=0;}))return;
+    if(a.dyn&&isStatic)return;
+    if(a.pii&&!pii)return;
+    if(a.func&&funcs.indexOf(a.func)<0)return;
+    var st=oaAuthStatus(a,ctx),m=OA.areaMeta[a.id]||{};
+    var rec={id:a.id,name:a.name,owasp:a.owasp,checks:(a.checks||[]).slice(),tools:(a.tools||[]).slice(),note:a.note||'',seq:(m.seq==null?6:m.seq),elevated:m.elevated||null,
+      state:st.state,stateReason:st.reason,auth:{roeAuth:st.roeAuth,roeCond:st.roeCond,safeguard:st.safeguard,execReady:st.execReady,clarify:st.clarify}};
+    // technique-level authorization for the elevated-exploitation tier (do NOT inherit the area's state).
+    // F-02: exElev may require MULTIPLE activities -> aggregated. Session uses 'controlled' (not empty).
+    var gg=(typeof OA!=='undefined'&&OA.guide)?OA.guide[a.id]:null;
+    if(gg&&gg.exploit&&gg.exploit.length){
+      var ex=(gg.exElev&&gg.exElev.length)?oaCombineAuth(gg.exElev,ctx):st;
+      rec.exploitAuth={state:ex.state,roeAuth:ex.roeAuth||'',roeCond:ex.roeCond||'',safeguard:ex.safeguard||'',execReady:ex.execReady||'',clarify:ex.clarify||'',reason:ex.reason||''};
+    }
+    if(st.state==='Prohibited'){prohibited.push(rec);return;}
+    selected.push(rec);
+  });
+  // Black Box vs White Box — shapes starting point, available info and depth (both get full testing)
+  var meth={type:isWhite?'White Box':(isBlack?'Black Box':(isGrey?'Grey Box':'Not specified')),creds:creds};
+  if(isBlack){meth.start='External attacker start — recon & attack-surface first; unauthenticated before authenticated.';meth.depth=creds?'Credentials provided — move into authenticated testing after discovery.':'No credentials — unauthenticated testing based on what is discovered.';}
+  else if(isWhite){meth.start='Informed start — use the provided credentials, roles, source and documentation.';meth.depth=creds?'Authenticated + role-based testing front-and-centre; test across roles where multiple are provided.':'White Box declared but no credentials captured — see clarification.';}
+  else if(isGrey){meth.start='Hybrid start — recon plus the limited information / credentials provided.';meth.depth='';}
+  else {meth.start='Testing type not specified — confirm Black Box vs White Box.';meth.depth='';}
+  // functionality focus notes (inferred — confirm)
+  var focus=OA.FUNCTAGS.filter(function(t){return funcs.indexOf(t.id)>=0;}).map(function(t){return {label:t.label,note:t.note};});
+  // missing-info clarifications (never assumed)
+  if(!domains.length)clarify.push('Confirm the application type(s) — Web / API / Mobile / Infrastructure. No methodology is generated until at least one is set.');
+  if(!cpxKnown)clarify.push('Confirm whether the app is static or dynamic — it determines input-validation and business-logic depth.');
+  if(isWhite&&!creds)clarify.push('Testing type is White Box but no test credentials were captured — confirm the credentials, source or documentation actually available.');
+  if(domains.indexOf('mobile')>=0)clarify.push('Provide the mobile app binary (APK / IPA) or install link — required for static and dynamic mobile testing.');
+  if(pii&&!ctx.sensOK)clarify.push('PII is present but sensitive-data evaluation is not addressed in the ROE — identify exposure only; confirm before accessing real data.');
+  if(!ctx.privOK&&selected.some(function(s){return s.elevated==='privesc';}))clarify.push('Active privilege-escalation is recommended but not explicitly authorized — mapping is in-scope; confirm before exploitation.');
+  clarify=clarify.filter(function(v,i){return clarify.indexOf(v)===i;});
+  // F-03: production safeguards are EXECUTION READINESS (recommended), kept out of the genuine
+  // missing-information clarifications above.
+  var execReady=[];
+  if(ctx.prod)execReady.push('Production target — agree a test window, rate limits and a rollback contact before active testing; confirm any specific limits in the ROE.');
+  // group selected areas into the adaptive 12-phase sequence
+  var phases=[];for(var i=0;i<OA.SEQ.length;i++){var g=selected.filter(function(s){return s.seq===i;});if(g.length)phases.push({idx:i,name:OA.SEQ[i],areas:g});}
+  return {domains:domains,meth:meth,focus:focus,phases:phases,selected:selected,prohibited:prohibited,clarify:clarify,execReady:execReady,ctx:ctx};
+}
+OA.STATECLASS={'Authorized':'az-ok','Restricted':'az-clar','Not specified':'az-na','Prohibited':'az-prohib'};
+function oaStateBadge(state){return '<span class="az '+(OA.STATECLASS[state]||'az-na')+'">'+oaEsc(state)+'</span>';}
+// Render a 4-category authorization object as distinctly labelled lines (recommendation never shown as a client restriction).
+function oaAuthLines(auth){
+  if(!auth)return '';var L=[];
+  if(auth.roeAuth)L.push('<div class="sc-al"><span class="al al-roe">ROE authorization</span> '+oaEsc(auth.roeAuth)+'</div>');
+  if(auth.roeCond)L.push('<div class="sc-al"><span class="al al-cond">ROE condition</span> '+oaEsc(auth.roeCond)+'</div>');
+  if(auth.safeguard)L.push('<div class="sc-al"><span class="al al-safe">Testing safeguard</span> '+oaEsc(auth.safeguard)+'</div>');
+  if(auth.execReady)L.push('<div class="sc-al"><span class="al al-rec">Execution readiness</span> '+oaEsc(auth.execReady)+'</div>');
+  if(auth.clarify)L.push('<div class="sc-al"><span class="al al-clar">Needs clarification</span> '+oaEsc(auth.clarify)+'</div>');
+  return L.join('');
+}
+// F-06: tool intrusiveness classification (passive / active / aggressive) — shown with techniques,
+// explicitly NOT an authorization signal. Uses OA.meta where present, else this map.
+OA.TOOLINTR={burpsuite:'active',caido:'active',zap:'active',sqlmap:'aggressive',commix:'aggressive',dalfox:'active',arjun:'active',jwttool:'active',cookieeditor:'passive',retirejs:'passive',findsomething:'passive',nikto:'aggressive',wpscan:'active',securityheaders:'passive',observatory:'passive',hydra:'aggressive',medusa:'aggressive',cewl:'passive',ffuf:'aggressive',feroxbuster:'aggressive',gobuster:'aggressive',dirsearch:'aggressive',dotgit:'active',gitdumper:'active',gitdorker:'passive',netexec:'aggressive',impacket:'active',evilwinrm:'active',searchsploit:'passive',metasploit:'aggressive',cyberchef:'passive',whatweb:'active',wappalyzer:'passive',webanalyze:'passive',fingerprintx:'active',nmap:'active',naabu:'active',masscan:'aggressive',rustscan:'aggressive',subfinder:'passive',amass:'active',assetfinder:'passive',findomain:'passive',crtsh:'passive',dnsx:'active',dnsrecon:'active',dnsenum:'active',theharvester:'passive',spiderfoot:'passive','recon-ng':'passive',gowitness:'active',eyewitness:'active',mobsf:'passive',apktool:'passive',jadx:'passive',frida:'active',objection:'active'};
+function oaToolClass(id){return OA.TOOLINTR[id]||((typeof OA!=='undefined'&&OA.meta&&OA.meta[id])?OA.meta[id][0]:'');}
+function oaAuthBox(a){return '<div class="sc-authbox"><div class="sc-authbox-h">Authorization — '+oaStateBadge(a.state)+'</div>'+oaAuthLines(a.auth)+'</div>';}
+function oaTierList(title,cls,items,caveat){
+  if(!items||!items.length)return '';
+  return '<div class="sc-tier '+cls+'"><div class="sc-tier-h">'+title+'</div><ul>'+items.map(function(s){return '<li>'+oaEsc(s)+'</li>';}).join('')+'</ul>'+(caveat?'<div class="sc-tier-cv">'+caveat+'</div>':'')+'</div>';
+}
+function oaAreaCard(a){
+  var held=(a.state!=='Authorized');
+  var g=(typeof OA!=='undefined'&&OA.guide)?OA.guide[a.id]:null;
+  var tls=(a.tools||[]).map(function(id){var t=(typeof oaTool!=='undefined')?oaTool(id):null;if(!t||!t.name)return null;var cls=oaToolClass(id);return '<span class="tn" data-open="'+oaEsc(id)+'">'+oaEsc(t.name)+(cls?' <span class="tcl tcl-'+cls+'">'+cls+'</span>':'')+'</span>';}).filter(Boolean).join(' ');
+  var head='<div class="sc-area-h"><span class="sc-area-name">'+oaEsc(a.name)+'</span><span style="display:flex;gap:6px;align-items:center">'+oaStateBadge(a.state)+'<span class="sc-owasp">'+oaEsc(a.owasp)+'</span></span></div>';
+  if(!g){ // Phase-A compact card (areas not yet enriched: API / mobile / infra / advanced)
+    var c='<div class="sc-area'+(held?' sc-area-held':'')+'">'+head;
+    c+='<div class="sc-area-ch"><b>What to check:</b><ul>'+a.checks.map(function(x){return '<li>'+oaEsc(x)+'</li>';}).join('')+'</ul></div>';
+    if(tls)c+='<div class="sc-area-t"><b>Toolkit:</b> '+tls+'</div>';
+    c+=oaAuthBox(a);
+    if(a.note)c+='<div class="sc-area-note">'+oaEsc(a.note)+'</div>';
+    return c+'</div>';
+  }
+  // Phase-B full junior field guide
+  var h='<details class="sc-area sc-area-g'+(held?' sc-area-held':'')+'" open><summary>'+head+'</summary><div class="sc-g-body">';
+  h+='<div class="sc-g-line"><b>Objective.</b> '+oaEsc(g.obj)+'</div>';
+  h+='<div class="sc-g-line sc-g-why"><b>Why it matters.</b> '+oaEsc(g.why)+'</div>';
+  h+='<div class="sc-area-ch"><b>What to check</b><ul>'+a.checks.map(function(x){return '<li>'+oaEsc(x)+'</li>';}).join('')+'</ul></div>';
+  h+='<div class="sc-steps"><div class="sc-steps-h">How to test</div>';
+  h+=oaTierList('① Identify','t-id',g.identify,'');
+  h+=oaTierList('② Safely validate','t-val',g.validate,'Non-destructive confirmation — still active testing; use the least-invasive proof to confirm a true positive and rule out a false positive.');
+  if(g.exploit&&g.exploit.length){
+    var exH='<div class="sc-tier t-exp"><div class="sc-tier-h">③ Elevated exploitation</div><ul>'+g.exploit.map(function(s){return '<li>'+oaEsc(s)+'</li>';}).join('')+'</ul>';
+    if(a.exploitAuth)exH+='<div class="sc-tier-cv"><b>Authorization for this tier — '+oaEsc(a.exploitAuth.state)+'</b> (checked at the technique level, independent of the area above):</div>'+oaAuthLines(a.exploitAuth);
+    h+=exH+'</div>';
+  }
+  h+='</div>';
+  if(tls)h+='<div class="sc-area-t"><b>Toolkit:</b> '+tls+'</div>';
+  if(g.expected)h+='<div class="sc-g-line"><b>Expected observations.</b> '+oaEsc(g.expected)+'</div>';
+  if(g.evidence)h+='<div class="sc-area-ch"><b>Evidence to collect</b><ul>'+g.evidence.map(function(e){return '<li>'+oaEsc(e)+'</li>';}).join('')+'</ul></div>';
+  h+=oaAuthBox(a);
+  if(g.next)h+='<div class="sc-g-line sc-g-next"><b>Next step.</b> '+oaEsc(g.next)+'</div>';
+  return h+'</div></details>';
+}
 function oaScBuild(){
   const f=oaReadFields();OA.eng.fields=f;
   let urlTok='';if(f.url){const u=f.url.match(/https?:\/\/[^\s)]+/);urlTok=u?u[0]:f.url.split(/\s/)[0];}
@@ -2567,6 +3369,7 @@ function oaScBuild(){
   const targets={};if(f.url)targets.web=1;if(host)targets.domain=1;if(f.ip)targets.net=1;
   const dosOK=!!f.allowedSet['Denial of service checks'];
   const prod=/production/i.test(f.env||'');const shun=/^yes/i.test(f.shunning||'');
+  const M=oaMethodology(f);const appLabel=(M.domains||[]).map(function(d){return d==='infra'?'Infrastructure':d.charAt(0).toUpperCase()+d.slice(1);}).join(' + ');
   const out=document.getElementById('sc_out');
   if(!f.url&&!f.ip){out.innerHTML='<div class="sc-excl"><b>No authorized target found.</b> Enter at least a Website URL or IP address above — the Scoper will not recommend anything without an explicitly authorized target.</div>';return;}
   // ---- tool selection ----
@@ -2596,8 +3399,12 @@ function oaScBuild(){
   // ---- render ----
   let h='';
   // overview
-  const ov=[['Client',f.client],['Website',f.siteName||host],['Target URL',f.url],['Target IP',f.ip],['Environment',f.env],['Visibility',f.visibility],['Methodology',f.testType],['Complexity',f.complexity]];
+  const ov=[['Client',f.client],['Website',f.siteName||host],['Target URL',f.url],['Target IP',f.ip],['Application type',appLabel],['Environment',f.env],['Visibility',f.visibility],['Methodology',M.meth.type],['Complexity',f.complexity]];
   h+='<div class="sc-sec-h">Engagement overview</div><div class="sc-ov">'+ov.map(function(o){return '<div><div class="lab">'+oaEsc(o[0])+'</div><div class="val">'+oaEsc(o[1]||'—')+'</div></div>';}).join('')+'</div>';
+  // testing approach (Black Box vs White Box)
+  if(M.meth.start){h+='<div class="sc-approach"><b>Testing approach — '+oaEsc(M.meth.type)+'.</b> '+oaEsc(M.meth.start)+(M.meth.depth?' '+oaEsc(M.meth.depth):'')+'</div>';}
+  // functionality focus
+  if(M.focus.length){h+='<div class="sc-sec-h">Application functionality focus</div><ul class="sc-ul">'+M.focus.map(function(x){return '<li><b>'+oaEsc(x.label)+':</b> '+oaEsc(x.note)+'</li>';}).join('')+'</ul>';}
   // shunning
   if(shun)h+='<div class="sc-shun"><b>⛔ Operational restriction — Shunning is enabled.</b> If your source IP is automatically blocked during testing, <b>stop</b>. Notify the engagement lead and get approval before resuming. Do <b>not</b> switch to another IP to bypass the block.</div>';
   // scope authorization
@@ -2607,10 +3414,22 @@ function oaScBuild(){
   if(host)h+='<tr><td>Subdomains of '+oaEsc(host)+'</td><td>'+oaAz('clar')+'</td><td>Discovery is allowed, but each discovered subdomain must be confirmed in scope before testing — not automatically authorized.</td></tr>';
   if(f.ip)h+='<tr><td>Subnet around '+oaEsc(f.ip)+'</td><td>'+oaAz('no')+'</td><td>A single authorized IP does not authorize its surrounding subnet.</td></tr>';
   if(/cloud|multi-cloud|hybrid/i.test(f.hostedOn||''))h+='<tr><td>Cloud / hosting infrastructure</td><td>'+oaAz('no')+'</td><td>Hosting on a cloud provider ('+oaEsc(f.hostedOn)+') does not authorize testing the provider’s infrastructure.</td></tr>';
-  OA.ALLOW.forEach(function(o){const ok=!!f.allowedSet[o];h+='<tr><td>'+oaEsc(o)+'</td><td>'+(ok?oaAz('ok'):oaAz('no'))+'</td><td>'+(ok?'Explicitly permitted in the ROE.':'Not listed as permitted — treat as not authorized.')+'</td></tr>';});
+  // F-03: the scope table uses the SAME authorization engine + badges as the methodology (consistency).
+  var ALLOWCLS={'Privilege escalation':'privesc','Lateral movement':'lateral','Denial of service checks':'dos','Sensitive-data evaluation':'sensitive'};
+  OA.ALLOW.forEach(function(o){var st=oaElevAuth(ALLOWCLS[o],M.ctx);var txt=[st.roeAuth,st.roeCond,st.clarify].filter(Boolean).join(' ');h+='<tr><td>'+oaEsc(o)+'</td><td>'+oaStateBadge(st.state)+'</td><td>'+oaEsc(txt)+'</td></tr>';});
   if(!f.env)h+='<tr><td>Environment</td><td>'+oaAz('clar')+'</td><td>Not specified — confirm before testing.</td></tr>';
   else if(prod)h+='<tr><td>Production environment</td><td>'+oaAz('clar')+'</td><td>Live system — agree timing, rate limits, and a rollback contact before any active testing.</td></tr>';
   h+='</tbody></table><div class="sc-h" style="margin-top:6px">Missing information is never read as permission. Anything marked “Needs clarification” must be resolved with the engagement lead.</div>';
+  // needs clarification (missing info — never assumed)
+  if(M.clarify.length){
+    h+='<div class="sc-sec-h">Needs clarification before testing ('+M.clarify.length+')</div>';
+    h+='<div class="sc-clar"><ul class="sc-ul">'+M.clarify.map(function(c){return '<li>'+oaEsc(c)+'</li>';}).join('')+'</ul><div class="sc-h">Genuine missing information — the Scoper lists it instead of assuming it. Resolve with the engagement lead before the affected testing begins.</div></div>';
+  }
+  // F-03: production execution readiness, kept SEPARATE from genuine clarifications (recommended, not an ROE condition)
+  if(M.execReady&&M.execReady.length){
+    h+='<div class="sc-sec-h">Execution readiness (recommended)</div>';
+    h+='<div class="sc-exec"><ul class="sc-ul">'+M.execReady.map(function(c){return '<li>'+oaEsc(c)+'</li>';}).join('')+'</ul><div class="sc-h">Operational safeguards the Scoper recommends — not ROE authorization and not missing information. Confirm specifics against the ROE.</div></div>';
+  }
   // what to test
   const incPhases=[];OA.phaseOrder.forEach(function(ph){if(incPhasesSet[ph])incPhases.push(ph);});
   h+='<div class="sc-sec-h">What should I test?</div><ul class="sc-ul">'+incPhases.map(function(ph){return '<li>'+oaEsc(OA.phaseObjective[ph])+'</li>';}).join('')+'</ul>';
@@ -2639,23 +3458,71 @@ function oaScBuild(){
   if(valPhases.length){
     h+='<div class="sc-sec-h">Results that need manual validation</div><ul class="sc-ul">'+valPhases.map(function(ph){return '<li><b>'+oaEsc(OA.phaseName[ph])+':</b> '+oaEsc(OA.phaseValidation[ph])+'</li>';}).join('')+'</ul><div class="sc-h">Full TP/FP guidance and validation steps live on each tool’s Toolkit card — click any tool above to open it, or use the Output Analyzer once you have results.</div>';
   }
-  h+='<div class="oa-warn" style="margin-top:16px">This is a <b>plan, not permission</b>. Run only what your signed ROE authorizes, against the explicitly authorized targets only. The junior tester remains responsible for executing authorized testing and validating every finding.</div>';
-  // build a savable engagement payload (scope + plan) for the Engagements workspace
+  // ---- v3 engagement-specific testing methodology (12-phase, 4-state authorization) ----
+  var fws=[];if(M.domains.indexOf('web')>=0)fws.push('OWASP WSTG');if(M.domains.indexOf('api')>=0)fws.push('OWASP API Security Top 10');if(M.domains.indexOf('mobile')>=0)fws.push('OWASP MASVS / MASTG');if(M.domains.indexOf('infra')>=0)fws.push('PTES');
+  var fwName=fws.join(' · ')||'OWASP';
+  var cnt={'Authorized':0,'Restricted':0,'Not specified':0,'Prohibited':0};M.selected.forEach(function(s){cnt[s.state]=(cnt[s.state]||0)+1;});cnt['Prohibited']+=M.prohibited.length;
+  h+='<div class="sc-sec-h">Engagement-specific testing methodology</div>';
+  if(!M.domains.length){h+='<div class="sc-excl">No application type set — tick at least one <b>Application type</b> above to generate the methodology.</div>';}
+  else{
+    h+='<div class="sc-h" style="margin-bottom:6px">A senior-level, <b>'+oaEsc(M.meth.type)+'</b> methodology for a <b>'+oaEsc(appLabel)+'</b> engagement, anchored to <b>'+oaEsc(fwName)+'</b> and organised into professional testing phases. Each area carries its authorization status for this engagement.</div>';
+    h+='<div class="sc-authsum">Authorization: '+['Authorized','Restricted','Not specified','Prohibited'].map(function(s){return oaStateBadge(s)+'&nbsp;'+(cnt[s]||0);}).join(' &nbsp;·&nbsp; ')+'</div>';
+    h+='<div class="sc-h" style="margin:-4px 0 8px">Tool chips show each tool’s intensity — <span class="tcl tcl-passive">passive</span> <span class="tcl tcl-active">active</span> <span class="tcl tcl-aggressive">aggressive</span> — as operational guidance only; tool intensity is <b>not</b> an authorization signal.</div>';
+    M.phases.forEach(function(ph){
+      h+='<div class="sc-phase">Phase '+ph.idx+' — '+oaEsc(ph.name)+'</div>';
+      ph.areas.forEach(function(a){h+=oaAreaCard(a);});
+    });
+  }
+  if(M.prohibited.length){
+    h+='<div class="sc-sec-h">Prohibited / excluded ('+M.prohibited.length+')</div><div class="sc-h" style="margin-bottom:6px">Explicitly excluded by the ROE — not part of the plan.</div>';
+    M.prohibited.forEach(function(a){h+=oaAreaCard(a);});
+  }
+  // web functionality-specific guidance (layered on top of the areas)
+  var fg=(f.funcTags||[]).map(function(id){return (typeof OA!=='undefined'&&OA.funcGuide)?OA.funcGuide[id]:null;}).filter(Boolean);
+  if(fg.length&&M.domains.indexOf('web')>=0){
+    h+='<div class="sc-sec-h">Web functionality-specific testing</div><div class="sc-h" style="margin-bottom:6px">Focused checks for what this application actually does — layered on top of the areas above.</div>';
+    fg.forEach(function(x){h+='<div class="sc-area"><div class="sc-area-h"><span class="sc-area-name">'+oaEsc(x.label)+'</span></div><ul class="sc-ul">'+x.checks.map(function(c){return '<li>'+oaEsc(c)+'</li>';}).join('')+'</ul></div>';});
+  }
+  h+='<div class="oa-warn" style="margin-top:16px">This is a <b>plan, not permission</b>. The engagement is authorized by the client ROE &amp; VAPT request; run only what that scope authorizes, against the explicitly authorized targets only. Activities marked <b>Restricted</b> follow their documented conditions, and <b>Not specified</b> items are confirmed with the engagement lead before active exploitation. The junior tester remains responsible for executing authorized testing and validating every finding.</div>';
+  // ---- savable engagement payload (scope + plan) ----
   var scopeObj={};
   if(f.client)scopeObj['client']=f.client;
+  if(appLabel)scopeObj['application type']=appLabel;
+  if(M.focus.length)scopeObj['functionality']=M.focus.map(function(x){return x.label;});
   if(f.url)scopeObj['target url']=f.url;
   if(host)scopeObj['primary domain']=host;
   if(f.ip)scopeObj['ip address/range']=f.ip;
   if(f.env)scopeObj['environment']=f.env;
   if(f.visibility)scopeObj['visibility']=f.visibility;
-  if(f.testType)scopeObj['methodology']=f.testType;
+  if(M.meth.type&&M.meth.type!=='Not specified')scopeObj['methodology']=M.meth.type;
   if(f.hostedOn)scopeObj['hosted on']=f.hostedOn;
   if(f.complexity)scopeObj['complexity']=f.complexity;
   var allowedList=OA.ALLOW.filter(function(o){return f.allowedSet[o];});
   if(allowedList.length)scopeObj['allowed activities']=allowedList;
+  if(f.exclusions)scopeObj['exclusions']=f.exclusions;
   if(shun)scopeObj['shunning']='enabled';
-  var planArr=seq.map(function(x){return {tool:oaTool(x.id).name,phase:OA.phaseName[x.phase]||x.phase,status:'todo',notes:''};});
-  var engName=((f.client?f.client:(f.siteName||host||'Engagement'))+(f.testType?' — '+f.testType:'')).slice(0,160);
+  var planArr=seq.map(function(x){return {tool:oaTool(x.id).name,phase:OA.phaseName[x.phase]||x.phase,phaseKey:x.phase,toolId:x.id,status:'todo',notes:''};});
+  // append methodology areas with the persisted field guide (additive clean_plan fields; backward-compatible)
+  M.selected.forEach(function(a){
+    var pid=a.tools[0]||'';var ptool=(pid&&typeof oaTool!=='undefined'&&oaTool(pid))?oaTool(pid).name:(a.tools[0]||'');
+    var toolNames=a.tools.map(function(id){return (typeof oaTool!=='undefined'&&oaTool(id))?oaTool(id).name:id;});
+    var toolClasses=a.tools.map(function(id){return oaToolClass(id)||'';});
+    var g=(typeof OA!=='undefined'&&OA.guide)?OA.guide[a.id]:null;
+    // structured field guide — every field stored separately (the source of truth for the Workspace)
+    var guide={owasp:a.owasp,authState:a.state,checks:a.checks.slice(),tools:toolNames,toolClasses:toolClasses,
+      auth:{roeAuth:a.auth.roeAuth,roeCond:a.auth.roeCond,safeguard:a.auth.safeguard,execReady:a.auth.execReady,clarify:a.auth.clarify}};
+    if(g){
+      guide.objective=g.obj;guide.why=g.why;guide.identify=(g.identify||[]).slice();guide.validate=(g.validate||[]).slice();
+      guide.exploit=(g.exploit||[]).slice();guide.expected=g.expected||'';guide.evidence=(g.evidence||[]).slice();guide.next=g.next||'';
+      if(a.exploitAuth){ // F-05: persist the FULL technique-level authorization object
+        guide.exploitAuthState=a.exploitAuth.state;
+        guide.exploitAuth={state:a.exploitAuth.state,roeAuth:a.exploitAuth.roeAuth,roeCond:a.exploitAuth.roeCond,safeguard:a.exploitAuth.safeguard,execReady:a.exploitAuth.execReady,clarify:a.exploitAuth.clarify};
+      }
+    }
+    planArr.push({tool:ptool,phase:'P'+a.seq+' · '+a.name,phaseKey:'',toolId:pid,status:'todo',
+      notes:'['+a.state+'] '+a.owasp+' · '+a.name+(g?' — see field guide':''),guide:guide});
+  });
+  var engName=((f.client?f.client:(f.siteName||host||'Engagement'))+(M.meth.type&&M.meth.type!=='Not specified'?' — '+M.meth.type:'')).slice(0,160);
   OA.eng.savePayload={name:engName,client:f.client||'',scope:scopeObj,plan:planArr};
   h+='<div class="oa-ctl" style="margin-top:14px"><button class="primary" id="sc_save_eng" type="button">＋ Save as engagement</button><span class="samp" id="sc_save_note">Creates a tracked engagement in the <b>Engagements</b> tab with this scope and '+planArr.length+'-step plan.</span></div>';
   out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2812,7 +3679,7 @@ function onEditTool(id){
   const isComm=!!t._community;
   const refs=isComm?(t.refs||{}):((typeof REFS!=="undefined"&&REFS[t.id])||{});
   const flow=isComm?(t.flow||[]):((typeof FLOWS!=="undefined"&&FLOWS[t.id])||[]);
-  setVal("f_cat",t.cat);setVal("f_name",t.name);setVal("f_sub",t.sub);setVal("f_tag",t.tag);setVal("f_what",t.what);
+  setVal("f_cat",t.cat);setVal("f_ofmt",t.ofmt||"");setVal("f_name",t.name);setVal("f_sub",t.sub);setVal("f_tag",t.tag);setVal("f_what",t.what);
   setVal("f_flow",flowToStr(flow));
   let repo="",site="";(t.links||[]).forEach(function(l){const lab=String(l[0]||"").toLowerCase(),val=String(l[1]||"");if(/^https?:/.test(val)){if(/git/.test(lab)&&!repo)repo=val;else if(!site)site=val;}});
   setVal("f_repo",repo);setVal("f_site",site);
@@ -2862,7 +3729,7 @@ document.getElementById("saveTool").addEventListener("click",async function(){
   const refs={read:rRead,cwe:rCwe,cve:rCve};
   if(rDocU&&rDocU.indexOf("http")===0)refs.doc=["Official docs",rDocU];
   const flow=parseFlow(v("f_flow"));
-  const tool={name:name,cat:v("f_cat")||"osint",sub:v("f_sub")||"Team addition",tag:tag,what:what,links:links,
+  const tool={name:name,cat:v("f_cat")||"osint",sub:v("f_sub")||"Team addition",tag:tag,what:what,links:links,ofmt:v("f_ofmt")||"",
     install:v("f_install"),usage:v("f_usage"),check:vlines("f_check"),findings:findings,validate:v("f_validate"),
     author:v("f_author")||"Team member",refs:refs,flow:flow,aiDrafted:qaAiDrafted,
     ex:{t:v("f_ex_t")||name,a:v("f_ex_a"),e:v("f_ex_e"),i:v("f_ex_i"),s:v("f_ex_s")||"M",r:v("f_ex_r")}};
@@ -2953,6 +3820,33 @@ document.getElementById("saveTool").addEventListener("click",async function(){
   const PSTATE=["todo","doing","done","skip"];
   const SEVS=["C","H","M","L","INFO"];
   const VDS=["TP","FP","NV"];
+  const RV_LABEL={draft:"Draft","needs-review":"Needs review",approved:"Approved",returned:"Returned"};
+  const RV_OPTS=["draft","needs-review","approved","returned"];
+  function mtoMode(){try{return localStorage.getItem('mto_mode')==='standard'?'standard':'guided';}catch(_){return 'guided';}}
+  function mtoSetMode(m){try{localStorage.setItem('mto_mode',m);}catch(_){}}
+  var wsFindFilter='all';
+  const MTO_GLOSSARY=[
+    ["ROE (Rules of Engagement)","The signed document defining what you may test, when, how, and what is off-limits. Testing outside it is unauthorized — missing information is never permission."],
+    ["Scope","The exact set of assets you are authorized to test. In-scope = explicitly listed; everything else is off-limits, however interesting."],
+    ["Attack surface","Everything an attacker could interact with — hosts, ports, endpoints, parameters. Mapping it is reconnaissance; the surface itself is not a finding."],
+    ["TP / FP / NV","True Positive (confirmed real), False Positive (not real / not exploitable here), Not Validated (a lead you have not yet confirmed). You make the call, not the scanner."],
+    ["Severity","How serious a finding is (Critical / High / Medium / Low / Info), driven by real impact and exploitability — set it by evidence, not by a scanner's label."],
+    ["CVSS","Common Vulnerability Scoring System — a 0–10 score derived from exploitability and impact metrics; a common way to justify a severity rating."],
+    ["CWE","Common Weakness Enumeration — a catalog of weakness types (e.g. CWE-79 = Cross-Site Scripting) used to classify a finding's root cause."],
+    ["CVE","Common Vulnerabilities and Exposures — a unique ID for one specific, publicly known vulnerability in a product."],
+    ["OWASP Top 10","The ten most critical web-application security risks, published by OWASP — a common baseline for web-app test coverage."],
+    ["Kill chain","The stages of an intrusion (recon → weaponize → deliver → exploit → install → command-and-control → actions). Helps frame where a finding sits in an attack."],
+    ["False positive","A result that looks like a vulnerability but is not exploitable here — version banners, soft-404s and gated (401/403) endpoints are common causes."],
+    ["Black / Grey / White box","How much you are told up front: nothing (black), partial (grey), or full access and source (white)."]
+  ];
+  function openGlossary(){
+    var ov=document.getElementById('mto_gloss');
+    if(!ov){ov=document.createElement('div');ov.id='mto_gloss';document.body.appendChild(ov);}
+    ov.innerHTML='<div class="gl-wrap"><div class="gl-bar"><b>VAPT concepts</b><button class="ws-back" id="gl_close" style="margin-left:auto">Close</button></div><div class="gl-body">'
+      +MTO_GLOSSARY.map(function(t){return '<div class="gl-item"><div class="gl-t">'+esc(t[0])+'</div><div class="gl-d">'+esc(t[1])+'</div></div>';}).join('')+'</div></div>';
+    ov.style.display='block';
+    ov.querySelector('#gl_close').onclick=function(){ov.style.display='none';};
+  }
   let wsCurrent=null, wsEng=null, wsList=[], wsAddingFinding=false, wsEditFid="";
   function bodyEl(){return document.getElementById("ws_body");}
 
@@ -3027,14 +3921,26 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     h+='<label class="attadd" title="Attach screenshot or file (max 6 MB)">+ evidence<input type="file" data-aadd="'+esc(f.id)+'" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain" multiple hidden></label>';
     return h+'</div>';
   }
+  function reviewStrip(f){
+    var rs=f.reviewStatus||"draft";
+    var h='<div class="fdreview"><span class="rv-badge rv-'+esc(rs)+'">'+esc(RV_LABEL[rs]||rs)+'</span>';
+    if(f.reviewComment)h+='<span class="rv-cmt">"'+esc(f.reviewComment)+'"'+(f.reviewedBy?' \u2014 '+esc(f.reviewedBy):'')+'</span>';
+    h+='<select class="rv-sel" data-rvstat="'+esc(f.id)+'">'+RV_OPTS.map(function(s){return '<option value="'+s+'"'+(s===rs?' selected':'')+'>'+esc(RV_LABEL[s])+'</option>';}).join('')+'</select>'
+      +'<input class="rv-in" data-rvcmt="'+esc(f.id)+'" value="'+esc(f.reviewComment||"")+'" placeholder="reviewer comment…">'
+      +'<button class="rv-save" data-rvsave="'+esc(f.id)+'">save review</button>';
+    return h+'</div>';
+  }
   function findingCard(f){
-    const sev=f.severity||"M",vd=f.verdict||"NV";
+    const sev=f.severity||"M",vd=f.verdict||"NV",rs=f.reviewStatus||"draft";
     return '<div class="ws-fd sev-'+esc(sev)+'"><div class="fdt">'+esc(f.title)+'</div>'
       +'<div class="fdmeta"><span class="fpill">sev '+esc(sev)+'</span><span class="fpill">'+esc(vd)+'</span>'
-      +(f.source?'<span class="fpill">'+esc(f.source)+'</span>':'')+(f.affected?'<span class="fpill">'+esc(f.affected)+'</span>':'')+'</div>'
+      +'<span class="rv-badge rv-'+esc(rs)+'">'+esc(RV_LABEL[rs]||rs)+'</span>'
+      +(f.source?'<span class="fpill">'+esc(f.source)+'</span>':'')+(f.affected?'<span class="fpill">'+esc(f.affected)+'</span>':'')
+      +(f.phase?'<span class="fpill">'+esc(f.phase)+'</span>':'')+'</div>'
       +(f.evidence?'<div class="fdbody"><code>'+esc(f.evidence)+'</code></div>':'')
       +(f.notes?'<div class="fdbody">'+esc(f.notes)+'</div>':'')
       +attStrip(f)
+      +reviewStrip(f)
       +'<div class="fdact"><button data-fedit="'+esc(f.id)+'">edit</button><button data-fdel="'+esc(f.id)+'">delete</button></div></div>';
   }
   function findingForm(f){
@@ -3050,6 +3956,156 @@ document.getElementById("saveTool").addEventListener("click",async function(){
       +'<div class="full"><button class="ws-add-btn" id="wf_save">'+(f.id?"Save changes":"Add finding")+'</button> <button class="ws-back" data-fcancel="1">cancel</button></div></div>';
   }
 
+  /* ---- P1: guided plan-step card (teaching re-derived at render; no stored copy) ---- */
+  function mtoGuidedOn(){try{return localStorage.getItem('mto_mode')!=='standard';}catch(_){return true;}}
+  function phaseKeyOf(p){
+    if(p.phaseKey)return p.phaseKey;
+    if(typeof OA!=='undefined'&&OA.phaseName){for(var k in OA.phaseName){if(OA.phaseName[k]===p.phase)return k;}}
+    return "";
+  }
+  function toolRecOf(p){
+    if(typeof oaAnyTool==='function'&&p.toolId){var t=oaAnyTool(p.toolId);if(t&&t.name&&t.id===p.toolId)return t;}
+    if(typeof allTools==='function'){var all=allTools();for(var i=0;i<all.length;i++){if(all[i]&&(all[i].id===p.toolId||all[i].name===p.tool))return all[i];}}
+    return null;
+  }
+  function pgRow(label,val,warn){return val?'<div class="pg-row'+(warn?' pg-warn':'')+'"><span class="pg-k">'+esc(label)+'</span><span class="pg-v">'+esc(val)+'</span></div>':'';}
+  function pgList(label,arr){ if(!arr||!arr.length)return ''; return '<div class="pg-row"><span class="pg-k">'+esc(label)+'</span><span class="pg-v"><ul class="pg-ul">'+arr.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></span></div>'; }
+  function pgAuthLines(a){
+    a=a||{};var L=[];
+    if(a.roeAuth)L.push('<div><b>ROE authorization:</b> '+esc(a.roeAuth)+'</div>');
+    if(a.roeCond)L.push('<div><b>ROE condition:</b> '+esc(a.roeCond)+'</div>');
+    if(a.safeguard)L.push('<div><b>Testing safeguard:</b> '+esc(a.safeguard)+'</div>');
+    if(a.execReady)L.push("<div><b>Execution readiness:</b> "+esc(a.execReady)+"</div>");
+    if(a.clarify)L.push('<div><b>Needs clarification:</b> '+esc(a.clarify)+'</div>');
+    return L.join('');
+  }
+  function pgAuthBlock(g){
+    var L=pgAuthLines(g.auth);
+    if(!L&&!g.authState)return '';
+    return '<div class="pg-row"><span class="pg-k">Authorization — '+esc(g.authState||'')+'</span><span class="pg-v">'+(L||'—')+'</span></div>';
+  }
+  // Restore + render the structured field guide saved with a methodology step (Phase B / F-05).
+  function planGuideStructured(g){
+    var h='<div class="pg-body">';
+    if(g.objective)h+=pgRow('Objective',g.objective);
+    if(g.why)h+=pgRow('Why it matters',g.why);
+    h+=pgList('What to check',g.checks);
+    h+=pgList('\u2460 Identify',g.identify);
+    h+=pgList('\u2461 Safely validate',g.validate);
+    if(g.exploit&&g.exploit.length){
+      h+=pgList('\u2462 Elevated exploitation'+(g.exploitAuthState?' ('+esc(g.exploitAuthState)+')':''),g.exploit);
+      // full technique-level authorization object, restored from storage
+      var ea=g.exploitAuth; if(ea&&(ea.roeAuth||ea.clarify||ea.roeCond||ea.safeguard||ea.execReady))
+        h+='<div class="pg-row"><span class="pg-k">Tier authorization — '+esc(ea.state||g.exploitAuthState||'')+'</span><span class="pg-v">'+(pgAuthLines(ea)||'—')+'</span></div>';
+    }
+    if(g.tools&&g.tools.length){
+      var tl=g.tools.map(function(t,i){var c=(g.toolClasses&&g.toolClasses[i])?(' ['+esc(g.toolClasses[i])+']'):'';return esc(t)+c;}).join(', ');
+      h+=pgRow('Toolkit',tl);
+    }
+    if(g.expected)h+=pgRow('Expected observations',g.expected);
+    h+=pgList('Evidence to collect',g.evidence);
+    h+=pgAuthBlock(g);
+    if(g.next)h+=pgRow('Next step',g.next);
+    return h+'</div>';
+  }
+  function planGuide(p){
+    if(typeof OA==='undefined')return '';
+    if(p.guide&&typeof p.guide==='object'&&(p.guide.objective||(p.guide.identify&&p.guide.identify.length)||(p.guide.checks&&p.guide.checks.length)))
+      return planGuideStructured(p.guide);
+    var k=phaseKeyOf(p),tl=toolRecOf(p),O=OA;
+    if(!k&&!tl)return '';
+    var why=tl?((tl.sub||'')+(tl.tag?(' — '+tl.tag):'')):'';
+    var usage=tl&&tl.usage?String(tl.usage).split('\n')[0]:'';
+    var h='<div class="pg-body">';
+    h+=pgRow('Objective',k?O.phaseObjective[k]:'');
+    h+=pgRow('Why this tool',why);
+    if(usage)h+='<div class="pg-row"><span class="pg-k">How to use</span><span class="pg-v"><code>'+esc(usage)+'</code>'+(tl?' <a class="pg-open" data-opentool="'+esc(tl.id)+'">full card \u2192</a>':'')+'</span></div>';
+    h+=pgRow('What to look for',k?O.phaseLook[k]:'');
+    h+=pgRow('Expected output',k?O.phaseExpect[k]:'');
+    if(k&&O.phaseAuthNote[k])h+=pgRow('\u26a0 Authorization',O.phaseAuthNote[k],true);
+    h+=pgRow('Validation',k?O.phaseValidation[k]:'');
+    h+=pgRow('Next step',k?O.phaseNext[k]:'');
+    return h+'</div>';
+  }
+  function planStepHtml(p,i){
+    var guide=planGuide(p),open=mtoGuidedOn();
+    var toggle=guide?'<button class="pg-toggle" data-pgtoggle="'+i+'">'+(open?'\u25be guide':'\u25b8 guide')+'</button>':'';
+    var h='<div class="ws-plan"><div class="ws-plan-head"><span class="pt">'+esc(p.tool||"")+(p.phase?' <span class="pph">'+esc(p.phase)+'</span>':'')+'</span>'
+      +toggle
+      +'<button class="pg-analyze" data-analyze="'+i+'" title="Open the Output Analyzer with this engagement\u2019s scope + phase">\u2937 analyze output</button>'
+      +'<select data-pstat="'+i+'">'+PSTATE.map(function(s){return '<option value="'+s+'"'+(s===(p.status||"todo")?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
+      +'<input class="pn" data-pnote="'+i+'" value="'+esc(p.notes||"")+'" placeholder="notes…"></div>';
+    if(guide)h+='<div class="pg-wrap'+(open?'':' pg-collapsed')+'" data-pgwrap="'+i+'">'+guide+'</div>';
+    return h+'</div>';
+  }
+
+  /* ---- P3: phase-tied learning checkpoints (localStorage; non-blocking) ---- */
+  function cpKey(eid,ph){return 'mto_cp_'+eid+'_'+ph;}
+  function cpSeen(eid,ph){try{return localStorage.getItem(cpKey(eid,ph))==='1';}catch(_){return false;}}
+  function cpMark(eid,ph){try{localStorage.setItem(cpKey(eid,ph),'1');}catch(_){}}
+  function renderCheckpoints(e){
+    if(typeof OA==='undefined'||!OA.checkpoints)return '';
+    var phases=[],seen={};
+    (e.plan||[]).forEach(function(p){var k=phaseKeyOf(p);if(k&&OA.checkpoints[k]&&!seen[k]){seen[k]=1;phases.push(k);}});
+    if(!phases.length)return '';
+    var h='<div class="ws-sec"><h4>Knowledge checks <span class="cp-sub">reinforce — never blocks testing</span></h4>';
+    phases.forEach(function(k){
+      var cp=OA.checkpoints[k],was=cpSeen(e.id,k);
+      h+='<div class="cp-item"><div class="cp-q"><span class="cp-ph">'+esc(OA.phaseName[k]||k)+'</span> '+esc(cp.q)+'</div>'
+        +'<div class="cp-row"><button class="cp-reveal" data-cp="'+esc(k)+'">'+(was?'Explanation':'Show explanation')+'</button></div>'
+        +'<div class="cp-a'+(was?'':' cp-hidden')+'" data-cpa="'+esc(k)+'">'+esc(cp.a)+'</div></div>';
+    });
+    return h+'</div>';
+  }
+
+  /* ---- P4: engagement learning notes ---- */
+  const NOTE_LABEL={discovery:"Discovered",learned:"Learned",question:"Question",rationale:"Why classified",help:"Need help"};
+  function renderNotes(e){
+    var notes=e.notes||[];
+    var h='<div class="ws-sec"><h4>Learning notes <span class="cp-sub">your observations — kept with the engagement (secrets auto-redacted)</span></h4>';
+    if(notes.length)notes.forEach(function(n){
+      h+='<div class="nt-item"><div class="nt-meta"><span class="nt-kind nt-'+esc(n.kind)+'">'+esc(NOTE_LABEL[n.kind]||n.kind)+'</span>'
+        +(n.phase?'<span class="nt-ph">'+esc(n.phase)+'</span>':'')+(n.tool?'<span class="nt-ph">'+esc(n.tool)+'</span>':'')
+        +'<span class="nt-by">'+esc(n.author||"")+'</span><button class="nt-del" data-ndel="'+esc(n.id)+'">delete</button></div>'
+        +'<div class="nt-body">'+esc(n.body)+'</div></div>';
+    });
+    else h+='<div class="ws-empty">No notes yet. Capture what you found, learned, or need help validating.</div>';
+    h+='<div class="nt-add"><select id="nt_kind">'+Object.keys(NOTE_LABEL).map(function(k){return '<option value="'+k+'">'+esc(NOTE_LABEL[k])+'</option>';}).join('')+'</select>'
+      +'<textarea id="nt_body" placeholder="Write a short note…"></textarea>'
+      +'<button class="ws-add-btn" id="nt_save">+ Add note</button></div>';
+    return h+'</div>';
+  }
+
+  /* ---- P6: mentor review loop ---- */
+  async function saveReview(fid){
+    const f=findById(fid);if(!f)return;
+    const stEl=document.querySelector('[data-rvstat="'+fid+'"]');
+    const cmtEl=document.querySelector('[data-rvcmt="'+fid+'"]');
+    const payload=Object.assign({},f,{reviewStatus:stEl?stEl.value:"draft",reviewComment:cmtEl?cmtEl.value:"",reviewedAt:new Date().toISOString()});
+    await apiSend("findings/"+encodeURIComponent(fid),"PUT",payload);
+    renderDetail();
+  }
+  function fFilterBar(e){
+    var counts={all:(e.findings||[]).length,"needs-review":0,approved:0};
+    (e.findings||[]).forEach(function(f){var r=f.reviewStatus||"draft";if(r==="needs-review")counts["needs-review"]++;if(r==="approved")counts.approved++;});
+    var opts=[["all","All"],["needs-review","Needs review"],["approved","Approved"]];
+    return '<span class="ff-bar">'+opts.map(function(o){return '<button class="ff'+(wsFindFilter===o[0]?' on':'')+'" data-findfilter="'+o[0]+'">'+o[1]+' ('+(counts[o[0]]||0)+')</button>';}).join('')+'</span>';
+  }
+  function fFilterFn(f){var r=f.reviewStatus||"draft";return wsFindFilter==="all"?true:r===wsFindFilter;}
+
+  /* ---- P2: launch the Analyzer inside this engagement's context ---- */
+  function wsLaunchAnalyzer(i){
+    if(typeof OA==='undefined'||!wsEng)return;
+    var p=(wsEng.plan||[])[i]||{};
+    OA.ctx={eid:wsEng.id,engName:wsEng.name,scope:wsEng.scope||{},phase:p.phase||"",phaseKey:p.phaseKey||"",tool:p.tool||"",toolId:p.toolId||""};
+    var b=document.querySelector('.modeswitch button[data-mode="analyzer"]');if(b)b.click();
+    setTimeout(function(){
+      var sel=document.getElementById('oa_tool');
+      if(sel&&p.toolId){var opt=sel.querySelector('option[value="'+p.toolId+'"]');if(opt)sel.value=p.toolId;}
+      if(typeof oaCtxBanner==='function')oaCtxBanner();
+    },120);
+  }
+
   async function renderDetail(){
     const el=bodyEl();el.innerHTML='<div class="ws-empty">Loading…</div>';
     try{wsEng=await apiGet("engagements/"+encodeURIComponent(wsCurrent));}
@@ -3059,6 +4115,8 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     const stageTip='Stage is set automatically from the testing plan — no plan: scoping · work still open: testing · all plan items done or skipped: reporting. "Done" is set only when you close the engagement.';
     h+='<div class="ws-dh"><h2>'+esc(e.name)+'</h2><span class="eid2">'+esc(e.id)+'</span>'
       +(e.client?'<span class="ecl">'+esc(e.client)+'</span>':'')+'<span style="flex:1"></span>'
+      +'<button class="ws-mode" data-glossary="1" title="VAPT concepts glossary">\ud83d\udcd6 Concepts</button>'
+      +'<button class="ws-mode" data-modetoggle="1" title="Guided shows full teaching; Standard is lean for experienced testers">'+(mtoMode()==='guided'?'\u25c9 Guided':'\u25cb Standard')+'</button>'
       +'<span class="st-badge st-'+esc(st)+'" title="'+esc(stageTip)+'">'+esc(st)+'</span>'
       +'<span class="st-auto" title="'+esc(stageTip)+'">auto</span>'
       +(st==="done"
@@ -3072,15 +4130,16 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     else sk.forEach(function(k){h+='<div class="ws-scope-row"><span class="k">'+esc(k)+'</span><span class="vv">'+esc(scopeVal(e.scope[k]))+'</span></div>';});
     h+='</div><div class="ws-sec"><h4>Testing plan</h4>';
     if(!(e.plan&&e.plan.length))h+='<div class="ws-empty">No testing plan yet. Scope this engagement in the Engagement Scoper to generate one.</div>';
-    else e.plan.forEach(function(p,i){
-      h+='<div class="ws-plan"><span class="pt">'+esc(p.tool||"")+(p.phase?' <span class="pph">'+esc(p.phase)+'</span>':'')+'</span>'
-        +'<select data-pstat="'+i+'">'+PSTATE.map(function(s){return '<option value="'+s+'"'+(s===(p.status||"todo")?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
-        +'<input class="pn" data-pnote="'+i+'" value="'+esc(p.notes||"")+'" placeholder="notes…"></div>';
-    });
-    h+='</div><div class="ws-sec"><h4>Findings</h4>';
-    const fs=e.findings||[];
-    if(!fs.length)h+='<div class="ws-empty">No findings yet.</div>';else fs.forEach(function(f){h+=findingCard(f);});
+    else e.plan.forEach(function(p,i){h+=planStepHtml(p,i);});
+    h+='</div>';
+    h+=renderCheckpoints(e);
+    h+='<div class="ws-sec"><h4>Findings '+fFilterBar(e)+'</h4>';
+    const fsAll=e.findings||[];const fs=fsAll.filter(fFilterFn);
+    if(!fsAll.length)h+='<div class="ws-empty">No findings yet.</div>';
+    else if(!fs.length)h+='<div class="ws-empty">No findings match this filter.</div>';
+    else fs.forEach(function(f){h+=findingCard(f);});
     h+='<div style="margin-top:10px">'+(wsAddingFinding?findingForm(wsEditFid?findById(wsEditFid):null):'<button class="ws-add-btn" data-fadd="1">+ Add finding</button>')+'</div></div>';
+    h+=renderNotes(e);
     el.innerHTML=h;
   }
 
@@ -3099,6 +4158,16 @@ document.getElementById("saveTool").addEventListener("click",async function(){
 
   async function onClick(ev){
     const t=ev.target;
+    const ot=t.closest("[data-opentool]");if(ot){ev.preventDefault();if(typeof oaOpenTool==='function')oaOpenTool(ot.getAttribute("data-opentool"));return;}
+    const pgt=t.closest("[data-pgtoggle]");if(pgt){const i=pgt.getAttribute("data-pgtoggle");const w=document.querySelector('[data-pgwrap="'+i+'"]');if(w){const c=w.classList.toggle("pg-collapsed");pgt.textContent=(c?"\u25b8":"\u25be")+" guide";}return;}
+    const an=t.closest("[data-analyze]");if(an){wsLaunchAnalyzer(+an.getAttribute("data-analyze"));return;}
+    const cp=t.closest("[data-cp]");if(cp){const k=cp.getAttribute("data-cp");const a=document.querySelector('[data-cpa="'+k+'"]');if(a){a.classList.remove("cp-hidden");if(wsEng)cpMark(wsEng.id,k);cp.textContent="Explanation";}return;}
+    if(t.id==="nt_save"){if(!wsEng)return;const kind=(document.getElementById("nt_kind")||{}).value||"discovery";const body=((document.getElementById("nt_body")||{}).value||"").trim();if(!body){const b=document.getElementById("nt_body");if(b)b.focus();return;}await apiSend("engagements/"+encodeURIComponent(wsEng.id)+"/notes","POST",{kind:kind,body:body});renderDetail();return;}
+    const nd=t.closest("[data-ndel]");if(nd){if(confirm("Delete this note?")){await apiSend("notes/"+encodeURIComponent(nd.getAttribute("data-ndel")),"DELETE");renderDetail();}return;}
+    const rv=t.closest("[data-rvsave]");if(rv){saveReview(rv.getAttribute("data-rvsave"));return;}
+    const mtg=t.closest("[data-modetoggle]");if(mtg){mtoSetMode(mtoMode()==="guided"?"standard":"guided");renderDetail();return;}
+    const ffb=t.closest("[data-findfilter]");if(ffb){wsFindFilter=ffb.getAttribute("data-findfilter");renderDetail();return;}
+    const gl=t.closest("[data-glossary]");if(gl){openGlossary();return;}
     const op=t.closest("[data-open]");if(op){openEng(op.getAttribute("data-open"));return;}
     if(t.closest("[data-back]")){wsCurrent=null;wsEng=null;wsRender();return;}
     if(t.id==="ws_create"){
@@ -3176,8 +4245,9 @@ document.getElementById("saveTool").addEventListener("click",async function(){
       +'<div class="rpt-meta">'+(e.client?'<span><b>Client:</b> '+esc(e.client)+'</span>':'')
       +'<span><b>Engagement:</b> '+esc(e.id)+'</span><span><b>Status:</b> '+esc(e.status||"scoping")+'</span>'
       +'<span><b>Generated:</b> '+day+'</span></div></div>';
+    var approved=fs.filter(function(f){return (f.reviewStatus||"draft")==="approved";}).length;
     h+='<h2>Executive summary</h2><p>This assessment of <b>'+esc(e.name)+'</b> recorded <b>'+total+'</b> finding'+(total===1?'':'s')
-      +' across the tested scope. The severity breakdown is below; each finding should be validated and remediated according to its severity.</p>';
+      +' across the tested scope. <b>'+approved+'</b> of '+total+' '+(approved===1?'has':'have')+' passed senior review. The severity breakdown is below; each finding should be validated and remediated according to its severity.</p>';
     h+='<table class="rpt-tbl"><thead><tr><th>Severity</th><th>Count</th></tr></thead><tbody>';
     SEVORDER.forEach(function(s){h+='<tr><td><span class="rpt-sev sev-'+s+'">'+SEVLABEL[s]+'</span></td><td>'+counts[s]+'</td></tr>';});
     h+='<tr class="rpt-total"><td>Total</td><td>'+total+'</td></tr></tbody></table>';
@@ -3197,6 +4267,7 @@ document.getElementById("saveTool").addEventListener("click",async function(){
           +'<table class="rpt-tbl rpt-find-tbl"><tbody>'
           +(f.affected?'<tr><th>Affected asset</th><td>'+esc(f.affected)+'</td></tr>':'')
           +'<tr><th>Status</th><td>'+esc(VDLABEL[f.verdict]||f.verdict||"")+'</td></tr>'
+          +'<tr><th>Review</th><td>'+esc((RV_LABEL[f.reviewStatus]||f.reviewStatus||"Draft"))+(f.reviewComment?' — '+esc(f.reviewComment):'')+'</td></tr>'
           +(f.source?'<tr><th>Source</th><td>'+esc(f.source)+'</td></tr>':'')
           +(f.evidence?'<tr><th>Evidence</th><td><code>'+esc(f.evidence)+'</code></td></tr>':'')
           +(f.notes?'<tr><th>Notes / remediation</th><td>'+esc(f.notes)+'</td></tr>':'')
@@ -3245,6 +4316,7 @@ document.getElementById("saveTool").addEventListener("click",async function(){
     if(btn)btn.click();else renderDetail();
     return d.id;
   };
+  window.wsRenderGuideForTest=function(p){try{return planGuide(p);}catch(_){return '';}};  // test hook: Workspace guide restore
   window.wsGetEngagements=async function(){try{return await apiGet("engagements");}catch(_){return [];}};
   window.wsAddFinding=async function(engId,finding){try{const r=await apiSend("engagements/"+encodeURIComponent(engId)+"/findings","POST",finding);return r.ok;}catch(_){return false;}};
 })();

@@ -59,8 +59,13 @@ MAX_TOOLS = 5000
 EST = {"scoping", "testing", "reporting", "done"}  # engagement status
 FSEV = {"C", "H", "M", "L", "INFO"}                # finding severity
 FVERD = {"TP", "FP", "NV"}                          # finding verdict
+FREVIEW = {"draft", "needs-review", "approved", "returned"}  # mentor review (P6)
+OFMT = {"host-list", "url-list", "port-scan", "http-probe", "vuln-scan",
+        "banner-osint", "secrets", "generic", "none"}        # output-format tag (P5)
+NOTE_KINDS = {"discovery", "learned", "question", "rationale", "help"}  # learning notes (P4)
 MAX_ENG = 2000
 MAX_FINDINGS = 20000
+MAX_NOTES = 20000
 _lock = threading.Lock()
 
 
@@ -87,11 +92,29 @@ def _db():
         " mime TEXT, size INTEGER, author TEXT, created_at TEXT)"
     )
     con.execute("CREATE INDEX IF NOT EXISTS idx_att_find ON attachments(finding_id)")
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS notes "
+        "(id TEXT PRIMARY KEY, engagement_id TEXT NOT NULL, phase TEXT, tool TEXT, "
+        " kind TEXT, body TEXT, author TEXT, created_at TEXT)"
+    )
+    con.execute("CREATE INDEX IF NOT EXISTS idx_notes_eng ON notes(engagement_id)")
     return con
 
 
 def _s(x, n=MAX_FIELD):
     return ("" if x is None else str(x))[:n]
+
+
+def _slist(x, maxn=20, lim=300):
+    """Bound a list of short strings (drops empties). Returns [] for non-lists."""
+    if not isinstance(x, list):
+        return []
+    out = []
+    for v in x[:maxn]:
+        s = _s(v, lim)
+        if s:
+            out.append(s)
+    return out
 
 
 def clean_tool(raw):
@@ -125,11 +148,13 @@ def clean_tool(raw):
                 _s(r[3] if len(r) > 3 else "", 600),
             ])
     ex = raw.get("ex") if isinstance(raw.get("ex"), dict) else {}
+    ofmt = raw.get("ofmt") if raw.get("ofmt") in OFMT else ""   # P5: output-format family hint
     tool = {
         "name": name,
         "cat": cat,
         "sub": _s(raw.get("sub") or "Team addition", 120),
         "tag": tag,
+        "ofmt": ofmt,
         "what": what,
         "links": links,
         "install": _s(raw.get("install")),
@@ -464,12 +489,53 @@ def clean_plan(raw):
         if not isinstance(it, dict):
             continue
         st = it.get("status") if it.get("status") in ("todo", "doing", "done", "skip") else "todo"
-        out.append({
+        item = {
             "tool": _s(it.get("tool"), 160),
             "phase": _s(it.get("phase"), 80),
+            "phaseKey": _s(it.get("phaseKey"), 40),   # P1: lets the Workspace re-derive teaching
+            "toolId": _s(it.get("toolId"), 80),       # P1: links the step to its Toolkit card
             "status": st,
             "notes": _s(it.get("notes"), 1000),
-        })
+        }
+        # Phase B (additive, optional): persist the full field-guide for a methodology step as
+        # STRUCTURED data so the Workspace can restore every field independently. All optional; old
+        # plan items simply omit it -> backward compatible. A short 'notes' summary is kept too, but
+        # the structured guide (not notes) is the source of truth for the ten fields.
+        g = it.get("guide")
+        if isinstance(g, dict):
+            def _auth_obj(a):
+                a = a if isinstance(a, dict) else {}
+                return {
+                    "roeAuth": _s(a.get("roeAuth"), 400),
+                    "roeCond": _s(a.get("roeCond"), 400),
+                    "safeguard": _s(a.get("safeguard"), 400),
+                    "execReady": _s(a.get("execReady"), 400),
+                    "clarify": _s(a.get("clarify"), 400),
+                }
+            gg = {
+                "objective": _s(g.get("objective"), 400),
+                "why": _s(g.get("why"), 400),
+                "checks": _slist(g.get("checks"), 16, 240),
+                "identify": _slist(g.get("identify"), 16, 320),
+                "validate": _slist(g.get("validate"), 16, 320),
+                "exploit": _slist(g.get("exploit"), 16, 320),
+                "tools": _slist(g.get("tools"), 24, 60),
+                "toolClasses": _slist(g.get("toolClasses"), 24, 20),
+                "expected": _s(g.get("expected"), 400),
+                "evidence": _slist(g.get("evidence"), 16, 320),
+                "next": _s(g.get("next"), 300),
+                "owasp": _s(g.get("owasp"), 60),
+                "authState": _s(g.get("authState"), 20),
+                "exploitAuthState": _s(g.get("exploitAuthState"), 20),
+                "auth": _auth_obj(g.get("auth")),
+            }
+            # F-05: persist the FULL technique-level authorization object when present
+            if isinstance(g.get("exploitAuth"), dict):
+                ea = g["exploitAuth"]
+                gg["exploitAuth"] = dict(_auth_obj(ea), state=_s(ea.get("state"), 20))
+            # keep only non-empty keys so stored records stay compact
+            item["guide"] = {k: v for k, v in gg.items() if v not in ("", [], {}) or k in ("auth",)}
+        out.append(item)
     return out
 
 
@@ -509,6 +575,7 @@ def clean_finding(raw):
         raise ValueError("title is required")
     sev = raw.get("severity") if raw.get("severity") in FSEV else "M"
     verdict = raw.get("verdict") if raw.get("verdict") in FVERD else "NV"
+    review = raw.get("reviewStatus") if raw.get("reviewStatus") in FREVIEW else "draft"
     return {
         "title": title,
         "source": _s(raw.get("source"), 160),
@@ -517,6 +584,42 @@ def clean_finding(raw):
         "affected": _s(raw.get("affected"), 300),
         "evidence": _s(raw.get("evidence"), 3000),
         "notes": _s(raw.get("notes"), 2000),
+        "phase": _s(raw.get("phase"), 80),            # P2: engagement phase this came from
+        "tool": _s(raw.get("tool"), 160),             # P2: tool that produced it
+        "reviewStatus": review,                        # P6: draft/needs-review/approved/returned
+        "reviewComment": _s(raw.get("reviewComment"), 2000),
+        "reviewedBy": _s(raw.get("reviewedBy"), 80),
+        "reviewedAt": _s(raw.get("reviewedAt"), 40),
+    }
+
+
+_SECRET_RE = re.compile(
+    r'(?i)\b(password|passwd|pwd|secret|api[_-]?key|token|bearer|authorization|aws_?secret)\b\s*[:=]\s*\S+')
+
+
+def _strip_secrets(s):
+    """Redact obvious credentials from free text — notes must never store secrets."""
+    s = _SECRET_RE.sub(lambda m: m.group(1) + ": [redacted]", s)
+    s = re.sub(r'AKIA[0-9A-Z]{16}', '[redacted-aws-key]', s)
+    s = re.sub(r'-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----',
+               '[redacted-private-key]', s)
+    return s
+
+
+def clean_note(raw):
+    if not isinstance(raw, dict):
+        raise ValueError("body must be a JSON object")
+    body = _s(raw.get("body"), 4000).strip()
+    if not body:
+        raise ValueError("note body is required")
+    body = _strip_secrets(body)
+    kind = raw.get("kind") if raw.get("kind") in NOTE_KINDS else "discovery"
+    return {
+        "phase": _s(raw.get("phase"), 80),
+        "tool": _s(raw.get("tool"), 160),
+        "kind": kind,
+        "body": body,
+        "author": _s(raw.get("author"), 80).strip() or "Team member",
     }
 
 
@@ -705,6 +808,10 @@ class Handler(BaseHTTPRequestHandler):
                 "JOIN findings f ON a.finding_id=f.id WHERE f.engagement_id=? "
                 "ORDER BY a.created_at", (eid,)
             ).fetchall()
+            nrows = con.execute(
+                "SELECT id,phase,tool,kind,body,author,created_at FROM notes "
+                "WHERE engagement_id=? ORDER BY created_at", (eid,)
+            ).fetchall()
         finally:
             con.close()
         if not row:
@@ -727,6 +834,11 @@ class Handler(BaseHTTPRequestHandler):
             f["attachments"] = att.get(fid, [])
             findings.append(f)
         obj["findings"] = findings
+        obj["notes"] = [
+            {"id": r[0], "phase": r[1] or "", "tool": r[2] or "", "kind": r[3] or "",
+             "body": r[4] or "", "author": r[5] or "", "createdAt": r[6]}
+            for r in nrows
+        ]
         self._json(200, obj)
 
     def _eng_create(self):
@@ -790,11 +902,19 @@ class Handler(BaseHTTPRequestHandler):
         with _lock:
             con = _db()
             try:
+                aids = [r[0] for r in con.execute(
+                    "SELECT a.id FROM attachments a JOIN findings f ON a.finding_id=f.id "
+                    "WHERE f.engagement_id=?", (eid,)).fetchall()]
+                con.execute("DELETE FROM attachments WHERE finding_id IN "
+                            "(SELECT id FROM findings WHERE engagement_id=?)", (eid,))
+                con.execute("DELETE FROM notes WHERE engagement_id=?", (eid,))
                 con.execute("DELETE FROM findings WHERE engagement_id=?", (eid,))
                 con.execute("DELETE FROM engagements WHERE id=?", (eid,))
                 con.commit()
             finally:
                 con.close()
+        for aid in aids:
+            self._rm_attach_file(aid)
         self._send(204)
 
     def _finding_add(self, eid):
@@ -948,6 +1068,45 @@ class Handler(BaseHTTPRequestHandler):
         self._rm_attach_file(aid)
         self._send(204)
 
+    # ---- learning notes (P4) ----
+    def _note_add(self, eid):
+        body, err = self._read_json()
+        if err:
+            self._json(400, {"error": err}); return
+        try:
+            note = clean_note(body)
+        except ValueError as e:
+            self._json(400, {"error": str(e)}); return
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        nid = secrets.token_hex(8)
+        with _lock:
+            con = _db()
+            try:
+                if not con.execute("SELECT 1 FROM engagements WHERE id=?", (eid,)).fetchone():
+                    self._json(404, {"error": "no such engagement"}); return
+                if con.execute("SELECT COUNT(*) FROM notes").fetchone()[0] >= MAX_NOTES:
+                    self._json(507, {"error": "note store full"}); return
+                con.execute(
+                    "INSERT INTO notes (id,engagement_id,phase,tool,kind,body,author,created_at) "
+                    "VALUES (?,?,?,?,?,?,?,?)",
+                    (nid, eid, note["phase"], note["tool"], note["kind"], note["body"],
+                     note["author"], now))
+                con.commit()
+            finally:
+                con.close()
+        note["id"] = nid; note["createdAt"] = now
+        self._json(201, note)
+
+    def _note_delete(self, nid):
+        with _lock:
+            con = _db()
+            try:
+                con.execute("DELETE FROM notes WHERE id=?", (nid,))
+                con.commit()
+            finally:
+                con.close()
+        self._send(204)
+
     _STATIC_CT = {
         ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8",
@@ -1098,6 +1257,10 @@ class Handler(BaseHTTPRequestHandler):
         if maa:
             self._attach_add(maa.group(1))
             return
+        mna = re.match(r"^/api/engagements/(ENG-[0-9]{4}-[0-9]+)/notes$", self.path)
+        if mna:
+            self._note_add(mna.group(1))
+            return
         if self.path != "/api/tools":
             self._send(404, b"not found", "text/plain")
             return
@@ -1190,6 +1353,10 @@ class Handler(BaseHTTPRequestHandler):
         ma = re.match(r"^/api/attachments/([a-f0-9]+)$", self.path)
         if ma:
             self._attach_delete(ma.group(1))
+            return
+        mn = re.match(r"^/api/notes/([a-f0-9]+)$", self.path)
+        if mn:
+            self._note_delete(mn.group(1))
             return
         m = re.match(r"^/api/tools/([A-Za-z0-9_-]+)$", self.path)
         if not m:
